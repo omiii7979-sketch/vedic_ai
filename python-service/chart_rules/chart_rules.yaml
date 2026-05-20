@@ -1,0 +1,317 @@
+# =============================================================================
+# AiJyotish — Chart generation rules
+# Single source of truth for the chart-generation Python service.
+# Edit this file to change chart behavior; main.py reads it at startup.
+# See 01_visual_conventions.md, 02_calculation_rules.md, 03_divisional_charts.md
+# for the research and references behind each rule.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Sign indexing (0-based zodiac order)
+# -----------------------------------------------------------------------------
+signs:
+  order: [Aries, Taurus, Gemini, Cancer, Leo, Virgo,
+          Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces]
+  vedic_names: [Mesh, Vrishabh, Mithun, Kark, Simha, Kanya,
+                Tula, Vrischik, Dhanu, Makar, Kumbh, Meen]
+  short_codes: [Ari, Tau, Gem, Can, Leo, Vir,
+                Lib, Sco, Sag, Cap, Aqu, Pis]
+  classifications:
+    odd:     [0, 2, 4, 6, 8, 10]    # Aries, Gemini, Leo, Libra, Sag, Aqu
+    even:    [1, 3, 5, 7, 9, 11]
+    movable: [0, 3, 6, 9]           # Aries, Cancer, Libra, Capricorn
+    fixed:   [1, 4, 7, 10]
+    dual:    [2, 5, 8, 11]
+    fire:    [0, 4, 8]              # Aries, Leo, Sagittarius
+    earth:   [1, 5, 9]
+    air:     [2, 6, 10]
+    water:   [3, 7, 11]
+
+# -----------------------------------------------------------------------------
+# Ascendant boundary handling (the "29.14° Gemini → Cancer" issue)
+# -----------------------------------------------------------------------------
+ascendant:
+  boundary_warning_threshold_deg: 0.5      # warn if asc within 0.5° of sign edge
+  default_ayanamsa: lahiri                  # match astrology-api.io default
+  emit_warning_codes:
+    - ASC_NEAR_SIGN_BOUNDARY                # asc within 0.5° of boundary
+    - AYANAMSA_DEFAULTED                    # caller didn't specify
+    - TIME_PRECISION_LOW                    # birth time off by > 4 min
+
+# -----------------------------------------------------------------------------
+# Planet rendering
+# -----------------------------------------------------------------------------
+planets:
+  abbreviations:
+    Sun: Su
+    Moon: Mo
+    Mars: Ma
+    Mercury: Me
+    Jupiter: Ju
+    Venus: Ve
+    Saturn: Sa
+    Rahu: Ra
+    Ketu: Ke
+    Ascendant: As
+
+  retrograde:
+    never:    [Sun, Moon]
+    always:   [Rahu, Ketu]                  # mean node convention
+    variable: [Mars, Mercury, Jupiter, Venus, Saturn]
+    marker:   "*"                           # appended to abbreviation (e.g. "Ju*")
+
+# -----------------------------------------------------------------------------
+# House placement: rashi-based (Whole Sign) is the default
+# Bhava Chalit is an opt-in alternate view (see 02_calculation_rules.md §4)
+# -----------------------------------------------------------------------------
+house_system:
+  default: whole_sign                       # 1 sign = 1 house
+  bhava_chalit_system: sripati              # only used if explicitly requested
+  rashi_to_house_rule: |
+    house[1]   = ascendant_rashi
+    house[N+1] = (house[N] + 1) mod 12      # next sign in zodiac order
+
+# -----------------------------------------------------------------------------
+# Chart visual layout — North Indian (default) and South Indian
+# -----------------------------------------------------------------------------
+chart_layouts:
+
+  north_indian:
+    geometry: outer_square + inner_diamond + 2_corner_diagonals
+    direction: counter_clockwise            # houses go CCW from house 1 at top
+    house_geometric_positions:
+      # Each value names the region. House numbers FIXED; rashis rotate.
+      1:  top_inner_kite
+      2:  top_left_outer_triangle           # CCW-adjacent to house 1
+      3:  left_upper_outer_triangle
+      4:  left_inner_kite                   # Kendra (cardinal)
+      5:  left_lower_outer_triangle
+      6:  bottom_left_outer_triangle
+      7:  bottom_inner_kite                 # Kendra
+      8:  bottom_right_outer_triangle
+      9:  right_lower_outer_triangle
+      10: right_inner_kite                  # Kendra
+      11: right_upper_outer_triangle
+      12: top_right_outer_triangle          # CW-adjacent to house 1
+
+  south_indian:
+    geometry: 4x4_grid_outer_only
+    direction: clockwise                    # houses go CW from ascendant
+    fixed_sign_positions:                   # [row, col] in 4x4 grid
+      Pisces:      [0, 0]
+      Aries:       [0, 1]
+      Taurus:      [0, 2]
+      Gemini:      [0, 3]
+      Cancer:      [1, 3]
+      Leo:         [2, 3]
+      Virgo:       [3, 3]
+      Libra:       [3, 2]
+      Scorpio:     [3, 1]
+      Sagittarius: [3, 0]
+      Capricorn:   [2, 0]
+      Aquarius:    [1, 0]
+    ascendant_marker: diagonal_line         # or "AS_label" or "thick_border"
+
+# -----------------------------------------------------------------------------
+# What to show inside each house cell
+# -----------------------------------------------------------------------------
+display:
+  show_house_number: false                  # disabled when number_mode = rashi_number
+  show_rashi_name:   false                  # numbers-only by default (matches client convention)
+  show_rashi_number: true                   # show rashi number per house (1=Aries..12=Pisces)
+  show_planet_degrees: false                # degrees crowd small triangles
+
+  number_mode:      rashi_number            # "rashi_number" (zodiac 1-12) or "house_number" (1-12 fixed)
+  number_placement: inner_vertex            # "inner_vertex" (JHora/astrologer style) or "centroid"
+
+  planet_stacking:
+    max_per_column: 2
+    one_or_two_planets: single_column
+    three_or_four:      two_column_grid
+    five_plus:          two_column_grid_smaller_font
+    order_by:           degree_ascending    # or "traditional_planet_order"
+
+  markers:
+    retrograde:    "*"                      # required, common across all charts
+    combust:       "C"                      # optional, on detailed charts only
+    exalted:       "↑"
+    debilitated:   "↓"
+    own_sign:      "O"
+    vargottama:    "Vg"
+
+  colors:
+    background:    "#FFFCF2"
+    lines:         "#8B6914"
+    house_number:  "#A0522D"
+    rashi_text:    "#A0522D"
+    planet_text:   "#162550"
+    header_bg:     "#FDF0D5"
+
+  fonts:
+    title_scale:   0.045                    # × chart size; ~22pt @ size=500
+    subtitle_scale: 0.028
+    house_scale:   0.036                    # ~18px @ size=500 (rashi number visibility)
+    rashi_scale:   0.030
+    planet_scale:  0.028
+
+  header:
+    show: true
+    title_format:    "{chart_code} — {chart_name}"     # e.g. "D1 — Rashi"
+    subtitle_format: "{chart_purpose}"                  # e.g. "Overall life and personality"
+
+# -----------------------------------------------------------------------------
+# 16 Divisional Charts (Shodasavarga)
+# Each chart's `rule_type` determines which placement function to apply.
+# See 03_divisional_charts.md for full derivations.
+# -----------------------------------------------------------------------------
+divisional_charts:
+
+  D1:
+    name: Rashi
+    purpose: Overall life, body, personality
+    divisor: 1
+    rule_type: identity
+
+  D2:
+    name: Hora
+    purpose: Wealth and finances
+    divisor: 2
+    rule_type: hora
+    odd_first_half:  4    # Leo (Sun's Hora)
+    odd_second_half: 3    # Cancer (Moon's Hora)
+    even_first_half: 3
+    even_second_half: 4
+
+  D3:
+    name: Drekkana
+    purpose: Siblings, courage
+    divisor: 3
+    rule_type: offset_from_self
+    offsets: [0, 4, 8]                 # 1st, 5th, 9th from sign
+
+  D4:
+    name: Chaturthamsa
+    purpose: Fortune, property
+    divisor: 4
+    rule_type: offset_from_self
+    offsets: [0, 3, 6, 9]              # 4 Kendras from sign
+
+  D7:
+    name: Saptamsa
+    purpose: Children, progeny
+    divisor: 7
+    rule_type: odd_even_start_from_self
+    odd_start_offset: 0                # start from self
+    even_start_offset: 6               # start from 7th sign (self + 6)
+
+  D9:
+    name: Navamsa
+    purpose: Spouse, marriage, dharma
+    divisor: 9
+    rule_type: modal_start_from_self
+    movable_start_offset: 0            # start from self
+    fixed_start_offset:   8            # 9th from self (self + 8)
+    dual_start_offset:    4            # 5th from self (self + 4)
+
+  D10:
+    name: Dashamsa
+    purpose: Career, profession
+    divisor: 10
+    rule_type: odd_even_start_from_self
+    odd_start_offset: 0
+    even_start_offset: 8               # 9th from self (self + 8)
+
+  D12:
+    name: Dwadashamsa
+    purpose: Parents, ancestry
+    divisor: 12
+    rule_type: from_self_sequential
+
+  D16:
+    name: Shodashamsa
+    purpose: Vehicles, comforts
+    divisor: 16
+    rule_type: modal_fixed_seed
+    movable_seed: 0                    # Aries
+    fixed_seed:   4                    # Leo
+    dual_seed:    8                    # Sagittarius
+
+  D20:
+    name: Vimsamsa
+    purpose: Spiritual progress
+    divisor: 20
+    rule_type: modal_fixed_seed
+    movable_seed: 0                    # Aries
+    fixed_seed:   8                    # Sagittarius  (NOTE: different from D16/D45)
+    dual_seed:    4                    # Leo
+
+  D24:
+    name: Chaturvimsamsa
+    purpose: Education, learning
+    divisor: 24
+    rule_type: odd_even_seed
+    odd_seed:  4                       # Leo
+    even_seed: 3                       # Cancer
+
+  D27:
+    name: Saptavimsamsa
+    purpose: Strengths and weaknesses
+    divisor: 27
+    rule_type: element_seed
+    fire_seed:  0                      # Aries
+    earth_seed: 3                      # Cancer
+    air_seed:   6                      # Libra
+    water_seed: 9                      # Capricorn
+
+  D30:
+    name: Trimsamsa
+    purpose: Misfortunes, evils
+    divisor: null                      # uses unequal degree ranges
+    rule_type: trimsamsa_unequal
+    odd_ranges:
+      - {end_deg: 5,  d_sign: 0,  lord: Mars}      # Aries
+      - {end_deg: 10, d_sign: 10, lord: Saturn}    # Aquarius
+      - {end_deg: 18, d_sign: 8,  lord: Jupiter}   # Sagittarius
+      - {end_deg: 25, d_sign: 2,  lord: Mercury}   # Gemini
+      - {end_deg: 30, d_sign: 6,  lord: Venus}     # Libra
+    even_ranges:
+      - {end_deg: 5,  d_sign: 1,  lord: Venus}     # Taurus
+      - {end_deg: 12, d_sign: 5,  lord: Mercury}   # Virgo
+      - {end_deg: 20, d_sign: 11, lord: Jupiter}   # Pisces
+      - {end_deg: 25, d_sign: 9,  lord: Saturn}    # Capricorn
+      - {end_deg: 30, d_sign: 7,  lord: Mars}      # Scorpio
+
+  D40:
+    name: Khavedamsa
+    purpose: Auspicious effects
+    divisor: 40
+    rule_type: odd_even_seed
+    odd_seed:  0                       # Aries
+    even_seed: 6                       # Libra
+
+  D45:
+    name: Akshavedamsa
+    purpose: Character and conduct
+    divisor: 45
+    rule_type: modal_fixed_seed
+    movable_seed: 0                    # Aries
+    fixed_seed:   4                    # Leo
+    dual_seed:    8                    # Sagittarius
+
+  D60:
+    name: Shashtiamsa
+    purpose: Past karma, subtle effects
+    divisor: 60
+    rule_type: cyclical_from_self      # (sign + floor(deg*2)) mod 12
+
+# -----------------------------------------------------------------------------
+# Source-of-truth references (do not edit values without astrologer sign-off)
+# -----------------------------------------------------------------------------
+provenance:
+  primary_text: "Brihat Parashara Hora Shastra (BPHS) — R. Santhanam translation"
+  cross_referenced_software: [Jagannatha Hora, AstroSage, PyJHora]
+  last_reviewed: "2026-05-19"
+  research_files:
+    - 01_visual_conventions.md
+    - 02_calculation_rules.md
+    - 03_divisional_charts.md

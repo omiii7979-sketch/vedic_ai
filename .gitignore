@@ -98,3 +98,26 @@ output.txt
 test-output/
 *.bak
 *.backup
+
+# ─────────────────────────────────────────────────────────────
+# Python service (python-service/ subdir)
+# ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+# Python service's local .env (already covered by .env pattern above, but explicit)
+python-service/.env
+# Optional: bundled fonts cache (if you ever add fonts/ folder)
+python-service/fonts/*.cache

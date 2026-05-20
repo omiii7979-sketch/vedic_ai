@@ -4,7 +4,12 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "concurrently --names \"NODE,PYTHON\" --prefix-colors \"cyan,magenta\" \"node server.js\" \"npm run python\"",
+    "dev": "concurrently --names \"NODE,PYTHON\" --prefix-colors \"cyan,magenta\" \"nodemon server.js\" \"npm run python\"",
+    "node": "node server.js",
+    "node:dev": "nodemon server.js",
+    "python": "cd python-service && python3 main.py",
+    "python:install": "cd python-service && pip3 install -r requirements.txt"
   },
   "keywords": [],
   "author": "",
@@ -25,5 +30,8 @@
     "mongoose": "^8.23.0",
     "nodemailer": "^8.0.2",
     "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

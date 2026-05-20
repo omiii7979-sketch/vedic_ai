@@ -22,18 +22,19 @@ Node.js + Express + MongoDB backend for the **AiJyotish** Vedic astrology mobile
 ## Prerequisites
 
 - **Node.js** ≥ 18
+- **Python** ≥ 3.10 (for `python-service/` chart rendering)
 - **MongoDB** (local or Atlas)
 - **API keys** for:
   - Google Gemini ([aistudio.google.com](https://aistudio.google.com/apikey))
   - Groq ([console.groq.com](https://console.groq.com/keys))
   - astrology-api.io
   - Cloudinary
-- Optional: Python service (separate repo) for chart-image rendering
 
 ---
 
 ## Setup
 
+### Node.js backend
 ```bash
 # 1. Clone & install
 git clone <repo-url>
@@ -53,7 +54,26 @@ npx nodemon server.js
 npm start
 ```
 
-Backend will run on `http://localhost:5050` (configurable via `PORT` env var).
+Backend runs on `http://localhost:5050` (configurable via `PORT` env var).
+
+### Python chart-rendering service
+The `python-service/` subdirectory contains a FastAPI app that renders D-chart images and uploads them to Cloudinary. The Node backend calls it internally (`POST /generate-charts` on localhost:8000).
+
+```bash
+# 1. Install Python deps
+cd python-service
+pip install fastapi uvicorn pillow cloudinary python-dotenv pyyaml
+
+# 2. Create python-service/.env with Cloudinary keys:
+#    CLOUDINARY_CLOUD_NAME=...
+#    CLOUDINARY_API_KEY=...
+#    CLOUDINARY_API_SECRET=...
+
+# 3. Run it (binds to 0.0.0.0:8000)
+python3 main.py
+```
+
+Both services must be running simultaneously in production — Node on 5050, Python on 8000.
 
 ---
 
@@ -138,6 +158,14 @@ backend/
 │   ├── nakshatraCalculator.js # Local fallback for nakshatra/rashi
 │   └── sendMail.js            # SMTP helper
 ├── server.js                  # Express app entry
+├── python-service/            # FastAPI chart-image renderer (sibling process)
+│   ├── main.py                # PIL renders + Cloudinary upload (parallel via asyncio)
+│   ├── chart_rules/           # Visual conventions + 16 D-chart formulas
+│   │   ├── chart_rules.yaml   # Machine-readable config (code reads this)
+│   │   ├── 01_visual_conventions.md
+│   │   ├── 02_calculation_rules.md
+│   │   └── 03_divisional_charts.md
+│   └── .env                   # Cloudinary credentials (gitignored)
 ├── package.json
 └── README.md
 ```
