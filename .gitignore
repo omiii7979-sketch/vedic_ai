@@ -1,0 +1,100 @@
+# ─────────────────────────────────────────────────────────────
+# Node.js dependencies
+# ─────────────────────────────────────────────────────────────
+node_modules/
+jspm_packages/
+bower_components/
+
+# ─────────────────────────────────────────────────────────────
+# Environment variables & secrets (NEVER commit)
+# ─────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+*.env
+
+# ─────────────────────────────────────────────────────────────
+# Logs (request_log.txt grows large, plus standard log paths)
+# ─────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+request_log.txt
+combined.log
+error.log
+access.log
+
+# ─────────────────────────────────────────────────────────────
+# Runtime / cache / temp
+# ─────────────────────────────────────────────────────────────
+pids/
+*.pid
+*.seed
+*.pid.lock
+.cache/
+.tmp/
+tmp/
+temp/
+
+# ─────────────────────────────────────────────────────────────
+# Test coverage
+# ─────────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+*.lcov
+
+# ─────────────────────────────────────────────────────────────
+# Editor / IDE
+# ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ─────────────────────────────────────────────────────────────
+# OS files
+# ─────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ─────────────────────────────────────────────────────────────
+# Build / output
+# ─────────────────────────────────────────────────────────────
+dist/
+build/
+out/
+*.tgz
+*.tar.gz
+
+# ─────────────────────────────────────────────────────────────
+# Optional: package-lock — uncomment if your team uses yarn
+# (default: keep package-lock.json committed for reproducible installs)
+# ─────────────────────────────────────────────────────────────
+# package-lock.json
+# yarn.lock
+
+# ─────────────────────────────────────────────────────────────
+# Local-only debug / one-off files
+# ─────────────────────────────────────────────────────────────
+debug.json
+db_debug.json
+output.txt
+test-output/
+*.bak
+*.backup
