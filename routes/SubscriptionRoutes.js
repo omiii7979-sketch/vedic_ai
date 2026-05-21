@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { getSubscription, upgradePlan } = require("../controllers/subscriptionController");
+const { getSubscription, upgradePlan } = require("../controllers/SubscriptionController");
 const { protect } = require("../middleware/authMiddleware");
 
 router.get("/", protect, getSubscription);
