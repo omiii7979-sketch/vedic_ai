@@ -121,3 +121,4 @@ dist/
 python-service/.env
 # Optional: bundled fonts cache (if you ever add fonts/ folder)
 python-service/fonts/*.cache
+env

@@ -4,10 +4,10 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "concurrently --names \"NODE,PYTHON\" --prefix-colors \"cyan,magenta\" \"node server.js\" \"npm run python\"",
+    "start": "node server.js",
     "dev": "concurrently --names \"NODE,PYTHON\" --prefix-colors \"cyan,magenta\" \"nodemon server.js\" \"npm run python\"",
-    "node": "node server.js",
-    "node:dev": "nodemon server.js",
+    "dev:node": "nodemon server.js",
+    "start:all": "concurrently --names \"NODE,PYTHON\" --prefix-colors \"cyan,magenta\" \"node server.js\" \"npm run python\"",
     "python": "cd python-service && python3 main.py",
     "python:install": "cd python-service && pip3 install -r requirements.txt"
   },

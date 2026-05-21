@@ -11,7 +11,7 @@ const app = express();
 
 const authRoutes = require("./routes/authRoutes");
 const astroProfileRoutes = require("./routes/AstroProfileRoutes");
-const subscriptionRoutes = require("./routes/subscriptionRoutes");
+const subscriptionRoutes = require("./routes/SubscriptionRoutes");
 const aiChatRoutes = require("./routes/AiChatRoutes");
 const chatHistoryRoutes = require("./routes/ChatHistoryRoutes");
 const kundaliMatchRoutes = require("./routes/KundaliMatchRoutes");
