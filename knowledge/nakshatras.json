@@ -1,0 +1,866 @@
+{
+  "schema_version": "1.0",
+  "entity": "nakshatra",
+  "description": "Master nakshatra (lunar mansion) knowledge module. The 27 nakshatras carry the deepest psychological and karmic layer of Vedic astrology. The Moon's nakshatra at birth (Janma Nakshatra) drives the Vimshottari dasha cycle and shapes the soul's emotional pattern. Each nakshatra spans 13°20' of the zodiac and is divided into 4 padas of 3°20' each. Cross-links use [[id]] syntax.",
+  "global_rules": {
+    "structure": "27 nakshatras x 4 padas = 108 padas (the sacred 108). Each pada maps to a navamsa sign.",
+    "span_per_nakshatra": "13°20' (800 arc-minutes)",
+    "span_per_pada": "3°20' (200 arc-minutes)",
+    "lord_sequence_vimshottari": ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"],
+    "lord_cycle_explanation": "The 9-planet sequence repeats 3 times across the 27 nakshatras. Each planet's nakshatra group determines its Vimshottari [[engine:dasha]] period (Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17 = 120 years).",
+    "classification_axes": {
+      "gana": {
+        "deva": "divine — refined, gentle, spiritual orientation",
+        "manushya": "human — balanced, worldly, ego-driven",
+        "rakshasa": "demonic — intense, raw, primal, transformative",
+        "matching_note": "Same-gana matches are easiest; deva-rakshasa is the most difficult karmic match."
+      },
+      "yoni": {
+        "meaning": "animal/sexual archetype — defines instinctive compatibility",
+        "values": ["horse", "elephant", "sheep", "serpent", "dog", "cat", "rat", "cow", "buffalo", "tiger", "deer", "monkey", "mongoose", "lion"],
+        "matching_note": "Friend yonis match well, enemy yonis create instinctive conflict."
+      },
+      "nadi": {
+        "vata": "air — quick, restless, nervous",
+        "pitta": "fire — driven, hot, decisive",
+        "kapha": "water/earth — stable, slow, nurturing",
+        "matching_note": "Same-nadi marriage is classically forbidden — creates health/progeny karma."
+      },
+      "varna": ["brahmin", "kshatriya", "vaishya", "shudra"],
+      "guna": ["sattva", "rajas", "tamas"],
+      "tattva": ["earth", "water", "fire", "air", "ether"],
+      "rashi_groups": {
+        "agni_tattva_signs": ["Aries", "Leo", "Sagittarius"],
+        "prithvi_tattva_signs": ["Taurus", "Virgo", "Capricorn"],
+        "vayu_tattva_signs": ["Gemini", "Libra", "Aquarius"],
+        "jala_tattva_signs": ["Cancer", "Scorpio", "Pisces"]
+      }
+    },
+    "gandanta_nakshatras": [
+      "Revati (last pada — 29°20' Pisces to 30° Pisces)",
+      "Ashwini (first pada — 0° Aries to 0°40' Aries)",
+      "Ashlesha (last pada — 29°20' Cancer to 30° Cancer)",
+      "Magha (first pada — 0° Leo to 0°40' Leo)",
+      "Jyeshtha (last pada — 29°20' Scorpio to 30° Scorpio)",
+      "Mula (first pada — 0° Sagittarius to 0°40' Sagittarius)"
+    ],
+    "evaluation_principle": "A planet in a nakshatra is colored by (a) the nakshatra deity's archetype, (b) the nakshatra lord's condition, (c) the pada's navamsa sign. The dispositor chain — planet → nakshatra lord → nakshatra lord's nakshatra lord — reveals the soul's deeper karmic pattern."
+  },
+  "nakshatras": {
+    "Ashwini": {
+      "id": "nakshatra:Ashwini",
+      "number": 1,
+      "span": "0°00' to 13°20' Aries",
+      "lord": "Ketu",
+      "deity": "Ashwini Kumaras (divine twin physicians)",
+      "symbol": "horse's head",
+      "gana": "deva",
+      "yoni": "horse (male)",
+      "nadi": "vata",
+      "varna": "vaishya",
+      "guna": "rajas",
+      "tattva": "earth (in Aries sign)",
+      "shakti": "to heal quickly",
+      "core_meaning": "The pioneer healer. First impulse, swift action, miraculous recovery.",
+      "psychology": {
+        "drive": "to initiate and heal at speed",
+        "shadow": "impatience, recklessness, head-injury risk",
+        "gift": "vitality, pioneering courage, natural healing ability"
+      },
+      "career_themes": ["medicine", "surgery", "emergency response", "sports", "veterinary", "pioneering startups", "transportation"],
+      "relationship_style": "fast attraction, can lose interest quickly, restless",
+      "spiritual_notes": "[[planet:Ketu]]-ruled — past-life mastery of healing, often quick to spiritual insight, may shun gradual paths",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "raw pioneer energy"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "grounded healer, material results"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "intellectual healer, communication"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "emotional healer, nurturing physician"}
+      ]
+    },
+    "Bharani": {
+      "id": "nakshatra:Bharani",
+      "number": 2,
+      "span": "13°20' to 26°40' Aries",
+      "lord": "Venus",
+      "deity": "Yama (god of death and dharma)",
+      "symbol": "yoni / vulva",
+      "gana": "manushya",
+      "yoni": "elephant (male)",
+      "nadi": "pitta",
+      "varna": "mleccha (outcaste)",
+      "guna": "rajas",
+      "tattva": "earth",
+      "shakti": "to take things away, to bear/birth",
+      "core_meaning": "The bearer. Carries life and death; learns through extremes of pleasure and restraint.",
+      "psychology": {
+        "drive": "to bear what others cannot, to taste both sides",
+        "shadow": "indulgence, sexual obsession, harsh judgment",
+        "gift": "creative power, ability to birth new realities, fierce protector"
+      },
+      "career_themes": ["obstetrics", "creative arts", "entertainment", "fashion", "judiciary", "funeral services", "anything involving life-cycle"],
+      "relationship_style": "magnetic, sexual, possessive, fertile, intense",
+      "spiritual_notes": "Yama-ruled — natural understanding of karma, dharma vs. desire; spiritual maturation often through restraint after indulgence",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "dramatic creative force"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "disciplined creative service"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "artistic, sensual partnership"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "intense sexual transformation"}
+      ]
+    },
+    "Krittika": {
+      "id": "nakshatra:Krittika",
+      "number": 3,
+      "span": "26°40' Aries to 10°00' Taurus",
+      "lord": "Sun",
+      "deity": "Agni (fire)",
+      "symbol": "razor / flame / knife",
+      "gana": "rakshasa",
+      "yoni": "sheep (female)",
+      "nadi": "kapha",
+      "varna": "brahmin",
+      "guna": "rajas",
+      "tattva": "earth",
+      "shakti": "to burn away impurity",
+      "core_meaning": "The purifier. Cuts away what is false; sharp, ambitious, principled fire.",
+      "psychology": {
+        "drive": "to purify and command",
+        "shadow": "sharp criticism, anger, ego-pride, cutting speech",
+        "gift": "leadership, ability to refine others, dharmic clarity"
+      },
+      "career_themes": ["military", "surgery", "metallurgy", "cooking", "fire-related work", "leadership", "critical analysis"],
+      "relationship_style": "principled, demanding, protective, can wound with words",
+      "spiritual_notes": "Sun-ruled brahmin nakshatra — pure dharma orientation; agni-sadhana (fire rituals) natural; pride must be burnt as offering",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "dharmic fire (in Aries portion)"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "disciplined ambition (in Taurus portion)"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "visionary purification"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "compassionate refinement"}
+      ]
+    },
+    "Rohini": {
+      "id": "nakshatra:Rohini",
+      "number": 4,
+      "span": "10°00' to 23°20' Taurus",
+      "lord": "Moon",
+      "deity": "Brahma / Prajapati (creator)",
+      "symbol": "chariot / ox-cart / banyan tree",
+      "gana": "manushya",
+      "yoni": "serpent (male)",
+      "nadi": "kapha",
+      "varna": "shudra",
+      "guna": "rajas",
+      "tattva": "earth",
+      "shakti": "to grow, to create, to materialize",
+      "core_meaning": "The favorite. Moon's exaltation home — beauty, fertility, the power to make things flourish.",
+      "psychology": {
+        "drive": "to manifest and to be loved",
+        "shadow": "vanity, possessiveness, sensual indulgence",
+        "gift": "creative power, beauty, magnetic attraction, fertility"
+      },
+      "career_themes": ["art", "music", "agriculture", "real estate", "luxury goods", "fashion", "food", "anything that grows or beautifies"],
+      "relationship_style": "deeply loving, possessive, sensual, family-oriented, fertile",
+      "spiritual_notes": "Moon-ruled — devotional bhakti through beauty; risk of attachment to forms; sadhana matures through releasing favorites",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "creative initiation"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "sensual abundance"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "intellectual beauty"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "emotional fertility"}
+      ]
+    },
+    "Mrigashira": {
+      "id": "nakshatra:Mrigashira",
+      "number": 5,
+      "span": "23°20' Taurus to 06°40' Gemini",
+      "lord": "Mars",
+      "deity": "Soma (moon nectar)",
+      "symbol": "deer's head",
+      "gana": "deva",
+      "yoni": "serpent (female)",
+      "nadi": "vata",
+      "varna": "farmer",
+      "guna": "tamas",
+      "tattva": "earth (Taurus) / earth (Gemini)",
+      "shakti": "to seek, to search, to find fulfillment",
+      "core_meaning": "The seeker. Gentle restless mind always searching for the next horizon.",
+      "psychology": {
+        "drive": "to search for what is true, beautiful, and not-yet-found",
+        "shadow": "restlessness, suspicion, never settling",
+        "gift": "curiosity, gentleness, refined taste, scholarly mind"
+      },
+      "career_themes": ["research", "writing", "travel", "exploration", "communication", "perfume/aromatics", "investigative journalism"],
+      "relationship_style": "gentle, curious, conversational, can be elusive",
+      "spiritual_notes": "Mars-ruled but soma-deity — searching for divine nectar; pilgrimage natural; restlessness ends in meditation",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "creative search"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "analytical refinement"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "partnered seeking"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "deep transformative search"}
+      ]
+    },
+    "Ardra": {
+      "id": "nakshatra:Ardra",
+      "number": 6,
+      "span": "06°40' to 20°00' Gemini",
+      "lord": "Rahu",
+      "deity": "Rudra (storm form of Shiva)",
+      "symbol": "teardrop / human head",
+      "gana": "manushya",
+      "yoni": "dog (female)",
+      "nadi": "vata",
+      "varna": "butcher",
+      "guna": "tamas",
+      "tattva": "water (storm)",
+      "shakti": "to make effort, to destroy in order to renew",
+      "core_meaning": "The storm. Sharp intellect that breaks things to rebuild them better.",
+      "psychology": {
+        "drive": "to penetrate, to question, to disturb stagnation",
+        "shadow": "cynicism, destructive criticism, emotional turbulence, mental restlessness",
+        "gift": "research mind, ability to dismantle illusions, technological brilliance"
+      },
+      "career_themes": ["research", "data science", "engineering", "weather/meteorology", "psychology", "investigation", "tech innovation", "destructive industries that rebuild"],
+      "relationship_style": "intense, intellectually demanding, can be emotionally stormy",
+      "spiritual_notes": "Rudra-Rahu combination — tears of transformation; sadhana through fierce questioning of all assumptions; mantra Om Namah Shivaya",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "philosophical storm"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structural breakthrough"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "innovative dismantling"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "mystical dissolution"}
+      ]
+    },
+    "Punarvasu": {
+      "id": "nakshatra:Punarvasu",
+      "number": 7,
+      "span": "20°00' Gemini to 03°20' Cancer",
+      "lord": "Jupiter",
+      "deity": "Aditi (mother of the gods, infinite space)",
+      "symbol": "quiver of arrows / bow / house",
+      "gana": "deva",
+      "yoni": "cat (female)",
+      "nadi": "vata",
+      "varna": "vaishya",
+      "guna": "sattva",
+      "tattva": "water",
+      "shakti": "to return, to renew, to come home",
+      "core_meaning": "The return. The home that one always rediscovers; renewal of light after darkness.",
+      "psychology": {
+        "drive": "to return to wholeness after wandering",
+        "shadow": "wandering without anchor, repeating same patterns",
+        "gift": "resilience, ability to start over, wisdom of cycles, deep faith"
+      },
+      "career_themes": ["teaching", "philosophy", "travel", "publishing", "writing", "real estate", "hospitality", "spiritual counseling"],
+      "relationship_style": "loyal across distances, often reconciles after separation, family-oriented",
+      "spiritual_notes": "Jupiter-Aditi — boundless mother grace; sadhana of returning to source after every fall; faith in renewal",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "fresh start"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "grounded return"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "communicating wisdom"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "emotional homecoming (in Cancer portion — most nurturing)"}
+      ]
+    },
+    "Pushya": {
+      "id": "nakshatra:Pushya",
+      "number": 8,
+      "span": "03°20' to 16°40' Cancer",
+      "lord": "Saturn",
+      "deity": "Brihaspati (Jupiter, teacher of the gods)",
+      "symbol": "cow's udder / lotus / arrow",
+      "gana": "deva",
+      "yoni": "sheep (male)",
+      "nadi": "pitta",
+      "varna": "kshatriya",
+      "guna": "tamas",
+      "tattva": "water",
+      "shakti": "to nourish completely, to bless",
+      "core_meaning": "The nourisher. Most auspicious nakshatra — gives, blesses, protects without expecting return.",
+      "psychology": {
+        "drive": "to nourish and bless others",
+        "shadow": "over-giving, self-sacrifice, dependency in those nourished",
+        "gift": "spiritual wealth, protection, capacity to bless, dharmic teaching"
+      },
+      "career_themes": ["teaching", "spiritual counseling", "food/dairy", "healing", "child care", "philanthropy", "religious work"],
+      "relationship_style": "deeply nurturing, motherly/fatherly, devotional",
+      "spiritual_notes": "Saturn-Brihaspati combination — disciplined wisdom; most blessed nakshatra for spiritual sadhana; Pushya Amrit yoga is a powerful muhurta",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "regal blessing"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "humble service"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "partnered nourishment"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "transformative blessing"}
+      ]
+    },
+    "Ashlesha": {
+      "id": "nakshatra:Ashlesha",
+      "number": 9,
+      "span": "16°40' to 30°00' Cancer",
+      "lord": "Mercury",
+      "deity": "Naga (serpent deities)",
+      "symbol": "coiled serpent",
+      "gana": "rakshasa",
+      "yoni": "cat (male)",
+      "nadi": "kapha",
+      "varna": "mleccha",
+      "guna": "sattva",
+      "tattva": "water",
+      "shakti": "to embrace, to coil, to hypnotize",
+      "core_meaning": "The embrace. Serpent wisdom — penetrating, hypnotic, healing or poisoning, kundalini.",
+      "psychology": {
+        "drive": "to penetrate hidden layers, to hold close what others fear",
+        "shadow": "manipulation, possessiveness, deceit, poisonous speech",
+        "gift": "kundalini insight, hypnotic charm, healing through poison-knowledge"
+      },
+      "career_themes": ["psychology", "occult", "hypnotherapy", "pharmacology", "snake-handling/herpetology", "investigation", "tantra"],
+      "relationship_style": "intense, possessive, can be possessing or smothering",
+      "spiritual_notes": "Mercury-Naga combination — kundalini awakening; serpent wisdom; gandanta nakshatra last pada — karmic transformation",
+      "gandanta": "Last pada (29°20'-30° Cancer) is gandanta — deep karmic knot",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "philosophical depth"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structured occult"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "innovative serpent wisdom"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "mystical kundalini (gandanta)"}
+      ]
+    },
+    "Magha": {
+      "id": "nakshatra:Magha",
+      "number": 10,
+      "span": "0°00' to 13°20' Leo",
+      "lord": "Ketu",
+      "deity": "Pitris (ancestors)",
+      "symbol": "royal throne / palanquin",
+      "gana": "rakshasa",
+      "yoni": "rat (male)",
+      "nadi": "kapha",
+      "varna": "shudra",
+      "guna": "tamas",
+      "tattva": "fire (Leo)",
+      "shakti": "to leave the body, to honor lineage",
+      "core_meaning": "The throne. Royal lineage carrier; pride of ancestry; karmic responsibility to the lineage.",
+      "psychology": {
+        "drive": "to honor ancestors and uphold lineage dignity",
+        "shadow": "pride of birth, ancestral karmic burden, [[concept:Pitru_Dosha]] activation",
+        "gift": "natural authority, ancestral wisdom, lineage continuity"
+      },
+      "career_themes": ["leadership", "government", "law", "history", "genealogy", "royal/ceremonial roles", "religious authority"],
+      "relationship_style": "proud, traditional, lineage-conscious, dignified",
+      "spiritual_notes": "Ketu-Pitri combination — ancestral karma central; pitri tarpana essential sadhana; gandanta first pada",
+      "gandanta": "First pada (0°-0°40' Leo) is gandanta — ancestral karma intensified",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "ancestral courage (gandanta)"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "lineage wealth"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "lineage teaching"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "ancestral nurturing"}
+      ]
+    },
+    "Purva_Phalguni": {
+      "id": "nakshatra:Purva_Phalguni",
+      "number": 11,
+      "span": "13°20' to 26°40' Leo",
+      "lord": "Venus",
+      "deity": "Bhaga (god of fortune, marital union)",
+      "symbol": "front legs of bed / fig tree / hammock",
+      "gana": "manushya",
+      "yoni": "rat (female)",
+      "nadi": "pitta",
+      "varna": "brahmin",
+      "guna": "rajas",
+      "tattva": "fire",
+      "shakti": "to give creative pleasure, to enjoy",
+      "core_meaning": "The front of the bed. Pleasure, leisure, sensuality, the joy of creative rest.",
+      "psychology": {
+        "drive": "to enjoy and to create pleasure for self and others",
+        "shadow": "indolence, hedonism, vanity, taking comfort for granted",
+        "gift": "creative joy, magnetic charm, ability to share delight"
+      },
+      "career_themes": ["entertainment", "hospitality", "luxury", "performing arts", "fashion", "tourism", "wedding industry", "comfort goods"],
+      "relationship_style": "playful, sensual, romantic, fun-loving, can be self-indulgent",
+      "spiritual_notes": "Venus-Bhaga — sacred sensuality; pleasure as offering; sadhana through grateful enjoyment without grasping",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "regal pleasure"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "refined enjoyment"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "partnered romance"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "intense sensual depth"}
+      ]
+    },
+    "Uttara_Phalguni": {
+      "id": "nakshatra:Uttara_Phalguni",
+      "number": 12,
+      "span": "26°40' Leo to 10°00' Virgo",
+      "lord": "Sun",
+      "deity": "Aryaman (god of contracts and patronage)",
+      "symbol": "back legs of bed / four legs of cot",
+      "gana": "manushya",
+      "yoni": "cow (male/bull)",
+      "nadi": "vata",
+      "varna": "kshatriya",
+      "guna": "rajas",
+      "tattva": "fire (Leo) / earth (Virgo)",
+      "shakti": "to give through contracts, to honor agreements",
+      "core_meaning": "The back of the bed. Loyalty, contracts, the lasting bond after the romance settles.",
+      "psychology": {
+        "drive": "to honor commitments and serve patronage",
+        "shadow": "stubbornness, formality over feeling, transactional bonds",
+        "gift": "reliability, loyalty, ability to serve enduringly"
+      },
+      "career_themes": ["public service", "patronage roles", "marriage counseling", "law", "contracts", "social work", "consulting"],
+      "relationship_style": "loyal, committed, formal, long-lasting, traditional",
+      "spiritual_notes": "Sun-Aryaman — sacred contracts; dharma of one's given word; marriage and patronage as sadhana",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "dharmic loyalty"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structural commitment"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "humanitarian patronage"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "compassionate service"}
+      ]
+    },
+    "Hasta": {
+      "id": "nakshatra:Hasta",
+      "number": 13,
+      "span": "10°00' to 23°20' Virgo",
+      "lord": "Moon",
+      "deity": "Savitar (sun's creative aspect)",
+      "symbol": "hand / fist / palm",
+      "gana": "deva",
+      "yoni": "buffalo (female)",
+      "nadi": "vata",
+      "varna": "vaishya",
+      "guna": "rajas",
+      "tattva": "earth",
+      "shakti": "to manifest with the hand, skill in craft",
+      "core_meaning": "The hand. Skill, craft, dexterity, manifestation through skilled action.",
+      "psychology": {
+        "drive": "to make with one's own hands, to demonstrate skill",
+        "shadow": "perfectionism, anxiety about details, manipulation",
+        "gift": "craftsmanship, healing touch, manifestation power, attention to detail"
+      },
+      "career_themes": ["craft", "art", "massage/healing touch", "surgery", "calligraphy", "manufacturing", "skilled trades", "design"],
+      "relationship_style": "attentive, helpful, service-oriented, can be controlling",
+      "spiritual_notes": "Moon-Savitar — creative mind; mudra and hand-mantra sadhana natural; Gayatri mantra association",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "pioneering skill"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "material craftsmanship"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "skillful communication"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "healing touch"}
+      ]
+    },
+    "Chitra": {
+      "id": "nakshatra:Chitra",
+      "number": 14,
+      "span": "23°20' Virgo to 06°40' Libra",
+      "lord": "Mars",
+      "deity": "Tvashtar / Vishwakarma (cosmic architect)",
+      "symbol": "shining jewel / bright pearl",
+      "gana": "rakshasa",
+      "yoni": "tiger (female)",
+      "nadi": "pitta",
+      "varna": "shudra",
+      "guna": "tamas",
+      "tattva": "earth (Virgo) / air (Libra)",
+      "shakti": "to accumulate merit through bright deeds",
+      "core_meaning": "The brilliant jewel. Design, architecture, the visible beauty of organized form.",
+      "psychology": {
+        "drive": "to design, to make visible beauty, to shine",
+        "shadow": "vanity, illusion of brilliance, ego-display",
+        "gift": "architectural vision, aesthetic mastery, magnetic radiance"
+      },
+      "career_themes": ["architecture", "design", "engineering", "fashion", "jewellery", "city planning", "creative direction", "luxury"],
+      "relationship_style": "magnetic, image-conscious, aesthetic, can be vain",
+      "spiritual_notes": "Mars-Tvashtar — divine craftsmanship; making the formless take beautiful form; vastu sadhana",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "regal brilliance"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "refined design"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "balanced aesthetic"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "deep transformative art"}
+      ]
+    },
+    "Swati": {
+      "id": "nakshatra:Swati",
+      "number": 15,
+      "span": "06°40' to 20°00' Libra",
+      "lord": "Rahu",
+      "deity": "Vayu (wind)",
+      "symbol": "young shoot in wind / coral",
+      "gana": "deva",
+      "yoni": "buffalo (male)",
+      "nadi": "kapha",
+      "varna": "butcher",
+      "guna": "tamas",
+      "tattva": "air",
+      "shakti": "to scatter like wind, to move independently",
+      "core_meaning": "The independent wind. Self-directed, diplomatic, sensitive to subtle currents.",
+      "psychology": {
+        "drive": "to move freely and harmonize independently",
+        "shadow": "restlessness, indecision, isolation from rootedness",
+        "gift": "diplomacy, independence, ability to read subtle social winds, trade acumen"
+      },
+      "career_themes": ["diplomacy", "trade", "law", "import-export", "consultancy", "freelance", "music", "wind-related (aviation, breath-work)"],
+      "relationship_style": "independent, diplomatic, freedom-needing, kind but un-clingy",
+      "spiritual_notes": "Rahu-Vayu — pranayama natural; spiritual independence; sadhana of moving like wind without attachment",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "philosophical freedom"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structured independence"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "humanitarian innovation"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "mystical wind"}
+      ]
+    },
+    "Vishakha": {
+      "id": "nakshatra:Vishakha",
+      "number": 16,
+      "span": "20°00' Libra to 03°20' Scorpio",
+      "lord": "Jupiter",
+      "deity": "Indra-Agni (dual deity of war and fire)",
+      "symbol": "decorated archway / potter's wheel",
+      "gana": "rakshasa",
+      "yoni": "tiger (male)",
+      "nadi": "kapha",
+      "varna": "mleccha",
+      "guna": "sattva",
+      "tattva": "air (Libra) / water (Scorpio)",
+      "shakti": "to achieve many goals, to win after struggle",
+      "core_meaning": "The forked branch / triumphal arch. Goal-oriented, determined, achievement through focused intensity.",
+      "psychology": {
+        "drive": "to achieve and to win against odds",
+        "shadow": "obsession with goals, impatience, sharp tongue when blocked",
+        "gift": "determination, multi-tasking, leadership in pursuit of dharmic goals"
+      },
+      "career_themes": ["leadership", "politics", "management", "achievement-oriented careers", "pottery/ceramics", "religious leadership", "competitive fields"],
+      "relationship_style": "passionate, goal-shared, can prioritize ambition over intimacy",
+      "spiritual_notes": "Jupiter-Indragni — dharmic ambition; sadhana of channeling fire of desire into spiritual goal",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "fiery achievement"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "material victory"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "intellectual triumph"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "emotional intensity"}
+      ]
+    },
+    "Anuradha": {
+      "id": "nakshatra:Anuradha",
+      "number": 17,
+      "span": "03°20' to 16°40' Scorpio",
+      "lord": "Saturn",
+      "deity": "Mitra (god of friendship and contracts)",
+      "symbol": "lotus / staff / triumphal archway",
+      "gana": "deva",
+      "yoni": "deer (female)",
+      "nadi": "pitta",
+      "varna": "shudra",
+      "guna": "tamas",
+      "tattva": "water",
+      "shakti": "to worship, to befriend, to build devotion",
+      "core_meaning": "The follower of Radha. Devotion, friendship, the disciplined ability to honor others.",
+      "psychology": {
+        "drive": "to devote and to befriend deeply",
+        "shadow": "loneliness when devotion isn't returned, secret resentment",
+        "gift": "devotional capacity, loyal friendship, leadership through service"
+      },
+      "career_themes": ["leadership-through-service", "organizational management", "diplomacy", "spiritual community building", "counseling", "international business"],
+      "relationship_style": "devoted, friendly, loyal, capable of deep long-term bonds",
+      "spiritual_notes": "Saturn-Mitra — discipline of friendship; bhakti sadhana; one of the best nakshatras for guru-disciple bond",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "regal devotion"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "service-devotion"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "partnered devotion"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "transformative bhakti"}
+      ]
+    },
+    "Jyeshtha": {
+      "id": "nakshatra:Jyeshtha",
+      "number": 18,
+      "span": "16°40' to 30°00' Scorpio",
+      "lord": "Mercury",
+      "deity": "Indra (king of gods)",
+      "symbol": "earring / circular amulet / umbrella",
+      "gana": "rakshasa",
+      "yoni": "deer (male)",
+      "nadi": "vata",
+      "varna": "butcher",
+      "guna": "sattva",
+      "tattva": "water",
+      "shakti": "to rise to top through merit, to protect and conquer",
+      "core_meaning": "The elder. The eldest by merit; carries responsibility, protection, secret power.",
+      "psychology": {
+        "drive": "to be the eldest/best and protect others",
+        "shadow": "burden of responsibility, secret resentment, loneliness of authority",
+        "gift": "leadership, protective power, hidden wisdom, ability to bear responsibility"
+      },
+      "career_themes": ["senior leadership", "elder/eldest sibling roles", "protection services", "secret services", "management", "research", "yoga/spiritual mastery"],
+      "relationship_style": "protective, responsible, can be controlling, secretive",
+      "spiritual_notes": "Mercury-Indra — kingly intellect; gandanta last pada — karmic responsibility; sadhana of releasing the burden of being eldest",
+      "gandanta": "Last pada (29°20'-30° Scorpio) is gandanta — deep karmic burden",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "dharmic leadership"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structured authority"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "visionary leadership"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "mystical responsibility (gandanta)"}
+      ]
+    },
+    "Mula": {
+      "id": "nakshatra:Mula",
+      "number": 19,
+      "span": "0°00' to 13°20' Sagittarius",
+      "lord": "Ketu",
+      "deity": "Nirriti (goddess of dissolution)",
+      "symbol": "bunch of roots / lion's tail",
+      "gana": "rakshasa",
+      "yoni": "dog (male)",
+      "nadi": "vata",
+      "varna": "butcher",
+      "guna": "tamas",
+      "tattva": "fire",
+      "shakti": "to break apart, to find the root",
+      "core_meaning": "The root. Goes to the bottom of things; dissolves the inessential; deep researcher.",
+      "psychology": {
+        "drive": "to uproot and find what is essential",
+        "shadow": "destructive criticism, restlessness, sudden upheavals, anti-establishment",
+        "gift": "deep research, philosophical insight, ability to find root causes, spiritual liberation"
+      },
+      "career_themes": ["research (deep)", "philosophy", "investigation", "alternative healing", "herbal medicine", "spiritual teaching", "psychology", "uprooting careers"],
+      "relationship_style": "intense, can be destructive of comfortable bonds, demands depth",
+      "spiritual_notes": "Ketu-Nirriti — deep dissolution; gandanta first pada; one of the most karmically intense nakshatras; sadhana through embracing destruction as renewal",
+      "gandanta": "First pada (0°-0°40' Sagittarius) is gandanta — karmic dissolution and rebirth",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "uprooting courage (gandanta)"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "material uprooting"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "intellectual deconstruction"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "emotional release"}
+      ]
+    },
+    "Purva_Ashadha": {
+      "id": "nakshatra:Purva_Ashadha",
+      "number": 20,
+      "span": "13°20' to 26°40' Sagittarius",
+      "lord": "Venus",
+      "deity": "Apas (goddess of waters)",
+      "symbol": "fan / winnowing basket / elephant tusk",
+      "gana": "manushya",
+      "yoni": "monkey (male)",
+      "nadi": "kapha",
+      "varna": "brahmin",
+      "guna": "rajas",
+      "tattva": "fire",
+      "shakti": "to invigorate, to inspire, undefeated power",
+      "core_meaning": "The earlier invincible. Inspires others; cannot be defeated through proper means; purifying water.",
+      "psychology": {
+        "drive": "to inspire and remain undefeated",
+        "shadow": "stubbornness, refusal to compromise, pride in invincibility",
+        "gift": "inspirational power, water/purification mastery, ability to motivate masses"
+      },
+      "career_themes": ["leadership", "motivational speaking", "water-related work", "philosophy", "teaching", "competitive sports", "naval/maritime", "purification industries"],
+      "relationship_style": "passionate, inspiring, demanding, can be stubborn",
+      "spiritual_notes": "Venus-Apas — purification through water; sadhana of holy water/river worship; inspirational dharma",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "regal inspiration"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "refined purification"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "diplomatic inspiration"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "transformative invincibility"}
+      ]
+    },
+    "Uttara_Ashadha": {
+      "id": "nakshatra:Uttara_Ashadha",
+      "number": 21,
+      "span": "26°40' Sagittarius to 10°00' Capricorn",
+      "lord": "Sun",
+      "deity": "Vishvedevas (universal gods)",
+      "symbol": "elephant tusk / planks of bed",
+      "gana": "manushya",
+      "yoni": "mongoose (male — no female pair, considered single)",
+      "nadi": "kapha",
+      "varna": "kshatriya",
+      "guna": "sattva",
+      "tattva": "fire (Sagittarius) / earth (Capricorn)",
+      "shakti": "to give unchallengeable victory",
+      "core_meaning": "The later invincible. Permanent victory through dharma and patience; universal dharma.",
+      "psychology": {
+        "drive": "to win permanently through right action",
+        "shadow": "perfectionism, slow to act, burdened by responsibility for all",
+        "gift": "lasting achievement, dharmic leadership, universal vision"
+      },
+      "career_themes": ["government leadership", "judiciary", "philosophy", "humanitarian work", "long-term institutional building", "elephant/cow-related (sacred)", "universal causes"],
+      "relationship_style": "loyal, dharmic, slow to commit but lasting, universal-minded",
+      "spiritual_notes": "Sun-Vishvedevas — universal dharma; sadhana that benefits all; permanent victory through right means",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "dharmic victory"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structural dharma"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "humanitarian dharma"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "compassionate universal vision"}
+      ]
+    },
+    "Shravana": {
+      "id": "nakshatra:Shravana",
+      "number": 22,
+      "span": "10°00' to 23°20' Capricorn",
+      "lord": "Moon",
+      "deity": "Vishnu (preserver)",
+      "symbol": "three footprints / ear",
+      "gana": "deva",
+      "yoni": "monkey (female)",
+      "nadi": "kapha",
+      "varna": "mleccha",
+      "guna": "rajas",
+      "tattva": "earth",
+      "shakti": "to connect, to listen, to learn through hearing",
+      "core_meaning": "The listener. Sacred hearing — receives wisdom through listening; preserver of tradition.",
+      "psychology": {
+        "drive": "to listen deeply and preserve what is heard",
+        "shadow": "gossip, over-listening to others, losing own voice",
+        "gift": "exceptional learning ability, traditional knowledge, wise counsel"
+      },
+      "career_themes": ["teaching", "scholarship", "media/audio", "counseling", "music (vocal)", "linguistics", "traditional knowledge preservation", "audiology"],
+      "relationship_style": "attentive listener, traditional, devoted, can be gossip-prone",
+      "spiritual_notes": "Moon-Vishnu — shravana bhakti (devotion through listening); scripture-listening sadhana; ear is sacred organ",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "active listening"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "grounded scholarship"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "communicating wisdom"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "nurturing through hearing"}
+      ]
+    },
+    "Dhanishta": {
+      "id": "nakshatra:Dhanishta",
+      "number": 23,
+      "span": "23°20' Capricorn to 06°40' Aquarius",
+      "lord": "Mars",
+      "deity": "Eight Vasus (elemental gods)",
+      "symbol": "drum / flute",
+      "gana": "rakshasa",
+      "yoni": "lion (female)",
+      "nadi": "pitta",
+      "varna": "farmer",
+      "guna": "tamas",
+      "tattva": "earth (Capricorn) / air (Aquarius)",
+      "shakti": "wealth and fame through rhythm and music",
+      "core_meaning": "The wealthiest. Rhythmic mastery — drumbeat of dharma; wealth, music, group power.",
+      "psychology": {
+        "drive": "to master rhythm and to amass wealth/recognition",
+        "shadow": "materialism, pride of wealth, loneliness in marriage (Dhanishta has classical 'Kuja Dosha'-like marital difficulty)",
+        "gift": "musical/rhythmic talent, wealth attraction, group leadership"
+      },
+      "career_themes": ["music (especially percussion)", "wealth management", "group enterprises", "real estate", "stock market", "military music/bands", "earth-element work"],
+      "relationship_style": "magnetic, rhythmic, can have marriage delays/difficulties; classical caution about marriage timing",
+      "spiritual_notes": "Mars-Vasus — element mastery; rhythm as sadhana; mantra/drum practice natural",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "regal rhythm"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "precise musicianship"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "harmonious group"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "transformative wealth"}
+      ]
+    },
+    "Shatabhisha": {
+      "id": "nakshatra:Shatabhisha",
+      "number": 24,
+      "span": "06°40' to 20°00' Aquarius",
+      "lord": "Rahu",
+      "deity": "Varuna (god of cosmic waters and oaths)",
+      "symbol": "empty circle / 100 physicians / 100 stars",
+      "gana": "rakshasa",
+      "yoni": "horse (female)",
+      "nadi": "vata",
+      "varna": "butcher",
+      "guna": "tamas",
+      "tattva": "air",
+      "shakti": "to heal hidden disease, to reveal truth from concealment",
+      "core_meaning": "The hundred healers. Healing through hidden methods; secret-keeper; mystical research.",
+      "psychology": {
+        "drive": "to heal what others cannot reach, to research hidden truths",
+        "shadow": "secrecy, isolation, addiction (alcohol/escapism), conspiracy-mindedness",
+        "gift": "unconventional healing, mystical insight, research into hidden, astrological/astronomical insight"
+      },
+      "career_themes": ["alternative medicine", "research", "astrology", "astronomy", "tech (hidden code)", "psychology", "alcohol/water purification", "secret services"],
+      "relationship_style": "secretive, intellectually deep, freedom-loving, can be elusive",
+      "spiritual_notes": "Rahu-Varuna — oath-binding sadhana; pranayama and silent retreat; nakshatra of astrologers and mystics",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "philosophical research"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structured occult"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "innovative healing"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "mystical dissolution"}
+      ]
+    },
+    "Purva_Bhadrapada": {
+      "id": "nakshatra:Purva_Bhadrapada",
+      "number": 25,
+      "span": "20°00' Aquarius to 03°20' Pisces",
+      "lord": "Jupiter",
+      "deity": "Aja Ekapada (one-footed goat, form of Shiva)",
+      "symbol": "two faces / front legs of funeral cot / sword",
+      "gana": "manushya",
+      "yoni": "lion (male)",
+      "nadi": "vata",
+      "varna": "brahmin",
+      "guna": "sattva",
+      "tattva": "air (Aquarius) / water (Pisces)",
+      "shakti": "to elevate spiritually through fire and intensity",
+      "core_meaning": "The earlier blessed feet. Intense spiritual seeking; transformational fire; the firewalker.",
+      "psychology": {
+        "drive": "to burn through illusion and reach the heights",
+        "shadow": "extremism, anxiety, paranoia, sleep issues, fear of death",
+        "gift": "intense spiritual realization, ability to face death, fierce dharmic protection"
+      },
+      "career_themes": ["intense spiritual work", "occult", "tantra", "research", "philosophy", "cremation/funeral services", "psychology of extremes", "fire-rituals"],
+      "relationship_style": "intense, demanding, transformational, can be hot-cold",
+      "spiritual_notes": "Jupiter-Aja Ekapada — fierce Shiva; sadhana of fire and surrender; the nakshatra of intense spiritual seekers",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Aries", "theme": "fierce initiation"},
+        {"pada": 2, "navamsa_sign": "Taurus", "theme": "material grounding of intensity"},
+        {"pada": 3, "navamsa_sign": "Gemini", "theme": "intellectual extremity"},
+        {"pada": 4, "navamsa_sign": "Cancer", "theme": "emotional intensity"}
+      ]
+    },
+    "Uttara_Bhadrapada": {
+      "id": "nakshatra:Uttara_Bhadrapada",
+      "number": 26,
+      "span": "03°20' to 16°40' Pisces",
+      "lord": "Saturn",
+      "deity": "Ahir Budhnya (serpent of the deep)",
+      "symbol": "back legs of funeral cot / two-headed serpent",
+      "gana": "manushya",
+      "yoni": "cow (female)",
+      "nadi": "pitta",
+      "varna": "kshatriya",
+      "guna": "tamas",
+      "tattva": "water",
+      "shakti": "to bring rain of compassion from the depths",
+      "core_meaning": "The later blessed feet. Deep wisdom from the depths; compassionate teacher; mature spirituality.",
+      "psychology": {
+        "drive": "to bring depth-wisdom into compassionate teaching",
+        "shadow": "withdrawal, depressive depths, isolating wisdom",
+        "gift": "deep wisdom, compassionate teaching, ability to dwell in depths and bring up treasures"
+      },
+      "career_themes": ["philosophy", "deep counseling", "spiritual teaching", "water/ocean work", "mature creative arts", "depth psychology", "ancestral healing"],
+      "relationship_style": "deep, compassionate, slow to commit but eternally loyal",
+      "spiritual_notes": "Saturn-Ahir Budhnya — depths of cosmic serpent (kundalini); sadhana of patience and depth; one of the most spiritually mature nakshatras",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Leo", "theme": "regal compassion"},
+        {"pada": 2, "navamsa_sign": "Virgo", "theme": "refined depth-service"},
+        {"pada": 3, "navamsa_sign": "Libra", "theme": "compassionate partnership"},
+        {"pada": 4, "navamsa_sign": "Scorpio", "theme": "transformative depth-wisdom"}
+      ]
+    },
+    "Revati": {
+      "id": "nakshatra:Revati",
+      "number": 27,
+      "span": "16°40' to 30°00' Pisces",
+      "lord": "Mercury",
+      "deity": "Pushan (nourisher, protector of travelers)",
+      "symbol": "fish / drum / pair of fish",
+      "gana": "deva",
+      "yoni": "elephant (female)",
+      "nadi": "kapha",
+      "varna": "shudra",
+      "guna": "sattva",
+      "tattva": "water",
+      "shakti": "to nourish, to complete the journey, to lead souls home",
+      "core_meaning": "The wealthy. Completion, nourishment, the safe guide; the soul returning home.",
+      "psychology": {
+        "drive": "to complete cycles and guide others home",
+        "shadow": "over-attachment to safe paths, fear of incompletion, sentimentality",
+        "gift": "guiding wisdom, completion of long journeys, nurturing, foster-parent quality"
+      },
+      "career_themes": ["spiritual guidance", "travel guidance", "veterinary (especially horses)", "completion-work (editor, finisher)", "child care", "elder care", "hospice work"],
+      "relationship_style": "deeply nurturing, devoted, completes long-term bonds, fosters others",
+      "spiritual_notes": "Mercury-Pushan — guide of souls between worlds; last nakshatra of zodiac; gandanta last pada; sadhana of safe completion and surrender",
+      "gandanta": "Last pada (29°20'-30° Pisces) is gandanta — soul-level completion; spiritual endings",
+      "padas": [
+        {"pada": 1, "navamsa_sign": "Sagittarius", "theme": "dharmic completion"},
+        {"pada": 2, "navamsa_sign": "Capricorn", "theme": "structured guidance"},
+        {"pada": 3, "navamsa_sign": "Aquarius", "theme": "humanitarian completion"},
+        {"pada": 4, "navamsa_sign": "Pisces", "theme": "ultimate dissolution / moksha (gandanta)"}
+      ]
+    }
+  }
+}

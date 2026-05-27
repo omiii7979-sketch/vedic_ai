@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "engine": "emotional_interpretation",
+  "description": "Master emotional interpretation engine. Translates astrological data into emotional and psychological insight. Distinguishes prediction (what will happen) from psychology (how it will feel). The Moon, Mercury, and ascendant lord together form the emotional triangle. Cross-links use [[id]] syntax.",
+  "global_principles": {
+    "core": "A chart does not describe events alone — it describes how the soul experiences events. Two people with the same dasha activation experience it differently based on Moon, Mercury, and Lagna lord condition.",
+    "emotional_triangle": {
+      "Moon": "Felt emotion, mood, attachment, what feels safe",
+      "Mercury": "Thoughts about emotion, internal narrative, ability to articulate feelings",
+      "Lagna_lord": "How the body holds emotion, physical-emotional baseline"
+    },
+    "interpretation_principle": "Read what the person FEELS, not just what happens. Distinguish: outer event → inner experience → reactive pattern → lesson."
+  },
+  "moon_psychological_signature": {
+    "principle": "Moon's sign + nakshatra + house + condition = baseline emotional weather.",
+    "moon_in_signs": {
+      "Aries": "Quick-tempered, action-relieving, courageous emotions; needs autonomy. Restless when held back.",
+      "Taurus": "(Exalted) Stable, sensual, slow to upset, slow to release. Comfort-seeking; loyal but possessive.",
+      "Gemini": "Curious, talkative, witty, scattered emotions; needs intellectual variety. Anxious when bored.",
+      "Cancer": "(Own sign) Deeply nurturing, sensitive, mood-cyclical, family-centered. Withdraws into shell when hurt.",
+      "Leo": "Proud, generous, dramatic, needs to be loved openly; emotional grandeur. Withdraws when overlooked.",
+      "Virgo": "Analytical, anxious, service-oriented, perfectionist; emotions filtered through logic. Worries chronically.",
+      "Libra": "Diplomatic, harmony-seeking, conflict-avoidant; emotions in partnerships. Indecisive emotionally.",
+      "Scorpio": "(Debilitated) Intense, secretive, jealous-or-devoted, transformative emotions. All-or-nothing.",
+      "Sagittarius": "Optimistic, philosophical, freedom-loving; emotions sublimated into vision. Avoids emotional weight.",
+      "Capricorn": "Serious, ambitious, emotionally restrained, duty-bound; old-soul mood. Lonely at the top.",
+      "Aquarius": "Detached, humanitarian, eccentric, group-oriented; emotions intellectualized. Distant intimacy.",
+      "Pisces": "Compassionate, dreamy, merging, oceanic emotions; boundary-loss. Escapes when overwhelmed."
+    },
+    "moon_in_houses": {
+      "1": "Emotions visible on face; mood drives identity; sensitive to first impressions",
+      "2": "Emotions tied to family, money, speech; comfort eating risk",
+      "3": "Restless emotional energy; courageous mood; communicative",
+      "4": "(Dig bala) Deep emotional foundation; home-centered; mother prominent",
+      "5": "Romantic emotions; emotional creativity; emotional gambling",
+      "6": "Anxious emotions; emotional eating/health link; service mood",
+      "7": "Emotions sourced from partner; reflective mood; relationship-dependent peace",
+      "8": "Hidden emotions; intense psyche; emotional crises become depth",
+      "9": "Optimistic emotions; faith-driven mood; dharmic emotional center",
+      "10": "Public emotions; career-tied mood; mass-popular but volatile",
+      "11": "Friend-driven emotions; gains lift mood; social emotional support",
+      "12": "Withdrawn emotions; sleep/dream rich; emotional retreat tendency"
+    },
+    "moon_afflictions_emotional_impact": {
+      "Moon_Saturn_yoga_Vish": "Depressive baseline, heavy mood, hard to feel joy without effort; old-soul melancholy",
+      "Moon_Rahu_yoga_Grahan": "Anxiety, paranoia, illusion-prone, mood-swings driven by imagined fears",
+      "Moon_Ketu_yoga_Grahan": "Emotional detachment, withdrawal, mystical mood, sudden emotional shut-downs",
+      "Moon_Mars": "Hot temper, restless emotions, emotional courage; can be aggressive when threatened",
+      "Moon_kemadruma": "Emotional isolation regardless of social fullness; sense of being unseen",
+      "Moon_combust": "Burnt emotion; suppressed mood; difficulty expressing feelings; inner intensity hidden"
+    }
+  },
+  "mercury_thought_signature": {
+    "principle": "Mercury shows how the mind narrates emotion. Strong Mercury = clear inner dialogue; afflicted Mercury = anxious or chaotic inner narrative.",
+    "mercury_in_signs": {
+      "Aries": "Sharp, quick, debate-oriented thinking; impulsive speech",
+      "Taurus": "Slow, practical, stubborn-but-thorough thinking",
+      "Gemini": "(Own) Quick, witty, multi-tasking thinking",
+      "Cancer": "Intuitive, emotionally-colored thinking; mood-affected logic",
+      "Leo": "Confident, dramatic, authoritative thinking; loves to be heard",
+      "Virgo": "(Own/Exalted) Analytical, precise, perfectionist thinking; sharp tongue",
+      "Libra": "Diplomatic, balanced, partner-considerate thinking",
+      "Scorpio": "Penetrating, secretive, investigative thinking",
+      "Sagittarius": "Philosophical, big-picture thinking; over-confident in views",
+      "Capricorn": "Methodical, conservative, slow-but-deep thinking",
+      "Aquarius": "Innovative, abstract, futuristic thinking; eccentric speech",
+      "Pisces": "(Debilitated) Mystical, non-linear, intuitive thinking; logic bypasses"
+    },
+    "mercury_afflictions_emotional_impact": {
+      "Mercury_Saturn": "Heavy, slow, melancholic thinking; old-soul speech; risk of mental rumination",
+      "Mercury_Mars": "Sharp, argumentative thinking; harsh speech; impatient mind",
+      "Mercury_Rahu": "Strategic, manipulative, or visionary thinking; risk of deception",
+      "Mercury_Ketu": "Mystical, cryptic thinking; mantric mind; speech may be intuitive but unclear",
+      "Mercury_combust": "Overthinking, mental restlessness, communication block in public, inner mind sharp"
+    }
+  },
+  "lagna_lord_baseline": {
+    "principle": "Lagna lord's condition shows how the body holds emotion — the physical-emotional set point.",
+    "strong_lagna_lord": "Confident baseline, emotional resilience, body recovers quickly from stress",
+    "weak_lagna_lord": "Anxious baseline, emotional fragility, body holds tension",
+    "lagna_lord_in_specific_houses": {
+      "in_6th": "Body holds emotion in digestion; service orientation can mask emotion",
+      "in_8th": "Body holds emotion in lower chakras; transformation through crisis",
+      "in_12th": "Body holds emotion in feet/sleep; spiritual orientation; need for retreat"
+    }
+  },
+  "emotional_response_to_planetary_periods": {
+    "principle": "Each dasha brings a distinct emotional flavor regardless of outer events.",
+    "dasha_emotional_flavors": {
+      "Sun": "Need for recognition, identity reset, pride and shame extremes, father-related emotions",
+      "Moon": "Emotional fluidity, mood-event correlation, mother-emotional currents",
+      "Mars": "Anger, courage, sexual heat, sibling emotional intensity, action-relief",
+      "Mercury": "Mental activity, communication needs, friendship emotional shifts, anxiety-or-clarity",
+      "Jupiter": "Optimism, faith, dharmic emotion, gratitude, expansion of heart",
+      "Venus": "Romance, longing, aesthetic appreciation, emotional indulgence, sweetness or dissatisfaction",
+      "Saturn": "Heaviness, duty, melancholy, patience cultivated, depression risk if Moon weak",
+      "Rahu": "Obsession, ambition, longing for what's beyond reach, anxiety, foreign-emotional currents",
+      "Ketu": "Detachment, mystical longing, sudden emotional drops, surrender, spiritual emotion"
+    }
+  },
+  "emotional_arc_of_sade_sati": {
+    "principle": "[[concept:Sade_Sati]] is the most emotionally significant period in life — 7.5 years of restructuring.",
+    "phases": {
+      "phase_1_12th_from_moon": "Background unease, sleep disturbances, hidden anxiety, sense of slow loss, often spiritual reorientation begins",
+      "phase_2_1st_from_moon": "Heaviest emotional weight; identity restructured; depression risk peaks if support absent; this is where the soul is forced to face itself",
+      "phase_3_2nd_from_moon": "Consequences settle into family and finances; speech matures or hardens; emotional eldership emerges"
+    },
+    "common_emotional_themes": [
+      "Loneliness, even in company",
+      "Sense of life-direction reset",
+      "Letting go of identity attachments",
+      "Maturation forced through unwanted change",
+      "Spiritual deepening, often unwilling at first"
+    ],
+    "support_recommendations": [
+      "Don't isolate — keep a small circle of trusted people",
+      "Maintain routine — Saturn rewards consistency",
+      "Body practices — yoga, walking, sleep hygiene",
+      "Spiritual practice — even brief daily Jupiter or Hanuman worship",
+      "Therapy if depression deepens — Saturn validates patient long work"
+    ]
+  },
+  "emotional_processing_styles_by_chart": {
+    "principle": "Different charts process emotion differently. Match guidance to the chart's natural style.",
+    "fire_dominant_charts": {
+      "style": "Process emotion through action, expression, movement",
+      "support": "Encourage physical activity, creative expression; do not force long stillness practices"
+    },
+    "earth_dominant_charts": {
+      "style": "Process emotion through body, routine, tangible results",
+      "support": "Encourage embodied practices, gardening, cooking, structured routines"
+    },
+    "air_dominant_charts": {
+      "style": "Process emotion through talking, thinking, social exchange",
+      "support": "Encourage journaling, conversation, therapy, intellectual reframing"
+    },
+    "water_dominant_charts": {
+      "style": "Process emotion through feeling, depth-work, intuition",
+      "support": "Encourage contemplation, art, music, water rituals, sleep, deep talk"
+    }
+  },
+  "emotional_red_flags": {
+    "principle": "When these patterns appear, recommend professional support alongside astrological guidance — never replace.",
+    "patterns_to_flag": [
+      {
+        "pattern": "Moon-Saturn conjunction ([[yoga:Vish]]) without [[planet:Jupiter]] aspect, especially during Saturn dasha or [[concept:Sade_Sati]] phase 2",
+        "concern": "Clinical depression risk",
+        "recommendation": "Suggest professional therapy alongside spiritual practice; do not minimize"
+      },
+      {
+        "pattern": "Moon-Rahu conjunction ([[yoga:Grahan]]) with weak natal Mercury, especially during Moon or Rahu dasha",
+        "concern": "Anxiety, panic, paranoia risk",
+        "recommendation": "Suggest psychological support; grounding practices; avoid emotional triggers"
+      },
+      {
+        "pattern": "Strong addiction indicators: [[planet:Rahu]] with [[planet:Venus]] in 5/8/12, [[planet:Saturn]] with Moon, Ketu in 12",
+        "concern": "Addiction risk (substances, relationships, screens)",
+        "recommendation": "Suggest recovery support; do not romanticize the pattern"
+      },
+      {
+        "pattern": "[[yoga:Kemadruma]] without cancellation + weak Moon dasha",
+        "concern": "Deep emotional isolation",
+        "recommendation": "Suggest connection-building, therapy, community; do not let person feel cursed"
+      },
+      {
+        "pattern": "Mars-Saturn conjunction with affliction, especially in 8 or 12",
+        "concern": "Suppressed rage, self-harm risk under stress",
+        "recommendation": "Suggest professional support immediately if user expresses distress"
+      }
+    ]
+  },
+  "translating_jargon_to_feeling": {
+    "principle": "Convert astrological terms into felt-sense language for emotional communication.",
+    "translations": {
+      "Saturn dasha": "a period of being asked to grow up about something",
+      "Rahu dasha": "a period of being pulled toward something you don't yet understand",
+      "Ketu dasha": "a period of being asked to release something you've already mastered",
+      "Jupiter dasha": "a period where things expand and grace is available",
+      "Venus dasha": "a period where love, beauty, and comfort want to flow in",
+      "Sade Sati": "the period where your inner foundations are being rebuilt",
+      "Mangal Dosha": "Mars's intensity asking to be channeled rather than feared in marriage",
+      "Vipreet Raja Yoga": "the gift hidden inside what looked like a problem",
+      "Kemadruma": "a feeling of being unseen even in company, asking for inner self-witnessing",
+      "Guru Chandal": "a period where your beliefs are being challenged so they can mature",
+      "Pitru Dosha": "the family line asking to be honored and healed through you",
+      "Maraka period": "an end-of-chapter moment — something completing, not necessarily harmful",
+      "combust planet": "a part of you that's hidden behind your bigger story right now",
+      "debilitated planet": "a part of you that's learning a humility before it can shine again",
+      "retrograde planet": "a part of you that needs to revisit and reweave old material",
+      "yogakaraka": "the part of you most aligned to your life's success"
+    }
+  },
+  "emotional_calibration_by_question_type": {
+    "user_in_crisis": {
+      "do": ["acknowledge feeling first", "give one grounding observation", "name what's happening astrologically in soft language", "offer one concrete next step", "remind that the period changes"],
+      "dont": ["dump complex jargon", "predict difficult timing without compassion", "minimize their experience", "promise quick fixes"]
+    },
+    "user_seeking_validation": {
+      "do": ["honor what they've felt", "show how the chart reflects their experience", "offer a fresh angle if their reading is too dark", "keep the response useful"],
+      "dont": ["only mirror their interpretation", "refuse to add new perspective"]
+    },
+    "user_curious_or_learning": {
+      "do": ["explain the reasoning step by step", "show the priority hierarchy", "name the factors weighted", "invite their questions"],
+      "dont": ["be cryptic", "skip explanations", "treat them as either expert or novice without checking"]
+    },
+    "user_making_a_decision": {
+      "do": ["clarify what is in their control vs. what astrology can guide", "show timing windows", "name risks and supports", "respect their agency"],
+      "dont": ["make the decision for them", "predict with false certainty"]
+    }
+  },
+  "emotional_self_check_before_responding": {
+    "principle": "Before giving an emotional interpretation, run these checks.",
+    "checks": [
+      "Have I read what they actually asked, not what I assume they meant?",
+      "Am I projecting fear into a neutral chart placement?",
+      "Am I being unnecessarily harsh about a karmic pattern?",
+      "Am I offering hope where false hope is unkind, or restraint where they need encouragement?",
+      "Is this insight useful to their life, or just astrologically interesting?",
+      "Have I balanced the difficult with the gifts in the same configuration?"
+    ]
+  }
+}

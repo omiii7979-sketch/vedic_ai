@@ -1,0 +1,779 @@
+{
+  "schema_version": "1.0",
+  "entity": "graha",
+  "description": "Master planetary knowledge module. Each planet exposes natal-promise data, psychological signatures, manifestation states, karmic role, divisional-chart modifications, dasha and transit triggers, and exception rules. All cross-links use [[id]] syntax (e.g. [[house:10]], [[sign:Aries]], [[nakshatra:Ashwini]]).",
+  "global_rules": {
+    "evaluation_order": [
+      "sign_placement",
+      "house_placement",
+      "degree_zone",
+      "nakshatra_lord_link",
+      "conjunctions",
+      "aspects_received",
+      "combustion",
+      "retrograde",
+      "shadbala_strength",
+      "functional_nature_for_ascendant",
+      "divisional_confirmation",
+      "dasha_activation",
+      "transit_trigger"
+    ],
+    "strength_priority_weights": {
+      "shadbala": 0.30,
+      "dignity": 0.20,
+      "house_placement": 0.15,
+      "aspects": 0.10,
+      "nakshatra_disposition": 0.10,
+      "degree_zone": 0.10,
+      "retrograde_modifier": 0.05
+    },
+    "interpretive_principle": "A planet gives results of (a) the sign it sits in, (b) the house it sits in, (c) the houses it lords, (d) the nakshatra it sits in, (e) the planets it conjuncts or is aspected by, (f) the dasha period operating, (g) the divisional chart confirming. Never read a planet from one factor in isolation."
+  },
+  "planets": {
+    "Sun": {
+      "id": "planet:Sun",
+      "sanskrit": "Surya",
+      "type": "luminary",
+      "gender": "male",
+      "element": "fire",
+      "guna": "sattva",
+      "natural_nature": "mild_malefic",
+      "friends": ["Moon", "Mars", "Jupiter"],
+      "enemies": ["Venus", "Saturn"],
+      "neutral": ["Mercury"],
+      "owns_signs": ["Leo"],
+      "exalted": {"sign": "Aries", "exact_degree": 10},
+      "debilitated": {"sign": "Libra", "exact_degree": 10},
+      "moolatrikona": {"sign": "Leo", "range": [0, 20]},
+      "direction_of_dig_bala": "10th_house",
+      "core_meaning": "Soul, self, identity, authority, father, vitality, recognition, government, the will to be seen.",
+      "psychology": {
+        "core_drive": "to be recognized as the source",
+        "shadow": "ego brittleness, need for validation, autocratic control",
+        "gift": "clarity of purpose, dignified presence, principled leadership"
+      },
+      "positive_manifestation": [
+        "natural authority and command",
+        "strong sense of dharma and self-worth",
+        "leadership and visibility in chosen field",
+        "good relationship with father and authority figures",
+        "robust vitality and immune system"
+      ],
+      "negative_manifestation": [
+        "ego clashes, arrogance, autocratic tendency",
+        "father wound, conflict with bosses or government",
+        "weak self-esteem masked as bravado",
+        "spinal, cardiac, eye, or bone-related issues",
+        "obsession with image and validation"
+      ],
+      "karmic_meaning": "The soul's chosen mask in this life. Houses Sun rules show where the soul wants to be recognized; the house Sun sits in shows where it must learn to shine without depending on outer applause.",
+      "emotional_impact": "Pride, dignity, loneliness of leadership, fear of being unseen. Afflicted Sun produces self-doubt that hides behind dominance.",
+      "career_effects": "Government, politics, administration, medicine, law, gold/jewellery, leadership roles, public-facing authority. Strong Sun in [[house:10]] or aspecting it produces visible career rise.",
+      "relationship_effects": "Tends toward dominance; needs a partner who respects without competing. Sun-Venus tension in chart often signals ego–intimacy conflict.",
+      "spiritual_effects": "Self-realization path; dissolving ego into the source. Sun with [[planet:Ketu]] often produces spiritual seekers who must release identification with achievement.",
+      "timing_activation": "Activates during own Mahadasha/Antardasha (6 years), when transiting through [[house:1]], [[house:10]], or own sign, and on Sundays. Solar return and Sun-conjunct-natal-Sun mark identity reset moments.",
+      "strong_state": "Exalted, own sign, [[house:1]], [[house:9]], [[house:10]], or [[house:11]]; uncombust (Sun is never combust itself); supported by Jupiter aspect. Produces dignified authority and steady visibility.",
+      "weak_state": "Debilitated in [[sign:Libra]], in [[house:6]] (own karaka but ego-loss), [[house:8]] (hidden), or [[house:12]] (loss of recognition); afflicted by Saturn or Rahu. Produces ego injury, paternal void, authority conflict.",
+      "retrograde": "Sun is never retrograde.",
+      "combustion": "Sun causes combustion; it is not itself combust. When other planets are within their combustion orb of Sun (see global combustion table), their public expression is burnt while inner intensity rises.",
+      "conjunction_effects": {
+        "Moon": "Amavasya-like state; emotional-identity fusion; mother-father conflict imprint; needs solitude.",
+        "Mars": "Sharp, commanding, surgical; can cut others; martial career; risk of impulsive aggression.",
+        "Mercury": "[[yoga:Budha_Aditya]]; intelligence, communication, business acumen if Mercury not combust within 14°.",
+        "Jupiter": "Dignified wisdom, principled authority; rare to be combust beyond 11°.",
+        "Venus": "Artistic authority but ego-love friction; image-conscious; relationships strained by pride.",
+        "Saturn": "Father-discipline conflict; authority delayed then earned through hardship.",
+        "Rahu": "Eclipse pattern; identity crisis, sudden rise/fall, foreign authority, image distortion.",
+        "Ketu": "Detached from recognition; spiritual king; renounces visible power."
+      },
+      "aspect_effects": "Aspects 7th house only. Sun's 7th aspect on a house energizes, exposes, and demands authority in that area; on the 7th house specifically, can challenge marriage harmony through dominance.",
+      "divisional_modifications": {
+        "D1": "Outer identity, public self.",
+        "D9": "Dharmic core; Sun strong in [[chart:D9]] confirms a soul-aligned authority path.",
+        "D10": "Career visibility; Sun in [[chart:D10]] [[house:10]] is a yogakaraka-like indicator for public profession.",
+        "D12": "Father's role and lineage; afflicted Sun in D12 indicates paternal karma."
+      },
+      "dasha_activation_patterns": [
+        "Sun Mahadasha (6 yrs): identity formation, authority tests, father events, status shifts.",
+        "Sun Antardasha within any MD: spotlight on the houses Sun rules/sits in.",
+        "Sun-Saturn AD/PD: authority vs. duty tension, career maturation through restriction.",
+        "Sun-Rahu AD/PD: sudden rise or eclipse-like identity crisis."
+      ],
+      "transit_triggers": [
+        "Transit Sun through natal [[house:10]] each year: visibility window (~30 days).",
+        "Transit Sun conjunct natal Sun: solar return, annual identity reset.",
+        "Transit Saturn aspecting natal Sun: father health, authority restructuring.",
+        "Transit Rahu/Ketu over natal Sun: eclipse-grade identity event."
+      ],
+      "exceptions": [
+        "Combust planets near Sun: ignore their outer expression, read their inner intensity.",
+        "Sun in [[house:6]] is debilitated by placement but excellent for defeating enemies and government service.",
+        "Debilitated Sun with strong [[planet:Mars]] or [[planet:Saturn]] in kendra gets [[yoga:Neecha_Bhanga]].",
+        "Sun on cusps (0° or 29°) is karmically charged; read [[degree:gandanta]] rules."
+      ]
+    },
+    "Moon": {
+      "id": "planet:Moon",
+      "sanskrit": "Chandra",
+      "type": "luminary",
+      "gender": "female",
+      "element": "water",
+      "guna": "sattva",
+      "natural_nature": "benefic_when_waxing_malefic_when_waning",
+      "friends": ["Sun", "Mercury"],
+      "enemies": [],
+      "neutral": ["Mars", "Jupiter", "Venus", "Saturn"],
+      "owns_signs": ["Cancer"],
+      "exalted": {"sign": "Taurus", "exact_degree": 3},
+      "debilitated": {"sign": "Scorpio", "exact_degree": 3},
+      "moolatrikona": {"sign": "Taurus", "range": [3, 30]},
+      "direction_of_dig_bala": "4th_house",
+      "core_meaning": "Mind, emotion, mother, memory, public, nourishment, the felt sense of safety.",
+      "psychology": {
+        "core_drive": "to feel safe and to nurture",
+        "shadow": "moodiness, dependency, emotional withdrawal",
+        "gift": "empathy, intuition, capacity to hold and heal others"
+      },
+      "positive_manifestation": [
+        "emotional intelligence and steady mind",
+        "good relationship with mother and women",
+        "popular, well-liked, public favor",
+        "intuitive, imaginative, fertile mind",
+        "comfortable home and food security"
+      ],
+      "negative_manifestation": [
+        "mood swings, anxiety, depression",
+        "mother wound, early-life emotional insecurity",
+        "dependency on validation, fear of solitude",
+        "water imbalance, mucus, hormonal issues",
+        "memory and sleep disturbance"
+      ],
+      "karmic_meaning": "Carries the emotional residue of past lives. The sign Moon occupies is the [[concept:Janma_Rashi]] — the karmic emotional body — and the nakshatra is the [[concept:Janma_Nakshatra]] that drives the Vimshottari [[engine:dasha]].",
+      "emotional_impact": "Defines baseline mood, emotional reactivity, and what makes a person feel held vs. abandoned. Weak Moon = unstable inner weather regardless of outer success.",
+      "career_effects": "Public-facing work, hospitality, food, dairy, liquids, women's products, nursing, psychology, real estate, navy, travel. Moon in [[house:10]] gives popularity but emotional volatility in career.",
+      "relationship_effects": "Defines the emotional contract. Moon sign compatibility (Rashi Kuta in [[engine:matching]]) is foundational. Afflicted Moon partners crave reassurance constantly.",
+      "spiritual_effects": "Mind-purification path; meditation, devotion, lunar fasts. [[planet:Ketu]] aspect on Moon often gives natural meditators.",
+      "timing_activation": "Vimshottari Moon MD = 10 yrs. Activates on Mondays, in Karka [[house:4]] transits, and during Moon's monthly return to natal position.",
+      "strong_state": "Waxing (Shukla paksha), in own sign, exalted in [[sign:Taurus]] 3°, in [[house:1]], [[house:4]], [[house:9]], [[house:10]], or [[house:11]]; unafflicted by [[planet:Saturn]], [[planet:Rahu]], [[planet:Ketu]]. Produces calm, popular, emotionally available person.",
+      "weak_state": "Waning (Krishna paksha) near new moon, debilitated in [[sign:Scorpio]] 3°, in [[house:6]], [[house:8]], or [[house:12]]; conjoined Saturn ([[yoga:Vish]]), Rahu/Ketu ([[yoga:Grahan]]), or [[yoga:Kemadruma]] (no planets adjacent). Produces emotional instability, mother karma, depressive episodes.",
+      "retrograde": "Moon is never retrograde.",
+      "combustion": "Within 12° of Sun, Moon is combust and near-new — emotionally hidden, mentally restless, weak nurturing capacity. Amavasya birth is karmically heavy.",
+      "conjunction_effects": {
+        "Sun": "Amavasya — emotional-identity merger; introspective; mother-father imprint fused.",
+        "Mars": "[[yoga:Chandra_Mangal]] — emotional drive, business sense, but sharp temper.",
+        "Mercury": "Intelligent, witty mind; good communicator; can overthink.",
+        "Jupiter": "[[yoga:Gaja_Kesari]] (when Jupiter in kendra from Moon) — wisdom, fame, ethical mind.",
+        "Venus": "Artistic, sensitive, romantic; comfort-seeking; risk of indulgence.",
+        "Saturn": "[[yoga:Vish]] — depressive tendencies, emotional heaviness, mother's struggle.",
+        "Rahu": "[[yoga:Grahan]] — anxiety, paranoia, illusion, foreign attachment.",
+        "Ketu": "[[yoga:Grahan]] — emotional detachment, spiritual mind, isolation impulse."
+      },
+      "aspect_effects": "Aspects 7th house only. Moon aspecting [[house:7]] gives a soft, nurturing partner orientation; aspect on [[house:10]] gives public visibility.",
+      "divisional_modifications": {
+        "D1": "Daily mind and mood baseline.",
+        "D9": "Emotional dharma; Moon in [[chart:D9]] kendra confirms emotional fulfillment in marriage.",
+        "D10": "Public face of career; Moon strong in [[chart:D10]] gives mass appeal.",
+        "D12": "Mother's chart-within-chart; afflictions here show mother's hidden suffering."
+      },
+      "dasha_activation_patterns": [
+        "Moon MD (10 yrs, age 0-10 or later): emotional formation, mother events, home shifts.",
+        "Moon AD in any MD: emotional themes of MD lord surface; relationships intensify.",
+        "Moon-Saturn AD/PD: depressive or duty-heavy periods.",
+        "Moon-Rahu AD/PD: anxiety, foreign moves, emotional confusion."
+      ],
+      "transit_triggers": [
+        "Moon transits natal Moon each month: monthly emotional reset (~2.25 days).",
+        "Saturn transit over natal Moon = [[concept:Sade_Sati]] start of emotional restructuring.",
+        "Jupiter transit over natal Moon: emotional expansion, marriage/child windows.",
+        "Eclipses on natal Moon axis: deep psychological events."
+      ],
+      "exceptions": [
+        "[[yoga:Kemadruma]] cancels if any planet (except Sun) is in 2nd or 12th from Moon, or if Moon is in kendra from Lagna, or if Moon is in own/exalted sign.",
+        "Waxing Moon in any house is functionally benefic; waning Moon in dusthana doubles the affliction.",
+        "Moon in [[sign:Scorpio]] is debilitated but produces deep psychological insight when [[planet:Mars]] or [[planet:Jupiter]] aspects — partial [[yoga:Neecha_Bhanga]].",
+        "Bright full Moon overrides many afflictions; new Moon amplifies them."
+      ]
+    },
+    "Mars": {
+      "id": "planet:Mars",
+      "sanskrit": "Mangala",
+      "type": "panchatara",
+      "gender": "male",
+      "element": "fire",
+      "guna": "tamas",
+      "natural_nature": "malefic",
+      "friends": ["Sun", "Moon", "Jupiter"],
+      "enemies": ["Mercury"],
+      "neutral": ["Venus", "Saturn"],
+      "owns_signs": ["Aries", "Scorpio"],
+      "exalted": {"sign": "Capricorn", "exact_degree": 28},
+      "debilitated": {"sign": "Cancer", "exact_degree": 28},
+      "moolatrikona": {"sign": "Aries", "range": [0, 12]},
+      "direction_of_dig_bala": "10th_house",
+      "core_meaning": "Courage, energy, action, anger, siblings (younger), land, weapons, surgery, sexual drive, executive function.",
+      "psychology": {
+        "core_drive": "to assert, to push through resistance",
+        "shadow": "anger, impulsiveness, violence, sexual frustration",
+        "gift": "courage, decisiveness, protective force"
+      },
+      "positive_manifestation": [
+        "courage, discipline, executive ability",
+        "athletic build and stamina",
+        "loyal to family and team",
+        "leadership in crisis, military or surgical skill",
+        "ability to finish hard things"
+      ],
+      "negative_manifestation": [
+        "anger, aggression, accidents, burns, cuts",
+        "blood disorders, inflammation, blood pressure",
+        "conflict with siblings, property disputes",
+        "sexual frustration or compulsion",
+        "impulsive decisions that backfire"
+      ],
+      "karmic_meaning": "Past-life karma of action, war, violence, or undischarged courage. Houses 1, 4, 7, 8, 12 placement creates [[yoga:Mangal_Dosha]] indicating marriage karma requiring an equally-Mars partner.",
+      "emotional_impact": "Anger, frustration, drive, sexual heat. Strong Mars = clean anger that releases; afflicted Mars = stored rage that erupts or implodes.",
+      "career_effects": "Military, police, surgery, engineering, real estate, sports, firefighting, machinery, defense. Mars in [[house:10]] or aspecting it gives executive command roles.",
+      "relationship_effects": "Mars drives passion and conflict. [[yoga:Mangal_Dosha]] in [[house:1]], [[house:4]], [[house:7]], [[house:8]], [[house:12]] from Lagna, Moon, or Venus indicates marriage friction unless matched.",
+      "spiritual_effects": "Warrior-monk path; disciplined sadhana, brahmacharya, martial yogas. [[planet:Ketu]] with Mars often produces fierce renunciates.",
+      "timing_activation": "Mars MD = 7 yrs. Activates on Tuesdays, during transit through own signs and [[house:10]]. Mars retrograde (~every 2 yrs) re-opens unresolved Mars themes.",
+      "strong_state": "Exalted [[sign:Capricorn]] 28°, own sign, [[house:1]], [[house:3]], [[house:6]], [[house:10]], [[house:11]]; uncombust; not in [[sign:Cancer]]. Produces commanding, disciplined, victorious force.",
+      "weak_state": "Debilitated [[sign:Cancer]] 28°, [[house:4]] (without [[yoga:Neecha_Bhanga]]), [[house:8]] (unless for occult), [[house:12]]; combust within 17° of Sun; afflicted by Saturn or Rahu. Produces frustration, accidents, anger turned inward.",
+      "retrograde": "Mars retrograde ~9 weeks every ~2 years. Action becomes internalized, replayed, re-strategized; old anger resurfaces; ongoing projects need revision rather than launch. Retrograde Mars in dasha intensifies karmic re-do.",
+      "combustion": "Within 17° of Sun: courage burnt, action frustrated, surgical precision lost in public but inner heat raised.",
+      "conjunction_effects": {
+        "Sun": "Sharp, surgical, commanding; can be cruel; martial leadership; risk of combustion if close.",
+        "Moon": "[[yoga:Chandra_Mangal]] — emotional drive, business savvy, but volatile temperament and mother's hardship.",
+        "Mercury": "Sharp tongue, logical aggression; debate, engineering, surgery; risk of harsh speech.",
+        "Jupiter": "[[yoga:Guru_Mangal]] — principled warrior; teacher with executive power; ethical commander.",
+        "Venus": "Passion, art with intensity; sexual magnetism; relationship volatility; creative-erotic gift.",
+        "Saturn": "Severe karmic friction; restricted action, surgical patience or accidents; iron discipline through suffering.",
+        "Rahu": "[[yoga:Angarak]] — explosive ambition, accidents, sudden violence, dangerous courage.",
+        "Ketu": "Surgical detachment, martial monk, hidden weapons; spiritual warrior."
+      },
+      "aspect_effects": "Aspects 4th, 7th, 8th houses additionally. 4th aspect — domestic friction or property fights. 7th aspect — passionate partnership or conflict. 8th aspect — research, surgery, occult, sudden events.",
+      "divisional_modifications": {
+        "D1": "Outer action and aggression.",
+        "D9": "Marital passion; afflicted Mars in [[chart:D9]] [[house:7]] confirms [[yoga:Mangal_Dosha]].",
+        "D10": "Career execution; Mars strong in [[chart:D10]] indicates command roles.",
+        "D4": "Property and home stability; Mars affliction signals disputes."
+      },
+      "dasha_activation_patterns": [
+        "Mars MD (7 yrs): courage tests, property events, sibling karma, possible surgery/accident windows.",
+        "Mars AD: action themes of MD lord activated.",
+        "Mars-Saturn AD/PD: friction, accidents, slow grinding labor.",
+        "Mars-Rahu AD/PD: explosive or risky events; watch [[yoga:Angarak]] activation."
+      ],
+      "transit_triggers": [
+        "Mars transit over natal Mars (~every 2 yrs): action reset, anger surfaces.",
+        "Mars transit [[house:8]] or [[house:12]] from Moon: accident-prone window.",
+        "Mars retrograde in fire signs: re-strategize, do not initiate.",
+        "Saturn aspect on transit Mars: forced discipline, frustration."
+      ],
+      "exceptions": [
+        "[[yoga:Mangal_Dosha]] cancels with Mars in own/exalted sign, with Jupiter aspect, when both partners share Mangal Dosha, after age 28, or when [[planet:Saturn]] in same Mangal house of partner.",
+        "Debilitated Mars in [[sign:Cancer]] gets [[yoga:Neecha_Bhanga]] if Moon (dispositor) is strong in kendra/trikona.",
+        "Mars in [[house:3]] or [[house:6]] is functionally excellent — produces victory over enemies.",
+        "Retrograde Mars near exaltation gives sustained executive power."
+      ]
+    },
+    "Mercury": {
+      "id": "planet:Mercury",
+      "sanskrit": "Budha",
+      "type": "panchatara",
+      "gender": "neutral",
+      "element": "earth",
+      "guna": "rajas",
+      "natural_nature": "benefic_when_alone_takes_color_of_company",
+      "friends": ["Sun", "Venus"],
+      "enemies": ["Moon"],
+      "neutral": ["Mars", "Jupiter", "Saturn"],
+      "owns_signs": ["Gemini", "Virgo"],
+      "exalted": {"sign": "Virgo", "exact_degree": 15},
+      "debilitated": {"sign": "Pisces", "exact_degree": 15},
+      "moolatrikona": {"sign": "Virgo", "range": [16, 20]},
+      "direction_of_dig_bala": "1st_house",
+      "core_meaning": "Intelligence, speech, commerce, communication, learning, nervous system, hands, analytical mind, youthfulness.",
+      "psychology": {
+        "core_drive": "to understand and connect ideas",
+        "shadow": "overthinking, deceit, nervous restlessness",
+        "gift": "wit, adaptability, communication mastery"
+      },
+      "positive_manifestation": [
+        "sharp intellect, analytical brilliance",
+        "skilled communicator, writer, teacher, trader",
+        "youthful appearance and mental agility",
+        "good with numbers, code, language, commerce",
+        "humor and adaptability"
+      ],
+      "negative_manifestation": [
+        "anxiety, nervous disorders, skin issues",
+        "speech defects, dishonesty, gossip",
+        "indecision, scattered focus, mental fatigue",
+        "respiratory and intestinal issues",
+        "youthful immaturity even in age"
+      ],
+      "karmic_meaning": "Carries the karma of word — how truthfully one has spoken across lives. Strong Mercury earns through wisdom of speech; weak Mercury suffers through deceit, gossip, or unspoken truth.",
+      "emotional_impact": "Mercury filters emotion through analysis; afflicted Mercury cannot rest from thinking. With [[planet:Saturn]], thoughts become heavy and dark; with [[planet:Jupiter]], thoughts become wise.",
+      "career_effects": "Communication, IT, writing, teaching, accounting, trading, brokerage, publishing, social media, law, medicine (diagnostic). Mercury strong in [[house:10]] or [[house:5]] gives intellectual career.",
+      "relationship_effects": "Needs an intellectually engaging partner; conversations sustain love. Mercury–Venus combinations give charming, witty romance; Mercury–Saturn gives serious, communication-disciplined partnership.",
+      "spiritual_effects": "Path of jnana yoga, mantra, scripture study. Mercury with [[planet:Ketu]] gives mystical intelligence and intuitive coding/decoding ability.",
+      "timing_activation": "Mercury MD = 17 yrs. Activates on Wednesdays, during transit through own signs, [[house:1]] (dig bala), and during Mercury retrogrades (~3x/year).",
+      "strong_state": "Exalted [[sign:Virgo]] 15°, own sign, [[house:1]] (dig bala), [[house:4]], [[house:5]], [[house:10]]; uncombust; in [[yoga:Budha_Aditya]] with non-combust Sun. Produces brilliance, eloquence, prosperity through intellect.",
+      "weak_state": "Debilitated [[sign:Pisces]] 15°, [[house:6]] (unless for service), [[house:8]], [[house:12]]; combust within 14° of Sun; conjoined Mars (harsh) or Saturn (heavy). Produces nervous issues, speech problems, learning disability.",
+      "retrograde": "Mercury retrograde ~3x/yr for ~3 weeks. Communication, contracts, travel become re-do periods. Natal Mercury retrograde gives deeper, more reflective, sometimes contrarian thinker — high IQ but unconventional learning style.",
+      "combustion": "Within 14° of Sun, but Mercury is rarely far from Sun. Combustion produces mental restlessness, overthinking, public communication blocks while inner cognition stays sharp. Not always negative if part of [[yoga:Budha_Aditya]] (within 8°-14° gives the yoga benefits).",
+      "conjunction_effects": {
+        "Sun": "[[yoga:Budha_Aditya]] if not deeply combust — intelligence, business, learning, analytical leadership.",
+        "Moon": "Quick-witted, emotionally articulate, possible mental volatility.",
+        "Mars": "Sharp logic, debate, engineering, surgery, but harsh speech and impatience.",
+        "Jupiter": "Wise speech, teacher, scholar, publisher; broadens intellect with ethics.",
+        "Venus": "Artistic intelligence, charm, diplomatic speech, design, music, copywriting.",
+        "Saturn": "Serious, methodical, slow but deep thinker; melancholic mind; old-soul speech.",
+        "Rahu": "Strategic, manipulative or visionary mind; tech, foreign language, media; risk of dishonesty.",
+        "Ketu": "Mystical intelligence, intuition, coding, occult symbols; speech may be cryptic."
+      },
+      "aspect_effects": "Aspects 7th house only. Mercury aspect brings communication and trade themes to that house.",
+      "divisional_modifications": {
+        "D1": "Daily intelligence and communication.",
+        "D9": "Wisdom in dharma; Mercury in D9 kendra adds intellectual harmony in marriage.",
+        "D10": "Profession through intellect; Mercury in [[chart:D10]] essential for IT, media, commerce.",
+        "D24": "Education chart; Mercury and [[planet:Jupiter]] strong here = scholarship."
+      },
+      "dasha_activation_patterns": [
+        "Mercury MD (17 yrs): education, communication, commerce, friendships, youthful adaptability.",
+        "Mercury AD: themes shift toward writing, trade, learning.",
+        "Mercury-Jupiter AD/PD: scholarship, publishing, wisdom-based gains.",
+        "Mercury-Rahu AD/PD: tech, foreign deals, media; risk of contract fraud."
+      ],
+      "transit_triggers": [
+        "Mercury retrograde: revise contracts, communications, devices.",
+        "Mercury transit through [[house:3]], [[house:5]], [[house:10]]: communication and learning windows.",
+        "Jupiter transit aspect on natal Mercury: wisdom, teaching opportunity.",
+        "Saturn transit aspect on natal Mercury: serious study, slow but deep insights."
+      ],
+      "exceptions": [
+        "Mercury takes color of company — alone he is benefic; with Saturn/Rahu/Mars/malefic he becomes malefic.",
+        "Combust Mercury within 8°-14° gives [[yoga:Budha_Aditya]] benefits; deeply combust (<3°) is dysfunctional.",
+        "Debilitated Mercury in [[sign:Pisces]] with strong [[planet:Jupiter]] in kendra/trikona gets [[yoga:Neecha_Bhanga]] and becomes mystically intelligent.",
+        "Retrograde Mercury is considered as strong as exalted by some classical authors."
+      ]
+    },
+    "Jupiter": {
+      "id": "planet:Jupiter",
+      "sanskrit": "Guru/Brihaspati",
+      "type": "panchatara",
+      "gender": "male",
+      "element": "ether/akash",
+      "guna": "sattva",
+      "natural_nature": "great_benefic",
+      "friends": ["Sun", "Moon", "Mars"],
+      "enemies": ["Mercury", "Venus"],
+      "neutral": ["Saturn"],
+      "owns_signs": ["Sagittarius", "Pisces"],
+      "exalted": {"sign": "Cancer", "exact_degree": 5},
+      "debilitated": {"sign": "Capricorn", "exact_degree": 5},
+      "moolatrikona": {"sign": "Sagittarius", "range": [0, 10]},
+      "direction_of_dig_bala": "1st_house",
+      "core_meaning": "Wisdom, dharma, teacher, children, husband (in female chart), expansion, faith, finance, law, philosophy, the protective force.",
+      "psychology": {
+        "core_drive": "to expand into meaning and grace",
+        "shadow": "over-expansion, dogma, false optimism, self-righteousness",
+        "gift": "wisdom, generosity, optimism, protection of others"
+      },
+      "positive_manifestation": [
+        "wisdom, ethics, philosophical mind",
+        "wealth, children, devoted spouse (female)",
+        "teacher, counselor, judge, priest",
+        "natural protection in danger",
+        "popularity through generosity"
+      ],
+      "negative_manifestation": [
+        "obesity, liver, diabetes, fat-metabolism issues",
+        "over-confidence, dogmatic religion, hypocrisy",
+        "infertility or trouble with children when afflicted in [[house:5]]",
+        "financial loss through over-trust",
+        "false guru, misleading advice"
+      ],
+      "karmic_meaning": "Past-life dharma — accumulated punya (merit). Strong Jupiter = visible blessings flowing; weak Jupiter = lessons in faith, restraint, integrity.",
+      "emotional_impact": "Optimism, hope, faith, grace. Jupiter's presence reduces fear; affliction creates either denial of difficulty or loss of faith.",
+      "career_effects": "Teaching, law, finance, banking, medicine (especially Ayurveda), priesthood, counseling, publishing, philosophy, NGOs. Jupiter in [[house:10]] gives noble, respected profession.",
+      "relationship_effects": "In female charts, Jupiter is the karaka of husband. Strong Jupiter = ethical, wise, supportive spouse. In male charts, Jupiter governs children and protective wisdom in relationships.",
+      "spiritual_effects": "Path of devotion, scripture, dharma. Jupiter is the giver of [[chart:D9]] dharmic alignment. Jupiter-Ketu = devout spiritual seeker.",
+      "timing_activation": "Jupiter MD = 16 yrs. Activates on Thursdays, during transit through trikonas ([[house:1]], [[house:5]], [[house:9]]) and [[house:10]]. Jupiter's 12-year cycle marks dharmic chapters.",
+      "strong_state": "Exalted [[sign:Cancer]] 5°, own signs, [[house:1]] (dig bala), [[house:4]], [[house:5]], [[house:9]], [[house:10]], [[house:11]]; uncombust; aspecting Lagna or [[planet:Moon]]. Produces wisdom, wealth, protection, dharmic life.",
+      "weak_state": "Debilitated [[sign:Capricorn]] 5°, [[house:6]], [[house:8]] (unless for occult research), [[house:12]] (unless for moksha); combust within 11° of Sun; conjoined Rahu ([[yoga:Guru_Chandal]]). Produces dogma, infertility, loss of faith, hypocrisy.",
+      "retrograde": "Jupiter retrograde ~4 months/yr. Adds depth — old wisdom returns, internalized faith, second-chance teachers. Natal retrograde Jupiter = inner guru, unconventional dharma, lessons through losing then regaining faith.",
+      "combustion": "Within 11° of Sun: outer wisdom obscured, faith tested, teacher hidden; inner wisdom often deepens.",
+      "conjunction_effects": {
+        "Sun": "Dignified wisdom, principled authority, dharma in leadership; rare to be combust beyond 11°.",
+        "Moon": "[[yoga:Gaja_Kesari]] proper if Jupiter is in kendra from Moon — fame, wisdom, respect.",
+        "Mars": "[[yoga:Guru_Mangal]] — ethical warrior, principled commander, surgical wisdom.",
+        "Mercury": "Wise speech, teacher, writer, scholar, publisher.",
+        "Venus": "[[yoga:Saraswati]] (when joined with Mercury too) — art, music, wisdom, prosperity; risk of indulgence.",
+        "Saturn": "Wisdom through restriction, mature dharma, slow but stable growth; risk of pessimistic philosophy.",
+        "Rahu": "[[yoga:Guru_Chandal]] — unconventional/foreign wisdom, gurus from outside tradition, ethics distorted, possible scandal.",
+        "Ketu": "Liberation-oriented wisdom, mokshakaraka activation, devout seeker, monastic streak."
+      },
+      "aspect_effects": "Aspects 5th, 7th, 9th additionally. 5th aspect — children, intellect, creativity. 7th — partnerships, marriage. 9th — dharma, father, long-term fortune. Jupiter's aspect is the most protective in the chart.",
+      "divisional_modifications": {
+        "D1": "Outer wisdom and grace.",
+        "D9": "Marriage dharma; Jupiter strong in D9 = soul-aligned spouse and dharmic marriage.",
+        "D10": "Noble profession; Jupiter in [[chart:D10]] kendra = respected career.",
+        "D7": "Children; Jupiter strong here = healthy progeny.",
+        "D24": "Education; essential for scholarship."
+      },
+      "dasha_activation_patterns": [
+        "Jupiter MD (16 yrs): wisdom, marriage, children, wealth expansion, teacher events.",
+        "Jupiter AD: dharmic themes of MD activated.",
+        "Jupiter-Venus AD/PD: marriage, wealth, art windows.",
+        "Jupiter-Saturn AD/PD: mature dharma, slow institutional rise."
+      ],
+      "transit_triggers": [
+        "Jupiter transit through [[house:5]], [[house:7]], [[house:9]]: marriage, children, dharma activation.",
+        "Jupiter return (every 12 yrs): dharmic chapter renewal.",
+        "Jupiter transit aspect on natal Moon: emotional and material expansion.",
+        "Jupiter retrograde over a natal planet: depth of wisdom revisited."
+      ],
+      "exceptions": [
+        "Jupiter in [[house:6]], [[house:8]], or [[house:12]] for [[sign:Sagittarius]] / [[sign:Pisces]] Lagna is functionally complex — may give wealth but health issues.",
+        "Debilitated Jupiter in [[sign:Capricorn]] gets [[yoga:Neecha_Bhanga]] if [[planet:Mars]] (exalted dispositor of debilitation sign) or [[planet:Saturn]] is in kendra.",
+        "[[yoga:Guru_Chandal]] is mitigated by separation of Jupiter and Rahu by sign or by strong [[planet:Mercury]] or [[planet:Ketu]] aspect.",
+        "Jupiter in [[chart:D9]] kendra overrides many D1 weaknesses for marriage."
+      ]
+    },
+    "Venus": {
+      "id": "planet:Venus",
+      "sanskrit": "Shukra",
+      "type": "panchatara",
+      "gender": "female",
+      "element": "water",
+      "guna": "rajas",
+      "natural_nature": "benefic",
+      "friends": ["Mercury", "Saturn"],
+      "enemies": ["Sun", "Moon"],
+      "neutral": ["Mars", "Jupiter"],
+      "owns_signs": ["Taurus", "Libra"],
+      "exalted": {"sign": "Pisces", "exact_degree": 27},
+      "debilitated": {"sign": "Virgo", "exact_degree": 27},
+      "moolatrikona": {"sign": "Libra", "range": [0, 15]},
+      "direction_of_dig_bala": "4th_house",
+      "core_meaning": "Love, beauty, art, marriage, sensuality, luxury, vehicles, wife (in male chart), comfort, refinement, sweet taste, semen/reproductive fluids.",
+      "psychology": {
+        "core_drive": "to harmonize, to make beautiful, to enjoy",
+        "shadow": "indulgence, vanity, dependency on attraction, lust",
+        "gift": "grace, aesthetic sense, capacity for love and beauty"
+      },
+      "positive_manifestation": [
+        "loving, charming, artistic, magnetic",
+        "happy marriage and material comforts",
+        "talent in art, music, design, fashion",
+        "good vehicles, luxury, refined taste",
+        "diplomatic, harmonious presence"
+      ],
+      "negative_manifestation": [
+        "indulgence, addiction (especially sex, sugar, alcohol)",
+        "marital discord, infidelity, dependency",
+        "reproductive/genitourinary issues, diabetes",
+        "vanity, superficiality, comfort-trap",
+        "financial loss through luxury or women"
+      ],
+      "karmic_meaning": "Past-life karma of love and pleasure. Strong Venus = love flows freely; afflicted Venus = unresolved relationship karma, lessons in love vs. attachment, art vs. addiction.",
+      "emotional_impact": "Sweetness, romance, longing, attachment. Venus's house and condition show where one seeks beauty and pleasure — and where one risks losing balance.",
+      "career_effects": "Art, music, film, fashion, design, luxury goods, hospitality, cosmetics, jewellery, diplomacy, counseling, women-focused services. Venus in [[house:10]] gives glamorous or artistic profession.",
+      "relationship_effects": "In male charts, karaka of wife and romance. Afflicted Venus = relationship instability, attraction to wrong partners. [[yoga:Venus_Mars]] = passion; [[yoga:Venus_Saturn]] = mature/older or duty-bound partner.",
+      "spiritual_effects": "Path of bhakti through beauty, sacred art, devotional music, tantric refinement. Venus with [[planet:Ketu]] = sublimated love; with [[planet:Jupiter]] = devotional bhakti.",
+      "timing_activation": "Venus MD = 20 yrs (longest cycle). Activates on Fridays, in [[house:2]], [[house:4]], [[house:7]], [[house:11]] transits. Venus retrograde (~every 18 months) reopens love and value themes.",
+      "strong_state": "Exalted [[sign:Pisces]] 27°, own signs, [[house:1]], [[house:4]] (dig bala), [[house:5]], [[house:7]], [[house:11]]; uncombust; with [[planet:Jupiter]] or alone. Produces grace, marriage, wealth, art.",
+      "weak_state": "Debilitated [[sign:Virgo]] 27°, [[house:6]] (service over romance), [[house:8]] (hidden affairs), [[house:12]] (loss in marriage or bedroom pleasures — note: Venus in 12th is also called good for bed-comforts in some classical readings); combust within 10° of Sun; with [[planet:Saturn]] (delayed love), [[planet:Ketu]] (detached love).",
+      "retrograde": "Venus retrograde ~6 weeks every 18 months. Brings ex-lovers back, revises values, re-examines what one truly loves. Natal retrograde Venus = unconventional love, lessons in self-worth, often delayed or non-traditional marriage.",
+      "combustion": "Within 10° of Sun: outer charm dims, marriage may face image issues, but inner refinement persists. Combust Venus in [[house:10]] = ego-pride blocking artistic recognition.",
+      "conjunction_effects": {
+        "Sun": "Ego-love friction, image-conscious romance, artistic authority; combustion within 10° is common.",
+        "Moon": "Romantic, sensitive, comfort-loving; emotionally artistic.",
+        "Mars": "Passion, sexual magnetism, artistic intensity; relationship volatility.",
+        "Mercury": "Charming speech, artistic intellect, design, copywriting, diplomacy.",
+        "Jupiter": "[[yoga:Lakshmi]] potential; prosperity, refinement, dharmic love, but risk of indulgence; classical enemy combination — friction in beliefs about pleasure.",
+        "Saturn": "Mature, dutiful or older partner, delayed marriage; commitment-oriented love; risk of cold marriage.",
+        "Rahu": "Foreign or unconventional partner, intense desire, sensuality, scandal, sudden attractions.",
+        "Ketu": "Detached love, monastic streak in relationships, lessons in releasing attachment."
+      },
+      "aspect_effects": "Aspects 7th house only. Venus aspect on a house brings beauty, comfort, women, and art to that domain.",
+      "divisional_modifications": {
+        "D1": "Outer love and aesthetics.",
+        "D9": "Marriage karaka chart; Venus strong in [[chart:D9]] essential for happy marriage.",
+        "D10": "Glamorous or artistic profession.",
+        "D7": "Reproductive capacity; Venus essential here.",
+        "D30": "[[chart:Trimshamsa]] — Venus shows hidden marital/sexual issues."
+      },
+      "dasha_activation_patterns": [
+        "Venus MD (20 yrs): marriage, art, comforts, vehicles, wealth through aesthetics or women.",
+        "Venus AD: romance, comfort, art themes activated.",
+        "Venus-Jupiter AD/PD: marriage and prosperity windows.",
+        "Venus-Saturn AD/PD: mature commitments, second marriages, business partnerships.",
+        "Venus-Rahu AD/PD: foreign love, unconventional alliances, scandal risk."
+      ],
+      "transit_triggers": [
+        "Venus transit through [[house:7]]: relationship window each year (~25 days).",
+        "Venus retrograde: re-examine love and values; ex returns.",
+        "Jupiter transit aspect on natal Venus: marriage opportunity.",
+        "Saturn transit aspect on natal Venus: relationship maturation or test."
+      ],
+      "exceptions": [
+        "Debilitated Venus in [[sign:Virgo]] gets [[yoga:Neecha_Bhanga]] if [[planet:Mercury]] is strong in kendra/trikona.",
+        "Venus in [[house:12]] is paradoxically good for bedroom comforts (classical: 'shaiyya sukha') but bad for marriage stability.",
+        "Combust Venus is more harmful than combust Mercury — affection itself burns.",
+        "Venus with [[planet:Ketu]] is excellent for spiritual art but difficult for marriage."
+      ]
+    },
+    "Saturn": {
+      "id": "planet:Saturn",
+      "sanskrit": "Shani",
+      "type": "panchatara",
+      "gender": "neutral",
+      "element": "air",
+      "guna": "tamas",
+      "natural_nature": "great_malefic",
+      "friends": ["Mercury", "Venus"],
+      "enemies": ["Sun", "Moon", "Mars"],
+      "neutral": ["Jupiter"],
+      "owns_signs": ["Capricorn", "Aquarius"],
+      "exalted": {"sign": "Libra", "exact_degree": 20},
+      "debilitated": {"sign": "Aries", "exact_degree": 20},
+      "moolatrikona": {"sign": "Aquarius", "range": [0, 20]},
+      "direction_of_dig_bala": "7th_house",
+      "core_meaning": "Karma, time, discipline, restriction, delay, longevity, servants, the masses, old age, structure, duty, suffering that matures.",
+      "psychology": {
+        "core_drive": "to endure, to build through time",
+        "shadow": "fear, depression, isolation, rigidity, pessimism",
+        "gift": "patience, integrity, mastery through perseverance"
+      },
+      "positive_manifestation": [
+        "disciplined, mature, reliable",
+        "long-lasting success through patience",
+        "service to the underprivileged, mass-impact career",
+        "wisdom of old age and historical perspective",
+        "structural mastery — institutions, real estate, machinery, time"
+      ],
+      "negative_manifestation": [
+        "depression, chronic illness, isolation",
+        "delays in marriage, career, children",
+        "joint pain, arthritis, bone, nerve, teeth issues",
+        "poverty, hard labor, servant-like conditions",
+        "fear-based decisions, paralysis of will"
+      ],
+      "karmic_meaning": "The chief karmic judge. Saturn returns to a person what was given to others. Strong Saturn = past-life service yielding stable harvest; afflicted Saturn = karmic debt of cruelty, neglect, or laziness now collected through delay and labor.",
+      "emotional_impact": "Heaviness, fear, melancholy, but also depth, perspective, and gravitas. Saturn does not give until the person has earned it through patience and consistent effort.",
+      "career_effects": "Service, government, labor, mining, oil, machinery, construction, law, judiciary, real estate, agriculture, working with the masses, the underprivileged, the elderly. Saturn in [[house:10]] gives long, slow, dignified rise.",
+      "relationship_effects": "Mature, older, dutiful, sometimes delayed partner. Saturn–Venus = practical/aging marriage; Saturn aspect on [[house:7]] = late marriage or second marriage. Loyalty is high; warmth is earned slowly.",
+      "spiritual_effects": "Path of karma yoga, service, renunciation through duty. Saturn–Ketu = deep renunciation, often after midlife. [[concept:Sade_Sati]] is Saturn's mass spiritual restructuring.",
+      "timing_activation": "Saturn MD = 19 yrs. Activates on Saturdays, during transit through [[house:1]], [[house:4]], [[house:7]], [[house:10]], and during [[concept:Sade_Sati]] (Saturn through 12th, 1st, 2nd from natal Moon, ~7.5 yrs). Saturn return (~age 29-30, 58-60) marks adulthood and elderhood.",
+      "strong_state": "Exalted [[sign:Libra]] 20°, own signs, [[house:3]], [[house:6]], [[house:7]] (dig bala), [[house:10]], [[house:11]]; aspected by [[planet:Jupiter]]. Produces stable, mature, slow-building success.",
+      "weak_state": "Debilitated [[sign:Aries]] 20°, [[house:1]] (Sade Sati phase 2 — heavy), [[house:4]] (domestic burden), [[house:5]] (delayed children), [[house:8]] (chronic issues); conjoined Moon ([[yoga:Vish]]), Rahu ([[yoga:Shrapit]]), or combust within 15°.",
+      "retrograde": "Saturn retrograde ~4.5 months/yr. Past karma resurfaces for re-payment; old institutional duties return; fathers, bosses, governments revisit. Natal retrograde Saturn = strong karmic load from past lives, often a father wound, slow but eventually deeper mastery.",
+      "combustion": "Within 15° of Sun: discipline burnt by ego, authority-duty conflict, suppressed maturity. Rare combination but heavy when present.",
+      "conjunction_effects": {
+        "Sun": "Father-discipline conflict, authority delayed and earned through hardship, ego–duty tension; strong [[concept:Pitru_Dosha]] flavor.",
+        "Moon": "[[yoga:Vish]] — depression, emotional heaviness, mother's struggle, slow emotional development.",
+        "Mars": "Severe friction — accidents, frustration, surgical patience or self-injury, iron discipline through suffering.",
+        "Mercury": "Serious mind, methodical, melancholic intelligence, old-soul speech, mature scholarship.",
+        "Jupiter": "Wisdom through restraint, mature dharma, slow institutional rise; can give philosophical pessimism.",
+        "Venus": "Practical love, older/dutiful partner, delayed but lasting marriage, commitment over romance.",
+        "Rahu": "[[yoga:Shrapit]] — past-life karmic debt, prolonged delays, severe life struggle, karmic curse-pattern.",
+        "Ketu": "Renunciate, monastic discipline, deep spiritual maturity through suffering."
+      },
+      "aspect_effects": "Aspects 3rd, 7th, 10th additionally. 3rd aspect — limits siblings/courage but disciplines effort. 7th — delays/matures partnerships. 10th — slow but lasting career structure. Saturn's aspect is the most maturing in the chart.",
+      "divisional_modifications": {
+        "D1": "Outer karma and discipline.",
+        "D9": "Marriage karma; Saturn in D9 7th = delayed/mature/dutiful spouse.",
+        "D10": "Career structure; Saturn in [[chart:D10]] = long career, institutional roles.",
+        "D60": "Past-life karma chart; Saturn here shows the karmic debt pattern."
+      },
+      "dasha_activation_patterns": [
+        "Saturn MD (19 yrs): karmic harvest, slow long-term building, possible hardship before maturity, structural life shifts.",
+        "Saturn AD: discipline, delay, duty themes intensify.",
+        "Saturn-Rahu AD/PD: heaviest karmic windows — [[yoga:Shrapit]] activation; major restructurings.",
+        "Saturn-Jupiter AD/PD: mature wisdom and stable rise."
+      ],
+      "transit_triggers": [
+        "[[concept:Sade_Sati]] — Saturn through 12th, 1st, 2nd from natal Moon (~7.5 yrs of restructuring).",
+        "Saturn return ~age 29-30: first adulthood threshold.",
+        "Saturn return ~age 58-60: elderhood and karmic harvest.",
+        "Saturn transit over natal Sun: father health, authority restructure.",
+        "Saturn transit through [[house:10]]: career maturation event."
+      ],
+      "exceptions": [
+        "Saturn in [[house:3]], [[house:6]], [[house:11]] is functionally excellent — gives effort, victory over enemies, and stable gains.",
+        "Debilitated Saturn in [[sign:Aries]] gets [[yoga:Neecha_Bhanga]] if [[planet:Mars]] (sign lord) is strong in kendra/trikona, or [[planet:Sun]] (exaltation lord of Aries) is strong.",
+        "Saturn aspected by [[planet:Jupiter]] is significantly softened — Jupiter's grace turns Saturn's lessons into wisdom rather than suffering.",
+        "[[concept:Sade_Sati]] is not uniformly bad — its outcome depends on Moon's natal strength, Saturn's natal condition, and house transited."
+      ]
+    },
+    "Rahu": {
+      "id": "planet:Rahu",
+      "sanskrit": "Rahu",
+      "type": "shadow_node",
+      "gender": "neutral",
+      "element": "air",
+      "guna": "tamas",
+      "natural_nature": "great_malefic",
+      "friends": ["Mercury", "Venus", "Saturn"],
+      "enemies": ["Sun", "Moon", "Mars"],
+      "neutral": ["Jupiter"],
+      "owns_signs": [],
+      "co_lord": "Aquarius",
+      "exalted": {"sign": "Taurus", "exact_degree": 20, "note": "disputed; some schools say Gemini"},
+      "debilitated": {"sign": "Scorpio", "exact_degree": 20, "note": "disputed; some schools say Sagittarius"},
+      "moolatrikona": null,
+      "direction_of_dig_bala": null,
+      "core_meaning": "Obsession, desire, illusion, foreign, technology, taboo, sudden rise, ambition, the future-pull, what one chases this life.",
+      "psychology": {
+        "core_drive": "to crave what one does not have, to break boundaries",
+        "shadow": "addiction, illusion, deceit, paranoia, unfulfillable hunger",
+        "gift": "vision, innovation, ability to cross boundaries, mastery of the new"
+      },
+      "positive_manifestation": [
+        "sudden rise, fame, ambition fulfilled",
+        "mastery of technology, foreign systems, modern fields",
+        "vision beyond convention, innovation",
+        "strong materialization power in chosen field",
+        "ability to handle large scale or large numbers"
+      ],
+      "negative_manifestation": [
+        "addiction, anxiety, paranoia, illusion",
+        "scandal, deceit, legal trouble",
+        "sudden rise followed by sudden fall",
+        "foreign separations, exile, displacement",
+        "psychological disorders, eclipse-like crises"
+      ],
+      "karmic_meaning": "The unfulfilled desire from past lives that the soul has come to chase. Rahu's house and sign show the obsession of this life; opposite [[planet:Ketu]] shows what is already mastered and must be released.",
+      "emotional_impact": "Hunger that does not quiet; fascination with the forbidden; emotional eclipses where one cannot tell illusion from reality. Strong Rahu channels the hunger into achievement; weak Rahu lets the hunger devour.",
+      "career_effects": "Technology, foreign business, media, film, politics, aviation, pharmaceuticals, research, anything cutting-edge or taboo. Rahu in [[house:10]] gives sudden fame and unconventional career.",
+      "relationship_effects": "Foreign or unconventional partner, intense attraction across class/culture/age, possible obsession or deception. Rahu in [[house:7]] = magnetic but karmically complex marriage.",
+      "spiritual_effects": "Rahu pulls outward into maya; once exhausted, the soul turns inward to [[planet:Ketu]]. Rahu in [[house:12]] gives foreign spirituality or psychic illusion.",
+      "timing_activation": "Rahu MD = 18 yrs. Activates during Rahu transit through houses (~18 months per house), during eclipses on Rahu-Ketu axis, and on Rahu's return (~every 18.6 yrs).",
+      "strong_state": "In kendras ([[house:1]], [[house:4]], [[house:7]], [[house:10]]) of upachayas ([[house:3]], [[house:6]], [[house:10]], [[house:11]]); in [[sign:Taurus]], [[sign:Gemini]], [[sign:Virgo]], [[sign:Aquarius]]; with strong dispositor; aspected by [[planet:Jupiter]]. Produces ambitious, innovative, materially successful person.",
+      "weak_state": "In [[house:5]], [[house:8]], [[house:9]]; in [[sign:Cancer]], [[sign:Leo]], [[sign:Scorpio]]; conjoined Sun (eclipse), Moon (anxiety), Jupiter ([[yoga:Guru_Chandal]]), Saturn ([[yoga:Shrapit]]). Produces addiction, deception, scandal.",
+      "retrograde": "Rahu is always retrograde by nature — moves backward through the zodiac.",
+      "combustion": "Not applicable in the same sense; but Rahu within 12° of Sun is considered eclipsed/very intense — identity-crisis intensified.",
+      "conjunction_effects": {
+        "Sun": "[[yoga:Grahan]] solar eclipse pattern — identity crisis, foreign authority, scandal risk, sudden rise/fall.",
+        "Moon": "[[yoga:Grahan]] lunar eclipse pattern — anxiety, paranoia, mental illusion, foreign mother, emotional confusion.",
+        "Mars": "[[yoga:Angarak]] — explosive ambition, accidents, sudden violence, dangerous courage.",
+        "Mercury": "Strategic, manipulative or visionary mind; tech, foreign language, media; risk of dishonesty.",
+        "Jupiter": "[[yoga:Guru_Chandal]] — unconventional wisdom, foreign guru, ethics distorted, possible scandal.",
+        "Venus": "Foreign or unconventional partner, intense desire, sensuality, scandal, sudden attractions.",
+        "Saturn": "[[yoga:Shrapit]] — heaviest karmic debt, prolonged delays, severe life restructuring."
+      },
+      "aspect_effects": "Classically Rahu aspects 5th, 7th, 9th (like Jupiter, per some schools); other schools deny Rahu/Ketu aspects. Most practitioners use sign-aspect — Rahu influences the sign and its lord.",
+      "divisional_modifications": {
+        "D1": "Outer obsession and ambition.",
+        "D9": "Marriage karma; Rahu in [[chart:D9]] [[house:7]] = unconventional/foreign spouse.",
+        "D10": "Career obsession; Rahu strong in [[chart:D10]] = innovative/foreign career.",
+        "D12": "Foreign/ancestral karma."
+      },
+      "dasha_activation_patterns": [
+        "Rahu MD (18 yrs): obsession activates, foreign moves, unconventional rise, addictions or innovations.",
+        "Rahu AD: futuristic themes, sudden shifts.",
+        "Rahu-Jupiter AD/PD: ethics tested, [[yoga:Guru_Chandal]] activation if natal.",
+        "Rahu-Saturn AD/PD: heaviest karmic load, [[yoga:Shrapit]] activation.",
+        "Rahu-Mars AD/PD: explosive events, [[yoga:Angarak]] activation."
+      ],
+      "transit_triggers": [
+        "Rahu transit through a house (~18 months): obsession and themes of that house intensify.",
+        "Eclipses on natal Rahu/Ketu axis: karmic events, sudden shifts.",
+        "Rahu return ~age 18.6, 37, 56: chapters of desire and disillusion.",
+        "Rahu transit over natal Moon: anxiety, foreign emotional events."
+      ],
+      "exceptions": [
+        "Rahu in [[house:3]], [[house:6]], [[house:10]], [[house:11]] (upachayas) is excellent — gives growth, victory, ambition.",
+        "Rahu's results depend more on its dispositor than its own placement.",
+        "Rahu with [[planet:Mercury]] in [[house:10]] can give exceptional tech/media success.",
+        "Rahu in own/exalted sign with Jupiter aspect can give vision without scandal."
+      ]
+    },
+    "Ketu": {
+      "id": "planet:Ketu",
+      "sanskrit": "Ketu",
+      "type": "shadow_node",
+      "gender": "neutral",
+      "element": "fire",
+      "guna": "tamas",
+      "natural_nature": "malefic_but_moksha_karaka",
+      "friends": ["Mars", "Venus", "Saturn"],
+      "enemies": ["Sun", "Moon"],
+      "neutral": ["Mercury", "Jupiter"],
+      "owns_signs": [],
+      "co_lord": "Scorpio",
+      "exalted": {"sign": "Scorpio", "exact_degree": 20, "note": "disputed; some schools say Sagittarius"},
+      "debilitated": {"sign": "Taurus", "exact_degree": 20, "note": "disputed; some schools say Gemini"},
+      "moolatrikona": null,
+      "direction_of_dig_bala": null,
+      "core_meaning": "Detachment, moksha, past-life mastery, intuition, the occult, headless action, isolation, what one releases this life.",
+      "psychology": {
+        "core_drive": "to dissolve, to return to source",
+        "shadow": "confusion, escapism, sudden cut-offs, paranoia, victimhood",
+        "gift": "intuition, mystical insight, surgical detachment, liberation"
+      },
+      "positive_manifestation": [
+        "intuitive, psychic, mystical insight",
+        "mastery of an inherited skill (past-life carry-over)",
+        "spiritual liberation, moksha orientation",
+        "research, occult, hidden knowledge ability",
+        "surgical detachment in crisis"
+      ],
+      "negative_manifestation": [
+        "confusion, escapism, addiction (escapist type)",
+        "sudden losses, cut-offs in relationships",
+        "feeling 'beheaded' — no direction, no head",
+        "paranoid spirituality, victimhood",
+        "skin/nerve issues, mysterious illnesses"
+      ],
+      "karmic_meaning": "What the soul has already mastered and now must release. Ketu's house and sign show past-life skill that comes naturally but must be transcended; opposite [[planet:Rahu]] shows the new direction.",
+      "emotional_impact": "Detachment, isolation, sudden withdrawal, mystical longing. Ketu's house feels 'already done' — boredom or burnout there; the soul keeps looking elsewhere.",
+      "career_effects": "Research, spirituality, healing, occult, surgery, IT (debugging/hidden code), pharmaceuticals, escapist arts. Ketu in [[house:10]] = unconventional career, hidden recognition, or detachment from worldly ambition.",
+      "relationship_effects": "Tendency to detach, withdraw, or feel 'done' with partners suddenly. Ketu in [[house:7]] = karmic spouse with detachment or spiritual bond; difficulty with conventional marriage.",
+      "spiritual_effects": "Mokshakaraka — chief significator of liberation. Ketu in [[house:12]] or with [[planet:Jupiter]] gives natural seeker. Strong Ketu in dharma houses = inherited spiritual mastery.",
+      "timing_activation": "Ketu MD = 7 yrs. Activates during Ketu transit (~18 months per house, retrograde), eclipses, and Ketu's return cycles. Often follows a Rahu peak with a Ketu collapse-into-meaning.",
+      "strong_state": "In [[house:1]], [[house:9]], [[house:12]]; in [[sign:Scorpio]], [[sign:Sagittarius]], [[sign:Pisces]]; with [[planet:Jupiter]] or [[planet:Mars]]; aspected by benefic. Produces intuitive, spiritually-mature, surgically-precise person.",
+      "weak_state": "In [[house:4]] (emotional uprooting), [[house:7]] (marriage cut-offs), [[house:11]] (gain blocked); in [[sign:Taurus]], [[sign:Cancer]]; conjoined Moon ([[yoga:Grahan]]). Produces confusion, escapism, sudden losses.",
+      "retrograde": "Ketu is always retrograde by nature — moves backward with Rahu (always opposite).",
+      "combustion": "Not applicable in standard sense; Ketu near Sun gives spiritual identity dissolution.",
+      "conjunction_effects": {
+        "Sun": "[[yoga:Grahan]] solar eclipse pattern — identity dissolution, spiritual king, detachment from recognition.",
+        "Moon": "[[yoga:Grahan]] lunar eclipse pattern — emotional detachment, mystical mind, possible depression or psychic ability.",
+        "Mars": "Surgical detachment, martial monk, hidden weapons, fierce renunciate, technical mastery.",
+        "Mercury": "Mystical intelligence, intuition, coding, occult symbols; cryptic speech.",
+        "Jupiter": "Devout spiritual seeker, mokshakaraka active, monastic streak, dharmic detachment.",
+        "Venus": "Detached love, monastic streak in relationships, sublimated sexuality, lessons in releasing attachment.",
+        "Saturn": "Deep renunciation, monastic discipline, past-life karmic ascetic, withdrawal from world."
+      },
+      "aspect_effects": "Same debate as Rahu — classical 5th, 7th, 9th by some schools; others deny. Sign-based influence is most reliable.",
+      "divisional_modifications": {
+        "D1": "Outer detachment and intuition.",
+        "D9": "Marriage karma; Ketu in [[chart:D9]] [[house:7]] = karmic/spiritual spouse, possible non-marriage.",
+        "D10": "Career detachment; Ketu strong in D10 can give either unconventional fame or withdrawal.",
+        "D12": "Spiritual lineage, foreign liberation.",
+        "D60": "Past-life karma; Ketu here = deeply ingrained past skill or trauma."
+      },
+      "dasha_activation_patterns": [
+        "Ketu MD (7 yrs): detachment events, spiritual turn, sudden cut-offs, mystical experiences, often follows Rahu MD as a 'collapse-into-meaning' phase.",
+        "Ketu AD: hidden themes, spiritual or detachment events.",
+        "Ketu-Venus AD/PD: marriage detachment or spiritualization of love.",
+        "Ketu-Mars AD/PD: surgical events, sudden actions, accidents, martial-spiritual breakthroughs.",
+        "Ketu-Saturn AD/PD: deep renunciation phases."
+      ],
+      "transit_triggers": [
+        "Ketu transit through a house (~18 months): detachment from that house's themes.",
+        "Eclipses on natal axis: spiritual reset, past-life events surface.",
+        "Ketu transit over natal Sun/Moon: ego/emotional dissolution.",
+        "Ketu return ~age 18.6, 37, 56: spiritual chapter shifts."
+      ],
+      "exceptions": [
+        "Ketu in [[house:12]] is excellent for moksha — its natural seat.",
+        "Ketu's results depend heavily on its dispositor and the planet it is conjunct.",
+        "Ketu in own/co-lord sign [[sign:Scorpio]] gives deep occult mastery.",
+        "Ketu with strong [[planet:Jupiter]] = devout spiritual liberation rather than confusion."
+      ]
+    }
+  }
+}

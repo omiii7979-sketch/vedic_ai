@@ -1,0 +1,740 @@
+{
+  "schema_version": "1.0",
+  "entity": "yoga",
+  "description": "Master yoga (planetary combination) knowledge module. A yoga is a configuration of planets, houses, or lords that produces a defined life pattern. Each yoga has a formation rule, an activation timing (usually dasha of the involved planet), strength conditions, and cancellation rules. The presence of a yoga is necessary but not sufficient — activation requires the involved planets to be (a) strong, (b) running their dasha, and (c) supported by transit. Cross-links use [[id]] syntax.",
+  "global_rules": {
+    "yoga_formation_requires": [
+      "specific planetary/house/lord configuration",
+      "planets involved should be reasonably strong (not combust, not deeply debilitated unless [[yoga:Neecha_Bhanga]] applies)",
+      "dasha activation for the result to manifest in a given period",
+      "transit confirmation for event-level timing"
+    ],
+    "yoga_cancellation_principle": "A yoga cancels or weakens if (a) involved planets are combust, debilitated without cancellation, or in dusthana; (b) the yoga-forming planets are in [[concept:Graha_Yuddha]] (planetary war) and lose; (c) the yoga-lord's dasha never operates in the person's productive years; (d) [[yoga:Kemadruma]]-like patterns disrupt the formation.",
+    "categories": [
+      "raja_yoga",
+      "dhana_yoga",
+      "pancha_mahapurusha",
+      "moon_yoga",
+      "intelligence_yoga",
+      "karmic_yoga",
+      "spiritual_yoga",
+      "career_yoga",
+      "cancellation_yoga",
+      "vipreet_yoga",
+      "miscellaneous_yoga"
+    ],
+    "reading_principle": "A chart can have multiple yogas. The dominant yoga in any period is the one whose constituent planets are (a) strongest by [[concept:Shadbala]] and (b) running their dasha. Yogas should be read as patterns of life, not guaranteed events."
+  },
+  "yogas": {
+    "Dharma_Karmadhipati": {
+      "id": "yoga:Dharma_Karmadhipati",
+      "category": "raja_yoga",
+      "sub_category": "career authority",
+      "core_meaning": "The most fundamental raja yoga — when the lord of dharma ([[house:9]]) and the lord of karma ([[house:10]]) combine, dharma and action align, producing rise in career, authority, and respect.",
+      "formation_rules": {
+        "type": "lordship_connection",
+        "conditions": [
+          "9th lord and 10th lord conjunct",
+          "OR 9th lord and 10th lord in mutual aspect",
+          "OR 9th lord in 10th house",
+          "OR 10th lord in 9th house",
+          "OR 9th and 10th lords in parivartan (mutual sign exchange)"
+        ]
+      },
+      "required_houses": [9, 10],
+      "strength_weight": 9,
+      "activation": "Dasha of 9th lord, 10th lord, or houses containing the conjunction.",
+      "manifestation": ["career rise", "dharmic authority", "leadership", "respect from establishment"],
+      "cancellation": ["both lords combust", "both in dusthana", "involved planets in graha yuddha and lose"],
+      "exceptions": "Even one lord in own/exalted sign while other is supportive activates this yoga partially."
+    },
+    "Kendra_Trikona_Raja": {
+      "id": "yoga:Kendra_Trikona_Raja",
+      "category": "raja_yoga",
+      "sub_category": "status and power",
+      "core_meaning": "Lord of a kendra ([[house:1]], [[house:4]], [[house:7]], [[house:10]]) combines with lord of a trikona ([[house:1]], [[house:5]], [[house:9]]). The pillars of life meet the dharma triangle — producing power.",
+      "formation_rules": {
+        "type": "lordship_connection",
+        "conditions": [
+          "Kendra lord conjunct trikona lord",
+          "Kendra lord aspects trikona lord (or vice versa)",
+          "Mutual exchange (parivartan) between kendra and trikona lords",
+          "One lord in the other's house"
+        ]
+      },
+      "strength_weight": 8,
+      "activation": "Dasha of either lord involved.",
+      "manifestation": ["power", "status", "recognition", "wealth", "authority"],
+      "cancellation": ["involved planets in [[house:6]], [[house:8]], [[house:12]]", "combust planets", "weak by [[concept:Shadbala]]"],
+      "exceptions": "For [[sign:Taurus]] and [[sign:Libra]] ascendants, Saturn becomes [[yoga:Yogakaraka]] — the supreme raja yoga planet (rules both 9 and 10 / kendra and trikona)."
+    },
+    "Yogakaraka": {
+      "id": "yoga:Yogakaraka",
+      "category": "raja_yoga",
+      "sub_category": "supreme single-planet raja yoga",
+      "core_meaning": "A single planet that lords both a kendra and a trikona simultaneously for a given ascendant. Such a planet's dasha is typically the most prosperous period of life.",
+      "ascendant_table": {
+        "Aries": "Sun (lords 5th trikona, weak kendra connection — semi-yogakaraka)",
+        "Taurus": "Saturn (lords 9th trikona and 10th kendra) — true yogakaraka",
+        "Gemini": "(no single yogakaraka)",
+        "Cancer": "Mars (lords 5th trikona and 10th kendra) — true yogakaraka",
+        "Leo": "Mars (lords 4th kendra and 9th trikona) — true yogakaraka",
+        "Virgo": "(no single yogakaraka)",
+        "Libra": "Saturn (lords 4th kendra and 5th trikona) — true yogakaraka",
+        "Scorpio": "(no single yogakaraka; Moon lords 9th trikona but no kendra)",
+        "Sagittarius": "(no single yogakaraka)",
+        "Capricorn": "Venus (lords 5th trikona and 10th kendra) — true yogakaraka",
+        "Aquarius": "Venus (lords 4th kendra and 9th trikona) — true yogakaraka",
+        "Pisces": "(no single yogakaraka)"
+      },
+      "strength_weight": 10,
+      "activation": "Dasha and antardasha of yogakaraka planet.",
+      "manifestation": ["peak life success", "authority", "wealth", "recognition"],
+      "exceptions": "If yogakaraka is combust, debilitated, or in dusthana, the yoga is muted until cancellation or transit revives it."
+    },
+    "Neecha_Bhanga_Raja": {
+      "id": "yoga:Neecha_Bhanga_Raja",
+      "category": "cancellation_yoga",
+      "sub_category": "rise after struggle",
+      "core_meaning": "A debilitated planet's debility is cancelled by specific conditions. The cancelled debility often produces a raja-yoga-like rise after early struggle.",
+      "formation_rules": {
+        "type": "cancellation",
+        "conditions_any_one": [
+          "The lord of the debilitation sign is in a kendra (1, 4, 7, 10) from Lagna or Moon",
+          "The planet that would be exalted in the debilitated planet's sign is in a kendra from Lagna or Moon",
+          "The debilitated planet's dispositor is in a kendra from Lagna or Moon",
+          "The debilitated planet is aspected by its exaltation lord",
+          "Two debilitated planets aspect each other (mutual cancellation)",
+          "The debilitated planet is in its own navamsa or exalted in navamsa"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Dasha of the debilitated planet, especially in mature years.",
+      "manifestation": ["late success after early struggle", "rise from humble origins", "career breakthrough mid-life", "respect earned through endurance"],
+      "common_examples": [
+        "Saturn debilitated in [[sign:Aries]] cancelled if Mars (Aries lord) or Sun (Aries exaltation lord) is in kendra",
+        "Mars debilitated in [[sign:Cancer]] cancelled if Moon is strong in kendra",
+        "Jupiter debilitated in [[sign:Capricorn]] cancelled if Saturn or Mars (Capricorn exaltation lord) is in kendra",
+        "Venus debilitated in [[sign:Virgo]] cancelled if Mercury is strong in kendra",
+        "Mercury debilitated in [[sign:Pisces]] cancelled if Jupiter is strong in kendra — gives mystical genius",
+        "Moon debilitated in [[sign:Scorpio]] cancelled if Mars or Jupiter is strong in kendra",
+        "Sun debilitated in [[sign:Libra]] cancelled if Saturn (Libra exaltation lord) or Mars is in kendra"
+      ],
+      "exceptions": "Cancellation is partial if the kendra planet is weak. Full Neecha Bhanga requires both cancellation AND strong supporting indications."
+    },
+    "Vipreet_Raja": {
+      "id": "yoga:Vipreet_Raja",
+      "category": "vipreet_yoga",
+      "sub_category": "reverse raja yoga / rise through reversal",
+      "core_meaning": "When lords of dusthanas ([[house:6]], [[house:8]], [[house:12]]) combine or exchange, their natural malefic capacity cancels and produces sudden rise — usually after struggle, loss, or unconventional means.",
+      "formation_rules": {
+        "type": "lordship_connection_in_dusthanas",
+        "conditions": [
+          "6th lord in [[house:8]] or [[house:12]]",
+          "8th lord in [[house:6]] or [[house:12]]",
+          "12th lord in [[house:6]] or [[house:8]]",
+          "OR mutual exchange between any two of 6, 8, 12 lords",
+          "OR all three lords combining",
+          "NO additional lordship of kendra/trikona for the involved lords (or yoga is muted)"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Dasha of dusthana lords involved.",
+      "manifestation": ["sudden rise after struggle", "unconventional success", "profit through enemies/loss/foreign", "rise through misfortune of others (insurance, inheritance, litigation)"],
+      "sub_types": {
+        "Harsha": "6th lord in 6 or in 8/12 — joy through victory over enemies, health, service success",
+        "Sarala": "8th lord in 8 or in 6/12 — sudden gains, longevity, inheritance",
+        "Vimala": "12th lord in 12 or in 6/8 — gains through foreign/expenses, financial savings despite spending"
+      },
+      "exceptions": "If the dusthana lord also rules a kendra/trikona, vipreet yoga is muted because the planet now has a 'good' job; rule the planet by its better function."
+    },
+    "Pancha_Mahapurusha_Ruchaka": {
+      "id": "yoga:Ruchaka",
+      "category": "pancha_mahapurusha",
+      "sub_category": "Mars-based great person",
+      "core_meaning": "Mars in own ([[sign:Aries]], [[sign:Scorpio]]) or exalted ([[sign:Capricorn]]) sign AND in a kendra from Lagna. Produces warrior-king personality.",
+      "formation_rules": {
+        "type": "planet_in_dignity_in_kendra",
+        "conditions": [
+          "Mars in Aries, Scorpio, or Capricorn",
+          "AND Mars in 1st, 4th, 7th, or 10th house"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Mars dasha or antardasha, Mars transits.",
+      "manifestation": ["warrior-king personality", "executive command", "courage", "military/surgical/leadership success", "strong physique"],
+      "exceptions": "Combustion of Mars within 17° of Sun reduces the yoga."
+    },
+    "Pancha_Mahapurusha_Bhadra": {
+      "id": "yoga:Bhadra",
+      "category": "pancha_mahapurusha",
+      "sub_category": "Mercury-based great person",
+      "core_meaning": "Mercury in own ([[sign:Gemini]], [[sign:Virgo]]) or exalted ([[sign:Virgo]]) sign AND in a kendra. Produces brilliant intellect and communicative mastery.",
+      "formation_rules": {
+        "type": "planet_in_dignity_in_kendra",
+        "conditions": [
+          "Mercury in Gemini or Virgo",
+          "AND Mercury in 1st, 4th, 7th, or 10th house"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Mercury dasha, Mercury transits.",
+      "manifestation": ["exceptional intellect", "business mastery", "writing/teaching/commerce success", "youthful appearance", "skilled speech"],
+      "exceptions": "Deep combustion (<3°) of Mercury reduces the yoga, but partial combustion within 8°-14° preserves [[yoga:Budha_Aditya]] benefits."
+    },
+    "Pancha_Mahapurusha_Hamsa": {
+      "id": "yoga:Hamsa",
+      "category": "pancha_mahapurusha",
+      "sub_category": "Jupiter-based great person",
+      "core_meaning": "Jupiter in own ([[sign:Sagittarius]], [[sign:Pisces]]) or exalted ([[sign:Cancer]]) sign AND in a kendra. Produces wisdom, dharma, and graceful presence.",
+      "formation_rules": {
+        "type": "planet_in_dignity_in_kendra",
+        "conditions": [
+          "Jupiter in Sagittarius, Pisces, or Cancer",
+          "AND Jupiter in 1st, 4th, 7th, or 10th house"
+        ]
+      },
+      "strength_weight": 10,
+      "activation": "Jupiter dasha, Jupiter transits.",
+      "manifestation": ["wisdom", "dharmic authority", "wealth", "respected teacher", "graceful and noble presence", "protective karma"],
+      "exceptions": "Combustion or affliction by Rahu ([[yoga:Guru_Chandal]]) reduces."
+    },
+    "Pancha_Mahapurusha_Malavya": {
+      "id": "yoga:Malavya",
+      "category": "pancha_mahapurusha",
+      "sub_category": "Venus-based great person",
+      "core_meaning": "Venus in own ([[sign:Taurus]], [[sign:Libra]]) or exalted ([[sign:Pisces]]) sign AND in a kendra. Produces beauty, art, and luxurious life.",
+      "formation_rules": {
+        "type": "planet_in_dignity_in_kendra",
+        "conditions": [
+          "Venus in Taurus, Libra, or Pisces",
+          "AND Venus in 1st, 4th, 7th, or 10th house"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Venus dasha (20 years), Venus transits.",
+      "manifestation": ["beauty", "artistic mastery", "luxurious life", "happy marriage", "charm and magnetism", "musical/aesthetic talent"],
+      "exceptions": "Combustion within 10° of Sun reduces."
+    },
+    "Pancha_Mahapurusha_Shasha": {
+      "id": "yoga:Shasha",
+      "category": "pancha_mahapurusha",
+      "sub_category": "Saturn-based great person",
+      "core_meaning": "Saturn in own ([[sign:Capricorn]], [[sign:Aquarius]]) or exalted ([[sign:Libra]]) sign AND in a kendra. Produces mature institutional power and karmic mastery.",
+      "formation_rules": {
+        "type": "planet_in_dignity_in_kendra",
+        "conditions": [
+          "Saturn in Capricorn, Aquarius, or Libra",
+          "AND Saturn in 1st, 4th, 7th, or 10th house"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Saturn dasha (19 years), Saturn transits, particularly [[concept:Saturn_Return]] (~age 29-30, 58-60).",
+      "manifestation": ["institutional authority", "mature leadership", "long-lasting career", "mass appeal", "service-leader", "slow but sustained rise"],
+      "exceptions": "Saturn in 1st kendra during [[concept:Sade_Sati]] phase 2 is heavy even if Shasha is formed; rewards come after midlife."
+    },
+    "Dhana": {
+      "id": "yoga:Dhana",
+      "category": "dhana_yoga",
+      "sub_category": "wealth combinations",
+      "core_meaning": "Connections between wealth-producing house lords (2, 5, 9, 11) produce financial growth. Strongest when [[house:11]] (gains) lord connects with [[house:2]] (savings) and [[house:5]] (purvapunya).",
+      "formation_rules": {
+        "type": "lordship_connections_in_wealth_houses",
+        "conditions": [
+          "Conjunction of any two of: 2nd, 5th, 9th, 11th lords",
+          "Mutual aspect of these lords",
+          "Mutual exchange (parivartan)",
+          "One lord in another's house",
+          "Strongest: 11th lord with 2nd lord (gain feeds savings)"
+        ]
+      },
+      "required_houses": [2, 5, 9, 11],
+      "strength_weight": 8,
+      "activation": "Dasha of involved lords.",
+      "manifestation": ["wealth", "income", "savings", "assets", "financial growth"],
+      "cancellation": ["lords in [[house:6]], [[house:8]], [[house:12]]", "combust lords", "[[yoga:Daridra]] simultaneously present"]
+    },
+    "Lakshmi": {
+      "id": "yoga:Lakshmi",
+      "category": "dhana_yoga",
+      "sub_category": "prosperity through grace",
+      "core_meaning": "Strong 9th lord combined with strong Venus or Jupiter produces flowing wealth, beauty, and dharmic fortune.",
+      "formation_rules": {
+        "type": "strength_combination",
+        "conditions": [
+          "9th lord in own/exalted sign AND in kendra/trikona",
+          "Venus or Jupiter strong in kendra/trikona",
+          "Connection (conjunction/aspect/exchange) between 9th lord and Venus/Jupiter"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "9th lord dasha, Venus or Jupiter dasha.",
+      "manifestation": ["fortune", "luxury", "prosperity", "grace", "blessings", "good marriage", "fame"],
+      "exceptions": "Weak if 9th lord is combust or in dusthana."
+    },
+    "Chandra_Mangal": {
+      "id": "yoga:Chandra_Mangal",
+      "category": "dhana_yoga",
+      "sub_category": "business wealth",
+      "core_meaning": "Moon and Mars conjunct (or in mutual aspect). Emotional drive meets executive action — produces business sense and money through enterprise.",
+      "formation_rules": {
+        "type": "conjunction_or_aspect",
+        "required_planets": ["Moon", "Mars"],
+        "conditions": [
+          "Moon and Mars in the same house (conjunction)",
+          "OR Moon and Mars in mutual 7th aspect"
+        ]
+      },
+      "strength_weight": 8,
+      "activation": "Moon or Mars dasha; especially Moon-Mars or Mars-Moon antardasha.",
+      "manifestation": ["business acumen", "money through enterprise", "drive for material success", "real estate gains"],
+      "shadow_side": "Emotional volatility, mother's hardship, temper issues, especially if Mars debilitated or in [[house:4]].",
+      "exceptions": "If formed in dusthana with afflictions, gives money through difficult means (litigation, conflict, surgery)."
+    },
+    "Gaja_Kesari": {
+      "id": "yoga:Gaja_Kesari",
+      "category": "moon_yoga",
+      "sub_category": "fame and wisdom",
+      "core_meaning": "Jupiter in a kendra (1, 4, 7, 10) FROM the Moon — not from Lagna. Elephant (Gaja) and lion (Kesari) — wisdom and royal strength combine. Produces fame, wisdom, ethical respect.",
+      "formation_rules": {
+        "type": "aspect_from_moon",
+        "required_planets": ["Moon", "Jupiter"],
+        "conditions": [
+          "Jupiter in 1st, 4th, 7th, or 10th house counted FROM the Moon",
+          "Both Jupiter and Moon should be reasonably strong (not combust, not deeply debilitated)"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Moon dasha, Jupiter dasha, or antardasha of one within the other.",
+      "manifestation": ["fame", "wisdom", "ethical respect", "intelligence", "long-lasting reputation", "good family standing"],
+      "exceptions": "Weakened if Jupiter is combust within 11° of Sun, debilitated without cancellation, or in dusthana from Lagna."
+    },
+    "Kemadruma": {
+      "id": "yoga:Kemadruma",
+      "category": "moon_yoga",
+      "sub_category": "mental and material isolation",
+      "core_meaning": "Moon stands alone — no planet (other than Sun and the nodes per some schools) in the 2nd or 12th house from Moon, and no planet conjunct Moon. Produces emotional isolation, mental restlessness, lack of nurturing support.",
+      "formation_rules": {
+        "type": "moon_isolation",
+        "conditions": [
+          "No planet in the 2nd house from Moon",
+          "AND no planet in the 12th house from Moon",
+          "AND no planet conjunct Moon (in same house)",
+          "(Sun is excluded by most schools; nodes by some)"
+        ]
+      },
+      "strength_weight": 7,
+      "activation": "Moon dasha (10 years), often early life if Moon dasha is operating then.",
+      "manifestation": ["loneliness", "emotional instability", "lack of support", "mental restlessness", "material struggle"],
+      "cancellation_rules_any_one": [
+        "Any planet (except possibly Sun) is in 2nd or 12th from Moon",
+        "Moon is in a kendra (1, 4, 7, 10) from Lagna",
+        "Moon is in own sign ([[sign:Cancer]]) or exalted ([[sign:Taurus]])",
+        "Moon is conjunct or aspected by a strong benefic ([[planet:Jupiter]], [[planet:Venus]])",
+        "Moon has full Paksha Bala (waxing near full moon)"
+      ],
+      "exceptions": "True Kemadruma in modern charts is rare because most charts have Mercury or Venus near the Sun (and Moon often moves through their area). Always check cancellations carefully before declaring this yoga."
+    },
+    "Adhi": {
+      "id": "yoga:Adhi",
+      "category": "moon_yoga",
+      "sub_category": "authority and comfort",
+      "core_meaning": "Benefic planets (Jupiter, Venus, Mercury) in the 6th, 7th, and 8th houses from the Moon. Produces authority, fame, comfort.",
+      "formation_rules": {
+        "type": "benefics_around_moon",
+        "conditions": [
+          "Natural benefics ([[planet:Jupiter]], [[planet:Venus]], [[planet:Mercury]]) in 6th, 7th, and 8th houses from Moon",
+          "At least one benefic in each of these three houses"
+        ]
+      },
+      "strength_weight": 7,
+      "activation": "Moon dasha, benefic-planet dashas.",
+      "manifestation": ["authority", "fame", "comfort", "noble qualities", "leadership", "protective influence around the mind"],
+      "exceptions": "Mercury counts as benefic only when not afflicted by Saturn, Mars, Rahu, Ketu."
+    },
+    "Budha_Aditya": {
+      "id": "yoga:Budha_Aditya",
+      "category": "intelligence_yoga",
+      "sub_category": "analytical intelligence",
+      "core_meaning": "Mercury conjunct Sun. Intelligence, communication, and authority combine. Produces brilliant analytical mind, business acumen, communication skill.",
+      "formation_rules": {
+        "type": "conjunction",
+        "required_planets": ["Sun", "Mercury"],
+        "conditions": [
+          "Sun and Mercury in the same house",
+          "Ideally Mercury within 14° but not within 3° (where deep combustion harms)"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Sun dasha, Mercury dasha, or their antardashas.",
+      "manifestation": ["intelligence", "communication mastery", "business acumen", "analytical brilliance", "writing/teaching ability", "scholarly recognition"],
+      "exceptions": [
+        "Deep combustion of Mercury within 3° of Sun reduces the yoga — mind burns out.",
+        "In [[house:6]], [[house:8]], [[house:12]] from Lagna, the yoga is muted unless strong dispositor.",
+        "Best in [[house:1]], [[house:5]], [[house:10]], [[house:11]]."
+      ]
+    },
+    "Saraswati": {
+      "id": "yoga:Saraswati",
+      "category": "intelligence_yoga",
+      "sub_category": "education, art, wisdom",
+      "core_meaning": "Mercury, Jupiter, and Venus together in a kendra, trikona, or [[house:2]] — the three benefics of knowledge, wisdom, and refined art unite. Produces scholarship, creativity, devotional intelligence.",
+      "formation_rules": {
+        "type": "conjunction_of_three_benefics",
+        "required_planets": ["Mercury", "Jupiter", "Venus"],
+        "conditions": [
+          "Mercury, Jupiter, and Venus together (within mutual aspect or conjunction)",
+          "In a kendra (1, 4, 7, 10), trikona (1, 5, 9), or [[house:2]] from Lagna",
+          "Jupiter should be strong (not combust, not debilitated)"
+        ]
+      },
+      "strength_weight": 8,
+      "activation": "Dasha of Mercury, Jupiter, or Venus.",
+      "manifestation": ["scholarship", "education", "speech mastery", "creativity", "art", "music", "devotional knowledge"],
+      "exceptions": "If any of the three is combust or in dusthana, the yoga is partial."
+    },
+    "Guru_Chandal": {
+      "id": "yoga:Guru_Chandal",
+      "category": "karmic_yoga",
+      "sub_category": "distorted wisdom",
+      "core_meaning": "Jupiter conjunct Rahu (or in some readings, Jupiter conjunct Ketu — called Guru-Ketu). Wisdom meets unconventional/foreign intensity. Can produce visionary teacher OR distorted dharma and scandal.",
+      "formation_rules": {
+        "type": "conjunction",
+        "required_planets": ["Jupiter", "Rahu"],
+        "conditions": [
+          "Jupiter and Rahu in the same house",
+          "Closer the conjunction (within 5°), stronger the yoga"
+        ]
+      },
+      "strength_weight": 8,
+      "activation": "Jupiter dasha, Rahu dasha, or Jupiter-Rahu / Rahu-Jupiter antardashas.",
+      "manifestation": ["unconventional thinking", "foreign wisdom", "karmic confusion in dharma", "occult interest", "non-traditional guru", "possible scandal in teaching/religion"],
+      "remedies": ["Jupiter mantra", "yellow gemstone with caution", "ethics check on teachings", "Vishnu/Brihaspati worship"],
+      "exceptions": [
+        "If Jupiter is exalted in Cancer and Rahu is dispositor-strong, the yoga becomes a visionary teacher rather than scandal.",
+        "Jupiter aspected by strong Mercury or Ketu softens the distortion."
+      ]
+    },
+    "Vish": {
+      "id": "yoga:Vish",
+      "category": "karmic_yoga",
+      "sub_category": "mental pressure / poison yoga",
+      "core_meaning": "Moon conjunct Saturn. Emotional mind under karmic pressure. Produces depression, heaviness, mother's struggle, but also depth and resilience.",
+      "formation_rules": {
+        "type": "conjunction",
+        "required_planets": ["Moon", "Saturn"],
+        "conditions": [
+          "Moon and Saturn in the same house",
+          "Closer the conjunction, more intense the yoga"
+        ]
+      },
+      "strength_weight": 7,
+      "activation": "Moon dasha, Saturn dasha, or their antardashas.",
+      "manifestation": ["stress", "emotional burden", "depression", "discipline through suffering", "mother's hardship", "delayed emotional fulfillment"],
+      "remedies": ["[[planet:Jupiter]] worship (counteracts Saturn)", "Moon mantra", "service to elders", "patience practices"],
+      "exceptions": [
+        "If Jupiter aspects the conjunction, yoga is significantly softened.",
+        "In own/exalted signs, becomes mature wisdom rather than depression.",
+        "In [[house:3]], [[house:6]], [[house:10]], [[house:11]] (upachayas), gives sustained strength rather than depression."
+      ]
+    },
+    "Grahan": {
+      "id": "yoga:Grahan",
+      "category": "karmic_yoga",
+      "sub_category": "eclipse karma",
+      "core_meaning": "Sun or Moon conjunct Rahu or Ketu (the eclipse-makers). Produces sudden events, psychological intensity, identity or emotional eclipses, karmic lessons.",
+      "formation_rules": {
+        "type": "conjunction",
+        "required_planets": ["Sun or Moon", "Rahu or Ketu"],
+        "conditions": [
+          "Sun + Rahu (solar eclipse) — identity distortion, foreign authority, scandal potential",
+          "Sun + Ketu (solar eclipse) — identity dissolution, spiritual king",
+          "Moon + Rahu (lunar eclipse) — anxiety, paranoia, illusion, foreign mother",
+          "Moon + Ketu (lunar eclipse) — emotional detachment, mystical mind"
+        ]
+      },
+      "strength_weight": 8,
+      "activation": "Dasha of Sun/Moon/Rahu/Ketu involved; eclipse periods.",
+      "manifestation": ["sudden events", "psychological intensity", "karmic lessons", "identity or emotional crises", "spiritual awakening through dissolution"],
+      "remedies": ["[[planet:Jupiter]] worship", "ancestor honoring (especially for [[concept:Pitru_Dosha]] flavor)", "mantra for the eclipsed luminary"],
+      "exceptions": "Jupiter aspect significantly softens. In dharma houses ([[house:5]], [[house:9]], [[house:12]]) can produce spiritual genius."
+    },
+    "Shrapit": {
+      "id": "yoga:Shrapit",
+      "category": "karmic_yoga",
+      "sub_category": "past life burden / curse yoga",
+      "core_meaning": "Saturn conjunct Rahu. The heaviest karmic yoga — past-life debt collected through prolonged delay, suffering, and structural restructuring.",
+      "formation_rules": {
+        "type": "conjunction",
+        "required_planets": ["Saturn", "Rahu"],
+        "conditions": [
+          "Saturn and Rahu in the same house",
+          "Closer the conjunction (within 5°), more intense"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Saturn dasha, Rahu dasha, or Saturn-Rahu / Rahu-Saturn antardashas — typically the most difficult periods of life.",
+      "manifestation": ["karmic debt", "prolonged delays", "life struggles", "depression", "career restructuring", "health crises", "ancestral karma activation"],
+      "remedies": ["[[planet:Jupiter]] worship", "ancestor honoring", "Shani-Rahu specific mantras", "service to underprivileged", "patience and dharmic action"],
+      "exceptions": [
+        "If both planets are in their own/exalted signs and in kendra/trikona, the yoga can produce institutional mastery through hardship rather than collapse.",
+        "Strong [[planet:Jupiter]] aspect softens the karmic load significantly.",
+        "If formed in [[yoga:Vipreet_Raja]] configuration, produces sudden rise after deep struggle."
+      ]
+    },
+    "Pitru_Dosha": {
+      "id": "yoga:Pitru_Dosha",
+      "category": "karmic_yoga",
+      "sub_category": "ancestral karma",
+      "core_meaning": "Affliction of Sun or [[house:9]] (Pitri Bhava) by Rahu, Ketu, or Saturn. Indicates unresolved ancestral karma that manifests as family discord, fatherly issues, delays, or progeny problems.",
+      "formation_rules": {
+        "type": "affliction",
+        "conditions": [
+          "Sun conjunct or aspected by Rahu/Ketu/Saturn",
+          "OR 9th house occupied by Rahu/Ketu/Saturn",
+          "OR 9th lord conjunct or aspected by Rahu/Ketu/Saturn",
+          "OR Sun in [[house:6]], [[house:8]], or [[house:12]] with malefic influence"
+        ]
+      },
+      "required_planets": ["Sun"],
+      "required_houses": [9],
+      "strength_weight": 8,
+      "activation": "Sun dasha, 9th lord dasha, Rahu/Ketu/Saturn dasha periods.",
+      "manifestation": ["ancestral karma", "father issues", "family discord", "delays in life milestones", "progeny problems", "feeling of being un-blessed"],
+      "remedies": [
+        "[[concept:Tarpana]] (water-offering to ancestors)",
+        "Pinda-dana during Pitru Paksha (fortnight before Mahalaya)",
+        "Visit to ancestral pilgrimage sites (Gaya, Haridwar)",
+        "Service to father and elders",
+        "[[planet:Sun]] mantra and Surya Arghya"
+      ],
+      "exceptions": "Strong [[planet:Jupiter]] aspect on Sun or 9th house mitigates; sincere ancestral worship over years can resolve."
+    },
+    "Daridra": {
+      "id": "yoga:Daridra",
+      "category": "karmic_yoga",
+      "sub_category": "financial struggle",
+      "core_meaning": "Affliction of wealth houses ([[house:2]], [[house:11]]) and their lords. Produces financial instability despite effort.",
+      "formation_rules": {
+        "type": "house_affliction",
+        "conditions": [
+          "2nd lord in [[house:6]], [[house:8]], or [[house:12]]",
+          "AND 11th lord in [[house:6]], [[house:8]], or [[house:12]]",
+          "OR both lords combust/debilitated without cancellation",
+          "OR malefic affliction on 2nd and 11th houses simultaneously"
+        ]
+      },
+      "required_houses": [2, 11],
+      "strength_weight": 8,
+      "activation": "2nd lord dasha, 11th lord dasha, or dashas of afflicting planets.",
+      "manifestation": ["poverty", "financial instability", "gain blocked despite effort", "savings drained", "debt"],
+      "remedies": ["[[planet:Jupiter]] worship", "Lakshmi sadhana", "dharmic earning practices", "ancestor honoring if linked to [[yoga:Pitru_Dosha]]"],
+      "exceptions": "If [[yoga:Vipreet_Raja]] forms from the same lord placements, daridra is converted into sudden wealth opportunity."
+    },
+    "Kaal_Sarp": {
+      "id": "yoga:Kaal_Sarp",
+      "category": "karmic_yoga",
+      "sub_category": "karmic intensity / serpent of time",
+      "core_meaning": "All seven traditional planets (Sun through Saturn) hemmed between Rahu and Ketu, with no planet outside the axis. Produces karmic pressure, extreme life events, sudden rise/fall, often spiritual awakening through intensity.",
+      "formation_rules": {
+        "type": "axis_pattern",
+        "required_planets": ["Rahu", "Ketu"],
+        "conditions": [
+          "All seven planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) between Rahu and Ketu",
+          "No planet outside the Rahu-Ketu axis",
+          "Direction matters: from Rahu to Ketu = 'Anuloma' (forward); from Ketu to Rahu = 'Viloma' (reverse)"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Rahu dasha, Ketu dasha, eclipses on natal axis.",
+      "manifestation": ["extreme life events", "karmic pressure", "sudden rise and sudden fall", "intense focus on chosen path", "spiritual awakening through suffering", "obsessive ambition"],
+      "sub_types": "Twelve named variations (Anant, Kulik, Vasuki, Shankhapal, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishakta, Sheshnag) based on house position of Rahu — each gives slightly different flavor.",
+      "remedies": [
+        "Nag-Dosh Nivaran puja",
+        "Visit to Kalahasti temple",
+        "Rahu and Ketu mantras",
+        "[[planet:Jupiter]] worship",
+        "Charitable donation in eclipse periods"
+      ],
+      "exceptions": "If even one planet falls outside the Rahu-Ketu axis (Partial Kaal Sarp), the yoga is significantly milder. Often labeled too quickly — check carefully."
+    },
+    "Angarak": {
+      "id": "yoga:Angarak",
+      "category": "karmic_yoga",
+      "sub_category": "explosive ambition / fire-coal yoga",
+      "core_meaning": "Mars conjunct Rahu. Explosive force — courage meets obsession. Produces dangerous ambition, accidents, sudden violence, or breakthrough achievement under pressure.",
+      "formation_rules": {
+        "type": "conjunction",
+        "required_planets": ["Mars", "Rahu"],
+        "conditions": [
+          "Mars and Rahu in the same house",
+          "Closer the conjunction (within 5°), more explosive"
+        ]
+      },
+      "strength_weight": 8,
+      "activation": "Mars dasha, Rahu dasha, or their antardashas.",
+      "manifestation": ["explosive ambition", "accidents", "sudden violence or surgery", "dangerous courage", "blood/inflammation issues", "fire-related events", "but also: technological/martial breakthrough"],
+      "remedies": ["Mars and Rahu mantras", "Hanuman worship", "anger management", "[[planet:Jupiter]] aspect-strengthening through worship"],
+      "exceptions": "In upachayas ([[house:3]], [[house:6]], [[house:10]], [[house:11]]) gives sustained executive power rather than explosion."
+    },
+    "Mangal_Dosha": {
+      "id": "yoga:Mangal_Dosha",
+      "category": "karmic_yoga",
+      "sub_category": "Mars dosha for marriage",
+      "core_meaning": "Mars in [[house:1]], [[house:4]], [[house:7]], [[house:8]], or [[house:12]] from Lagna, Moon, or Venus. Indicates karmic intensity in marriage — needs an equally-Mangal partner or natural cancellation.",
+      "formation_rules": {
+        "type": "house_placement",
+        "required_planets": ["Mars"],
+        "conditions": [
+          "Mars in 1st, 4th, 7th, 8th, or 12th house from Lagna",
+          "OR from Moon",
+          "OR from Venus",
+          "Some schools include only 2nd house too (rare)"
+        ]
+      },
+      "strength_weight": 7,
+      "activation": "Mars dasha, antardasha; transits triggering marriage timing.",
+      "manifestation": ["marriage friction", "delayed marriage", "early-marriage volatility", "passionate but conflictual partnership", "in extreme cases: separation or widowhood (classical)"],
+      "cancellation_rules_any_one": [
+        "Mars in own ([[sign:Aries]], [[sign:Scorpio]]) or exalted ([[sign:Capricorn]]) sign",
+        "Mars aspected or conjunct by [[planet:Jupiter]] (strongest mitigation)",
+        "Partner also has Mangal Dosha (mutual cancellation)",
+        "Marriage after age 28 (Mars matures by then)",
+        "[[planet:Saturn]] occupies the Mangal-dosha house in partner's chart",
+        "Mars in [[sign:Cancer]] (debilitated) is sometimes considered to give partial cancellation"
+      ],
+      "exceptions": "Modern practice: Mangal Dosha is heavily over-diagnosed. Always check cancellations, partner's chart, and overall marriage indicators before warning."
+    },
+    "Moksha": {
+      "id": "yoga:Moksha",
+      "category": "spiritual_yoga",
+      "sub_category": "liberation",
+      "core_meaning": "Connections between [[house:4]] (heart/emotional liberation), [[house:8]] (transformation), and [[house:12]] (dissolution) — the three moksha houses. With strong [[planet:Ketu]] and [[planet:Jupiter]], indicates path to liberation.",
+      "formation_rules": {
+        "type": "house_connection",
+        "conditions": [
+          "Lords of 4, 8, and 12 connected (conjunction, aspect, exchange)",
+          "Ketu well-placed (especially in 12 or 1 or 9)",
+          "Jupiter aspecting [[house:12]] or its lord",
+          "Atmakaraka strong in [[chart:D9]] in dharma houses"
+        ]
+      },
+      "required_houses": [4, 8, 12],
+      "strength_weight": 8,
+      "activation": "Ketu dasha, 12th lord dasha, Jupiter dasha.",
+      "manifestation": ["spirituality", "detachment", "moksha-orientation", "ability to renounce", "deep meditative capacity"],
+      "exceptions": "Strong material yogas alongside Moksha Yoga mean liberation comes after worldly fulfillment, not in early life."
+    },
+    "Sanyasa": {
+      "id": "yoga:Sanyasa",
+      "category": "spiritual_yoga",
+      "sub_category": "renunciation",
+      "core_meaning": "Four or more planets in one house (especially conjunct Saturn or Ketu) — overwhelming concentration that signals renunciate destiny.",
+      "formation_rules": {
+        "type": "multi_planet_combination",
+        "conditions": [
+          "Four or more planets in a single sign/house",
+          "With [[planet:Saturn]] or [[planet:Ketu]] in the cluster",
+          "In dharma houses ([[house:9]], [[house:12]]) more clearly indicates sanyasa",
+          "[[planet:Atmakaraka]] in [[chart:D9]] [[house:12]] confirms"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Dasha of any planet in the cluster, especially Saturn or Ketu.",
+      "manifestation": ["renunciation", "asceticism", "detachment from worldly bonds", "monastic life", "deep spiritual focus"],
+      "exceptions": "Modern interpretation: rarely full sanyasa; more often produces deeply spiritual layperson, intense sadhaka, or one who renounces a major area (relationships, career, materialism) while engaging others."
+    },
+    "Amala": {
+      "id": "yoga:Amala",
+      "category": "career_yoga",
+      "sub_category": "professional reputation",
+      "core_meaning": "A natural benefic (Jupiter, Venus, Mercury, waxing Moon) alone in the [[house:10]] (no malefic in 10th). Produces clean, respected, untarnished professional reputation.",
+      "formation_rules": {
+        "type": "house_placement",
+        "required_houses": [10],
+        "conditions": [
+          "A natural benefic in [[house:10]]",
+          "No malefic ([[planet:Sun]] mild, [[planet:Mars]], [[planet:Saturn]], [[planet:Rahu]], [[planet:Ketu]]) in [[house:10]]",
+          "Benefic should be strong (not combust, not debilitated)"
+        ]
+      },
+      "strength_weight": 8,
+      "activation": "Dasha of the benefic in 10th, or 10th lord.",
+      "manifestation": ["career success", "fame", "clean reputation", "respected profession", "dharmic karma"],
+      "exceptions": "Modern: also applies when 10th house is strong by good lord placement and unafflicted."
+    },
+    "Political": {
+      "id": "yoga:Political",
+      "category": "career_yoga",
+      "sub_category": "political and authority success",
+      "core_meaning": "Strong Sun and/or Jupiter influence on [[house:10]] (career) and [[house:11]] (gains, network) — produces political or large-scale authority career.",
+      "formation_rules": {
+        "type": "planetary_strength_on_career_houses",
+        "required_planets": ["Sun", "Jupiter"],
+        "required_houses": [10, 11],
+        "conditions": [
+          "Strong Sun in [[house:10]] or aspecting it",
+          "OR strong Jupiter in [[house:10]] or aspecting it",
+          "Combined with strong 10th lord",
+          "Bonus: 11th lord well-placed for mass support"
+        ]
+      },
+      "strength_weight": 9,
+      "activation": "Sun dasha, Jupiter dasha, 10th lord dasha, or 11th lord dasha.",
+      "manifestation": ["politics", "leadership", "authority", "public influence", "government role"],
+      "exceptions": "Without strong 11th house, may be all-power-no-popularity."
+    },
+    "Technical": {
+      "id": "yoga:Technical",
+      "category": "career_yoga",
+      "sub_category": "engineering and technical skill",
+      "core_meaning": "Mars and Mercury conjunct or in mutual aspect. Mars (action, machinery) plus Mercury (analysis, code) — produces engineer, technologist, surgeon, technical specialist.",
+      "formation_rules": {
+        "type": "conjunction_or_aspect",
+        "required_planets": ["Mars", "Mercury"],
+        "conditions": [
+          "Mars and Mercury in same house",
+          "OR Mars and Mercury in mutual 7th aspect",
+          "Best in [[house:3]] (skills), [[house:6]] (precision), [[house:10]] (career), [[house:11]] (gains from technical)"
+        ]
+      },
+      "strength_weight": 7,
+      "activation": "Mars dasha, Mercury dasha, or their antardashas.",
+      "manifestation": ["engineering", "technical ability", "logic", "surgery", "coding", "machinery", "physical skill"],
+      "shadow_side": "Sharp speech, argumentative, harsh logic; if afflicted, accidents involving tools/tech."
+    },
+    "Parivartana": {
+      "id": "yoga:Parivartana",
+      "category": "miscellaneous_yoga",
+      "sub_category": "mutual sign exchange",
+      "core_meaning": "Two planets exchange signs — each sits in the other's sign. This creates a powerful 'as-if-conjunction' between the involved houses regardless of distance. Three sub-types based on house types.",
+      "formation_rules": {
+        "type": "sign_exchange",
+        "conditions": ["Planet A in sign owned by Planet B AND Planet B in sign owned by Planet A"]
+      },
+      "sub_types": {
+        "Maha_Parivartana": "Exchange between kendra-trikona lords or between two trikona lords — most powerful, raja-yoga-level",
+        "Khala_Parivartana": "Exchange involving dusthana lord (6, 8, 12) and a good house lord — gives mixed results, often early struggle then redemption",
+        "Dainya_Parivartana": "Exchange between two dusthana lords — typically [[yoga:Vipreet_Raja]] pattern"
+      },
+      "strength_weight": 9,
+      "activation": "Dasha of either planet in the exchange.",
+      "manifestation": "Themes of both houses fuse and activate together. E.g., 9th-10th exchange = [[yoga:Dharma_Karmadhipati]] regardless of distance.",
+      "exceptions": "Exchange is only valid in [[chart:D1]]; some schools check it in [[chart:D9]] for marriage and [[chart:D10]] for career."
+    },
+    "Adhi_Yoga_From_Lagna": {
+      "id": "yoga:Adhi_From_Lagna",
+      "category": "miscellaneous_yoga",
+      "sub_category": "authority from lagna",
+      "core_meaning": "Same as [[yoga:Adhi]] but measured from Lagna instead of Moon. Benefics in 6, 7, 8 from Lagna give noble qualities and authority.",
+      "formation_rules": {
+        "type": "benefics_around_lagna",
+        "conditions": ["Natural benefics in 6th, 7th, and 8th houses from Lagna"]
+      },
+      "strength_weight": 7,
+      "activation": "Dashas of the benefic planets involved.",
+      "manifestation": ["authority", "good qualities", "respected by others"],
+      "exceptions": "Less commonly cited than Moon-based [[yoga:Adhi]]."
+    }
+  }
+}

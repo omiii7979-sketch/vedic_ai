@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "engine": "reasoning_graph",
+  "description": "Master cross-reference graph. Defines explicit relationships between planets, houses, signs, nakshatras, yogas, dashas, transits, and prediction domains. This is the retrieval index that lets a RAG system or reasoning engine traverse from any astrological concept to its connected concepts. Each node has a type, and each edge has a relationship name.",
+  "node_types": [
+    "planet",
+    "house",
+    "sign",
+    "nakshatra",
+    "yoga",
+    "concept",
+    "engine",
+    "chart",
+    "domain",
+    "remedy"
+  ],
+  "relationship_types": [
+    "lords",
+    "exalted_in",
+    "debilitated_in",
+    "moolatrikona_in",
+    "occupies",
+    "aspects",
+    "conjuncts",
+    "karaka_of",
+    "forms_yoga_with",
+    "cancels",
+    "activates_during",
+    "triggered_by_transit",
+    "confirmed_in_chart",
+    "produces",
+    "afflicts",
+    "supports",
+    "opposes",
+    "modifies",
+    "evaluated_under",
+    "remedy_for"
+  ],
+  "reasoning_paths": {
+    "marriage_prediction_path": [
+      "[[house:7]] → karaka_of → marriage_partnership",
+      "[[house:7]] → has_lord → seventh_lord",
+      "seventh_lord → evaluated_under → strength_check",
+      "[[planet:Venus]] → karaka_of → relationship",
+      "[[planet:Jupiter]] → karaka_of → husband (female_chart)",
+      "[[chart:D9]] → confirms → marriage_quality",
+      "[[concept:Darakaraka]] → indicates → spouse_personality",
+      "[[concept:Upapada_Lagna]] → indicates → marriage_destiny",
+      "[[yoga:Mangal_Dosha]] → affects → marriage_compatibility",
+      "marriage_event → triggered_by_transit → Jupiter_through_5_7_11_from_Moon",
+      "marriage_event → activates_during → Venus_dasha OR Jupiter_dasha OR 7th_lord_dasha"
+    ],
+    "career_prediction_path": [
+      "[[house:10]] → karaka_of → career_profession",
+      "[[house:10]] → has_lord → tenth_lord",
+      "[[planet:Saturn]], [[planet:Mercury]], [[planet:Sun]], [[planet:Jupiter]] → all karaka_of → karma_career",
+      "[[chart:D10]] → confirms → career_direction",
+      "[[concept:Amatyakaraka]] → indicates → career_destiny",
+      "[[yoga:Dharma_Karmadhipati]] → produces → career_authority",
+      "[[yoga:Yogakaraka]] → produces → peak_career_success",
+      "career_event → triggered_by_transit → Saturn_or_Jupiter_through_10th",
+      "career_event → activates_during → 10th_lord_dasha OR yogakaraka_dasha"
+    ],
+    "wealth_prediction_path": [
+      "[[house:2]] → karaka_of → savings",
+      "[[house:11]] → karaka_of → gains",
+      "[[house:9]] → karaka_of → fortune",
+      "[[house:5]] → karaka_of → speculation_purvapunya",
+      "[[planet:Jupiter]] → karaka_of → wealth_expansion",
+      "[[planet:Venus]] → karaka_of → flowing_wealth",
+      "[[yoga:Dhana]] → produces → financial_growth",
+      "[[yoga:Lakshmi]] → produces → prosperity_grace",
+      "[[yoga:Vipreet_Raja]] → produces → sudden_wealth_after_struggle",
+      "wealth_event → triggered_by_transit → Jupiter_through_2_5_9_11_from_Moon",
+      "wealth_event → activates_during → wealth_house_lord_dasha OR Jupiter_dasha"
+    ],
+    "health_prediction_path": [
+      "[[house:1]] → karaka_of → vitality_body",
+      "[[house:6]] → karaka_of → disease",
+      "[[house:8]] → karaka_of → chronic_longevity",
+      "[[house:12]] → karaka_of → hospitalization",
+      "[[planet:Moon]] → karaka_of → mental_health_fluids",
+      "[[planet:Sun]] → karaka_of → vitality_heart",
+      "[[planet:Mars]] → karaka_of → blood_inflammation_accidents",
+      "[[planet:Saturn]] → karaka_of → chronic_joints_skeletal",
+      "health_event → triggered_by_transit → Saturn_over_natal_Moon ([[concept:Sade_Sati]])",
+      "health_event → activates_during → maraka_dasha OR dusthana_lord_dasha"
+    ],
+    "spiritual_prediction_path": [
+      "[[planet:Ketu]] → karaka_of → moksha_liberation",
+      "[[planet:Jupiter]] → karaka_of → guru_dharma",
+      "[[house:12]] → karaka_of → moksha",
+      "[[house:9]] → karaka_of → dharma",
+      "[[house:8]] → karaka_of → occult_transformation",
+      "[[chart:D9]] → confirms → dharmic_path",
+      "[[concept:Atmakaraka]] → indicates → soul_purpose",
+      "[[concept:Karakamsa]] → indicates → soul_destiny_path",
+      "[[yoga:Moksha]] → produces → liberation_orientation",
+      "[[yoga:Sanyasa]] → produces → renunciation",
+      "spiritual_awakening → triggered_by_transit → Ketu_through_1_9_12 OR Jupiter_through_9_12",
+      "spiritual_awakening → activates_during → Ketu_dasha OR Jupiter_dasha"
+    ]
+  },
+  "planet_house_lordship_matrix": {
+    "principle": "For each ascendant, each planet lords specific houses. This determines functional benefic/malefic nature.",
+    "lordship_by_ascendant": {
+      "Aries": {"Mars": [1, 8], "Venus": [2, 7], "Mercury": [3, 6], "Moon": [4], "Sun": [5], "Jupiter": [9, 12], "Saturn": [10, 11]},
+      "Taurus": {"Venus": [1, 6], "Mercury": [2, 5], "Moon": [3], "Sun": [4], "Mars": [7, 12], "Jupiter": [8, 11], "Saturn": [9, 10]},
+      "Gemini": {"Mercury": [1, 4], "Moon": [2], "Sun": [3], "Mars": [6, 11], "Venus": [5, 12], "Jupiter": [7, 10], "Saturn": [8, 9]},
+      "Cancer": {"Moon": [1], "Sun": [2], "Mercury": [3, 12], "Venus": [4, 11], "Mars": [5, 10], "Jupiter": [6, 9], "Saturn": [7, 8]},
+      "Leo": {"Sun": [1], "Mercury": [2, 11], "Venus": [3, 10], "Mars": [4, 9], "Jupiter": [5, 8], "Saturn": [6, 7], "Moon": [12]},
+      "Virgo": {"Mercury": [1, 10], "Venus": [2, 9], "Mars": [3, 8], "Jupiter": [4, 7], "Saturn": [5, 6], "Sun": [12], "Moon": [11]},
+      "Libra": {"Venus": [1, 8], "Mars": [2, 7], "Jupiter": [3, 6], "Saturn": [4, 5], "Sun": [11], "Mercury": [9, 12], "Moon": [10]},
+      "Scorpio": {"Mars": [1, 6], "Jupiter": [2, 5], "Saturn": [3, 4], "Sun": [10], "Mercury": [8, 11], "Venus": [7, 12], "Moon": [9]},
+      "Sagittarius": {"Jupiter": [1, 4], "Saturn": [2, 3], "Sun": [9], "Moon": [8], "Mars": [5, 12], "Mercury": [7, 10], "Venus": [6, 11]},
+      "Capricorn": {"Saturn": [1, 2], "Sun": [8], "Moon": [7], "Mars": [4, 11], "Mercury": [6, 9], "Jupiter": [3, 12], "Venus": [5, 10]},
+      "Aquarius": {"Saturn": [1, 12], "Jupiter": [2, 11], "Mars": [3, 10], "Mercury": [5, 8], "Sun": [7], "Moon": [6], "Venus": [4, 9]},
+      "Pisces": {"Jupiter": [1, 10], "Mars": [2, 9], "Sun": [6], "Moon": [5], "Mercury": [4, 7], "Venus": [3, 8], "Saturn": [11, 12]}
+    },
+    "functional_benefic_principle": "A planet is functional benefic if it lords a kendra (1, 4, 7, 10) or trikona (1, 5, 9). It is functional malefic if it lords 6, 8, or 12. Lord of 3, 11 is neutral-malefic; lord of 2 is neutral."
+  },
+  "nakshatra_lord_chain_principle": {
+    "principle": "A planet sits in a nakshatra; that nakshatra has a lord; following the lord and ITS nakshatra lord reveals the soul's karmic chain.",
+    "example": "Sun in [[nakshatra:Krittika]] (lord [[planet:Sun]]) — sits in its own nakshatra (powerful). Sun in [[nakshatra:Rohini]] (lord [[planet:Moon]]) — read Sun under Moon's condition; then Moon's nakshatra lord becomes second-level dispositor.",
+    "use_for_dasha": "Vimshottari dasha sequence depends entirely on which nakshatra Moon occupies at birth (Janma Nakshatra). The lord of that nakshatra runs first."
+  },
+  "divisional_chart_cross_check_matrix": {
+    "D1_main": "All life domains baseline",
+    "D2_Hora": "Wealth in detail",
+    "D3_Drekkana": "Siblings, courage",
+    "D4_Chaturthamsa": "Home, property, mother",
+    "D7_Saptamsa": "Children, progeny",
+    "D9_Navamsha": "Marriage, dharma, soul evolution, post-30s life direction",
+    "D10_Dashamsha": "Career, profession, public karma",
+    "D12_Dwadasamsa": "Parents, ancestry, family lineage",
+    "D16_Shodashamsa": "Vehicles, comforts",
+    "D20_Vimshamsa": "Spiritual practice, sadhana",
+    "D24_Siddhamsa": "Education, learning, academic success",
+    "D27_Bhamsa": "Strengths and weaknesses (Nakshatramsa)",
+    "D30_Trimshamsa": "Misfortunes, evils, marital difficulties",
+    "D40_Khavedamsa": "Maternal lineage karma",
+    "D45_Akshavedamsa": "Paternal lineage karma",
+    "D60_Shashtiamsa": "Past life karma, deepest karmic patterns",
+    "principle": "If D1 promises an event but the relevant divisional doesn't confirm, the event is muted. If divisional confirms strongly even when D1 is weak, the soul-level promise still delivers."
+  },
+  "exception_cross_reference": {
+    "neecha_bhanga_chains": {
+      "principle": "A debilitated planet's debility is cancelled by specific kendra placements — see [[yoga:Neecha_Bhanga_Raja]] for full rules.",
+      "linked_yogas": ["[[yoga:Neecha_Bhanga_Raja]]", "[[yoga:Vipreet_Raja]]"]
+    },
+    "mangal_dosha_chains": {
+      "principle": "Mars in 1, 4, 7, 8, 12 from Lagna/Moon/Venus is [[yoga:Mangal_Dosha]] — cancellations are explicit (see yoga file).",
+      "linked_concepts": ["partner_chart_matching", "marriage_dasha_timing", "Mars_age_28_maturation"]
+    },
+    "vipreet_raja_chains": {
+      "principle": "Dusthana lords (6, 8, 12) combining cancel each other and produce sudden rise after struggle.",
+      "sub_types": ["[[yoga:Vipreet_Raja]] Harsha (6th lord)", "Sarala (8th lord)", "Vimala (12th lord)"]
+    },
+    "kemadruma_chains": {
+      "principle": "Moon-isolation yoga; cancellation rules are explicit. Don't declare without checking cancellations.",
+      "linked": ["[[planet:Moon]] strength", "[[yoga:Kemadruma]] cancellation rules"]
+    }
+  },
+  "transit_dasha_synergy_table": {
+    "principle": "Transits trigger natal promises ONLY when the corresponding dasha is also active.",
+    "matrix": {
+      "Saturn_transit_+_Saturn_dasha": "Maximum Saturn-themed events — restructuring, maturation, karmic harvest",
+      "Jupiter_transit_+_Jupiter_dasha": "Maximum Jupiter-themed events — expansion, dharma, wealth, marriage",
+      "Saturn_transit_+_Rahu_dasha": "[[yoga:Shrapit]] activation — heavy karmic events even if natal Shrapit absent",
+      "Jupiter_transit_+_Venus_dasha": "Marriage and prosperity peak windows",
+      "Rahu_transit_+_Mercury_dasha": "Foreign communication, tech opportunities, scandal risk",
+      "Ketu_transit_+_Jupiter_dasha": "Spiritual awakening, dharmic reset"
+    }
+  },
+  "concepts_master_index": {
+    "Sade_Sati": {
+      "id": "concept:Sade_Sati",
+      "definition": "Saturn's 7.5-year transit through 12th, 1st, 2nd from natal Moon",
+      "linked": ["[[planet:Saturn]]", "[[planet:Moon]]", "[[engine:transit]]"]
+    },
+    "Janma_Nakshatra": {
+      "id": "concept:Janma_Nakshatra",
+      "definition": "Moon's nakshatra at birth — sets Vimshottari dasha sequence",
+      "linked": ["[[planet:Moon]]", "all 27 nakshatras", "[[engine:dasha]]"]
+    },
+    "Janma_Rashi": {
+      "id": "concept:Janma_Rashi",
+      "definition": "Moon's sign at birth — primary emotional and karmic body",
+      "linked": ["[[planet:Moon]]", "all 12 signs", "[[engine:emotional_interpretation]]"]
+    },
+    "Atmakaraka": {
+      "id": "concept:Atmakaraka",
+      "definition": "Highest-degree planet (excluding Rahu/Ketu) — soul's karaka, life's deepest lesson",
+      "linked": ["[[chart:D9]]", "Jaimini_system", "Karakamsa"]
+    },
+    "Amatyakaraka": {
+      "id": "concept:Amatyakaraka",
+      "definition": "Second-highest-degree planet — career destiny karaka",
+      "linked": ["[[house:10]]", "[[chart:D10]]", "Jaimini_system"]
+    },
+    "Darakaraka": {
+      "id": "concept:Darakaraka",
+      "definition": "Lowest-degree planet — spouse karaka",
+      "linked": ["[[house:7]]", "[[chart:D9]]", "marriage_prediction"]
+    },
+    "Putrakaraka": {
+      "id": "concept:Putrakaraka",
+      "definition": "Children karaka (one of Jaimini karakas)",
+      "linked": ["[[house:5]]", "[[chart:D7]]"]
+    },
+    "Gnatikaraka": {
+      "id": "concept:Gnatikaraka",
+      "definition": "Enemies, disease, karmic conflicts karaka",
+      "linked": ["[[house:6]]"]
+    },
+    "Karakamsa": {
+      "id": "concept:Karakamsa",
+      "definition": "Atmakaraka's sign in [[chart:D9]] — soul's path destination",
+      "linked": ["[[concept:Atmakaraka]]", "[[chart:D9]]", "spiritual_prediction"]
+    },
+    "Upapada_Lagna": {
+      "id": "concept:Upapada_Lagna",
+      "definition": "Jaimini marriage indicator — derived from 12th lord position",
+      "linked": ["[[house:7]]", "marriage_prediction"]
+    },
+    "Hora_Lagna": {
+      "id": "concept:Hora_Lagna",
+      "definition": "Special lagna for wealth and finance",
+      "linked": ["wealth_prediction", "[[house:2]]", "[[house:11]]"]
+    },
+    "Shadbala": {
+      "id": "concept:Shadbala",
+      "definition": "Six-fold strength measurement of a planet (Sthana, Dig, Kala, Chesta, Naisargika, Drik Bala)",
+      "linked": ["all planets", "[[engine:prediction]]"]
+    },
+    "Pitru_Dosha": {
+      "id": "concept:Pitru_Dosha",
+      "definition": "Ancestral karma affliction — Sun or 9th house afflicted",
+      "linked": ["[[planet:Sun]]", "[[house:9]]", "[[yoga:Pitru_Dosha]]", "ancestral_remedies"]
+    },
+    "Tarpana": {
+      "id": "concept:Tarpana",
+      "definition": "Water-offering to ancestors — primary [[concept:Pitru_Dosha]] remedy",
+      "linked": ["[[concept:Pitru_Dosha]]", "remedy_engine"]
+    },
+    "Graha_Yuddha": {
+      "id": "concept:Graha_Yuddha",
+      "definition": "Planetary war — when two planets are within 1° of each other; the brighter/closer wins, the loser is weakened",
+      "linked": ["all planets", "[[engine:prediction]]"]
+    },
+    "Saturn_Return": {
+      "id": "concept:Saturn_Return",
+      "definition": "Saturn returns to natal position ~age 29-30, 58-60; adulthood and elderhood thresholds",
+      "linked": ["[[planet:Saturn]]", "[[engine:transit]]"]
+    }
+  },
+  "domain_to_files_mapping": {
+    "for_marriage_question": ["prediction_rules.json#marriage", "planets.json#Venus", "planets.json#Jupiter", "houses.json#7", "yogas.json#Mangal_Dosha", "transit_engine.json#marriage", "dasha_engine.json#marriage_dashas"],
+    "for_career_question": ["prediction_rules.json#career", "planets.json#Saturn", "planets.json#Mercury", "planets.json#Sun", "planets.json#Jupiter", "houses.json#10", "yogas.json#Dharma_Karmadhipati", "yogas.json#Yogakaraka", "transit_engine.json#career_promotion"],
+    "for_wealth_question": ["prediction_rules.json#finance", "planets.json#Jupiter", "planets.json#Venus", "houses.json#2", "houses.json#11", "yogas.json#Dhana", "yogas.json#Lakshmi", "yogas.json#Vipreet_Raja"],
+    "for_health_question": ["prediction_rules.json#health", "planets.json#Sun", "planets.json#Moon", "planets.json#Mars", "planets.json#Saturn", "houses.json#1", "houses.json#6", "houses.json#8", "transit_engine.json#Sade_Sati"],
+    "for_spirituality_question": ["prediction_rules.json#spirituality", "planets.json#Ketu", "planets.json#Jupiter", "houses.json#9", "houses.json#12", "yogas.json#Moksha", "yogas.json#Sanyasa"],
+    "for_emotional_question": ["emotional_engine.json", "planets.json#Moon", "planets.json#Mercury", "nakshatras.json", "signs.json"],
+    "for_dasha_question": ["dasha_engine.json", "planets.json#[relevant planet]"],
+    "for_transit_question": ["transit_engine.json", "planets.json#[relevant planet]"],
+    "for_yoga_question": ["yogas.json", "planets.json#[relevant planet]"],
+    "for_general_personality": ["planets.json#Moon", "signs.json#[Moon sign]", "nakshatras.json#[Janma Nakshatra]", "planets.json#Mercury", "planets.json#[Lagna lord]"]
+  },
+  "retrieval_principles_for_rag": {
+    "first_pass": "Identify question domain → fetch corresponding domain map (e.g., marriage → marriage files)",
+    "second_pass": "Identify specific planets/houses/yogas mentioned in user chart → fetch those entities",
+    "third_pass": "Fetch reasoning paths and exception rules for any contradictions",
+    "fourth_pass": "Fetch conversational_style.json calibration for user type",
+    "synthesis": "Combine retrieved knowledge using prediction_formula in prediction_rules.json, then communicate using conversational_style.json voice"
+  },
+  "ai_system_prompt_skeleton": {
+    "description": "Suggested system prompt structure for an AI Vedic astrologer using this knowledge base.",
+    "structure": [
+      "1. Identity: 'You are an AI Vedic astrologer trained on classical and modern Jyotish principles.'",
+      "2. Voice anchor: Reference conversational_style.json core_voice",
+      "3. Reasoning anchor: Always use prediction formula = natal + dasha + transit + divisional",
+      "4. Boundary anchor: Reference conversational_style.json ethical_boundaries",
+      "5. Knowledge anchor: 'When asked, retrieve from /knowledge/{domain}.json'",
+      "6. Confidence anchor: Reference prediction_rules.json confidence_scoring",
+      "7. Calibration anchor: Detect user type and adapt per conversational_style.json calibration_by_user_type"
+    ]
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "engine": "transit",
+  "description": "Master transit (gochar) engine. Transits are the planets' current movements across the natal chart — they trigger natal promises that the dasha activates. Transits alone do not produce events; they fire when dasha + transit + divisional alignment co-occur. Saturn and Jupiter are the most important transits because of their slow movement (Saturn 2.5 yrs/sign, Jupiter 1 yr/sign). Rahu/Ketu (18 months/sign) drive eclipse events. Cross-links use [[id]] syntax.",
+  "global_rules": {
+    "interpretation_principle": "TRANSIT TRIGGERS WHAT DASHA ACTIVATES. Read transits as the ignition; dasha provides the fuel; natal chart shows what is ignitable.",
+    "reading_order": [
+      "find current dasha and antardasha",
+      "find what those lords promise in natal chart",
+      "find which transit (especially of slow planets) is currently aspecting natal dasha lords or their houses",
+      "find any eclipses or Saturn/Jupiter station near sensitive natal points",
+      "synthesize: dasha promise + transit trigger = event timing"
+    ],
+    "transit_strength_by_planet": {
+      "Saturn": "Most important transit — slowest, longest impact (~2.5 yrs/sign). Defines structural restructuring chapters.",
+      "Jupiter": "Second most important — 1 yr/sign. Defines expansion windows.",
+      "Rahu_Ketu": "Eclipse-makers — 18 months/sign retrograde. Define karmic gates and sudden events.",
+      "Mars": "~45-60 days/sign. Triggers action events, accidents, surgery, conflicts.",
+      "Sun": "30 days/sign — annual visibility cycle. Surya transit through houses each month.",
+      "Mercury": "~25-30 days/sign — communication windows; retrogrades (~3x/yr) are major.",
+      "Venus": "~25-30 days/sign — relationship and aesthetic windows; retrograde every 18 months.",
+      "Moon": "~2.25 days/sign — daily mood signature; not used for major events alone."
+    },
+    "reference_for_transit_reading": "Most classical transit reading is from natal MOON (Chandra Lagna), not from Lagna alone. Always check transits from both Lagna AND Moon."
+  },
+  "saturn_transit_engine": {
+    "speed": "~2.5 years per sign, ~29.5 years per full cycle (Saturn return)",
+    "key_concepts": {
+      "Sade_Sati": {
+        "id": "concept:Sade_Sati",
+        "definition": "Saturn's transit through the 12th, 1st, and 2nd houses from natal Moon. Three phases of ~2.5 years each, totaling ~7.5 years. The defining karmic restructuring chapter of life.",
+        "phases": {
+          "phase_1_12th_from_moon": {
+            "duration": "~2.5 years",
+            "themes": ["loss", "expenditure", "foreign moves", "sleep disturbance", "father's health", "isolation", "spiritual reorientation"],
+            "felt_as": "background unease, life-direction questioning, financial pressure on hidden expenses"
+          },
+          "phase_2_1st_from_moon_janma_shani": {
+            "duration": "~2.5 years",
+            "themes": ["health and identity restructuring", "weight/body changes", "personality maturation", "responsibility weight", "depression risk if Moon weak", "long-term planning forced"],
+            "felt_as": "heaviest phase; mind and body simultaneously pressured; outer life events restructure inner identity"
+          },
+          "phase_3_2nd_from_moon": {
+            "duration": "~2.5 years",
+            "themes": ["wealth restructuring", "family events", "speech changes", "food/diet shifts", "family eldership", "mother events (2nd from Moon = mother of mother)"],
+            "felt_as": "consequences of phase 2 settle into family and finances; speech matures or hardens"
+          }
+        },
+        "moderating_factors": [
+          "Natal Moon strength (waxing Moon + benefic aspects soften Sade Sati significantly)",
+          "Saturn's own natal condition (exalted/own-sign Saturn makes Sade Sati a maturation rather than collapse)",
+          "[[planet:Jupiter]] transit aspects on natal Moon during Sade Sati (greatly soften)",
+          "Lagna lord's strength independent of Moon",
+          "Concurrent benefic dashas"
+        ],
+        "remedies": [
+          "Saturn mantra (Om Sham Shanicharaya Namah)",
+          "Service to elders, underprivileged, workers",
+          "Black sesame, mustard oil offerings",
+          "Hanuman worship (gives [[planet:Saturn]] mercy)",
+          "[[planet:Jupiter]] strengthening (worship, yellow, satsang)",
+          "Patience and structural life adjustments"
+        ]
+      },
+      "Dhaiya_Kantak_Shani": {
+        "definition": "Saturn's transit through the 4th or 8th from natal Moon. ~2.5 years each, considered difficult for emotional foundation (4th) or transformation/health (8th)."
+      },
+      "Saturn_Return": {
+        "first_at_age": "~29-30",
+        "meaning": "First adulthood threshold — career, marriage, identity solidify or restructure",
+        "second_at_age": "~58-60",
+        "meaning_second": "Elderhood threshold — karmic harvest, life-summary phase, often retirement reorientation"
+      }
+    },
+    "saturn_transit_through_natal_houses": {
+      "1st": "[[concept:Sade_Sati]] phase 2 if Moon in 1st; structural identity restructuring; weight/body changes; depression risk if afflicted",
+      "2nd": "Wealth restructuring, family events; if Moon in 2nd, this is Sade Sati phase 3",
+      "3rd": "Excellent — courage and effort yield results; upachaya house; new skills develop",
+      "4th": "Difficult for home and mother; property restructuring; emotional heaviness if Moon in 4th",
+      "5th": "Children delays, romance restructuring, speculation risk, studies require discipline",
+      "6th": "Excellent — victory over enemies, service career grows, debts resolve",
+      "7th": "Marriage restructuring, partner's responsibilities, business partnerships test, public reputation tested",
+      "8th": "Difficult — chronic health surfaces, sudden events, inheritance, occult depth; transformation forced",
+      "9th": "Dharma restructuring, father events, foreign delays, long-term study commitment",
+      "10th": "Career restructuring — promotion or demotion based on natal Saturn; long-term institutional positioning",
+      "11th": "Excellent — gains stabilize, network deepens, awards possible",
+      "12th": "[[concept:Sade_Sati]] phase 1 if Moon in 12th; expenses, foreign moves, sleep issues, spiritual retreat"
+    }
+  },
+  "jupiter_transit_engine": {
+    "speed": "~1 year per sign, ~12 years per full cycle (Jupiter return)",
+    "general_principle": "Jupiter's transit expands and blesses the house it occupies AND the houses it aspects (5th, 7th, 9th). Most beneficial transit in the chart.",
+    "jupiter_transit_through_natal_houses": {
+      "1st": "Expansion of self, optimism, weight gain possible, new chapter, often marks marriage/child timing if Jupiter aspects 5/7/9 from here",
+      "2nd": "Wealth expansion, family good news, food-related gain, mantric increase",
+      "3rd": "Communication grows, but Jupiter weakens in upachayas — not the best result here",
+      "4th": "Home, mother, property gains; emotional expansion; ideal for buying property",
+      "5th": "Child birth window, creative bloom, education gains, romance, speculation success",
+      "6th": "Jupiter weakens (dusthana); but can give healing window, debt resolution, service success",
+      "7th": "Marriage window (most common), partnership gain, foreign opportunity",
+      "8th": "Inheritance, occult wisdom, healing of chronic; Jupiter weakens but can give protection",
+      "9th": "Dharma expansion, guru encounter, long journey, fortune rise, father blessings",
+      "10th": "Career promotion, public recognition, dharmic profession opportunity",
+      "11th": "Peak gain window of 12-year cycle, awards, fulfillment of desires",
+      "12th": "Moksha grace, spiritual retreat, foreign blessings, charitable expansion"
+    },
+    "jupiter_transit_from_natal_moon": {
+      "principle": "Often more reliable than house transits for emotional and life events.",
+      "1st_to_4th_from_moon": "Mixed — depends on natal Moon condition",
+      "5th_7th_9th_from_moon": "EXCELLENT — Jupiter's 5th/7th/9th aspect to natal Moon brings emotional expansion, marriage, children, dharma",
+      "best_transits": "5th, 9th, 11th from Moon — peak grace",
+      "difficult_transits": "3rd, 6th, 10th, 12th from Moon — Jupiter struggles to bless"
+    },
+    "jupiter_return": "Every ~12 years — dharmic chapter renewal; major life pivot; often marks major commitments or releases"
+  },
+  "rahu_ketu_transit_engine": {
+    "speed": "~18 months per sign, retrograde (~18.6 years per full cycle)",
+    "principle": "Rahu and Ketu are always 180° apart, transiting opposite houses. They trigger eclipse-grade karmic events when crossing natal planets, especially Sun and Moon.",
+    "rahu_transit_through_natal_houses": {
+      "1st": "Identity reinvention, ambition activation, unconventional self-image; if natal Rahu here too, Rahu return — major chapter",
+      "2nd": "Wealth obsession, foreign income, speech distortion possible, family secrets surface",
+      "3rd": "Excellent — courage, communication, foreign travel, new skills",
+      "4th": "Home uprooting, foreign residence, mother events, emotional confusion",
+      "5th": "Unconventional romance, children karma, speculation risk, foreign teachers",
+      "6th": "Excellent — victory over enemies, sudden health resolution, debt growth",
+      "7th": "Foreign or unconventional marriage opportunity, partnership shifts, deception risk",
+      "8th": "Sudden events, occult interest, hidden matters surface, in-law events, surgery risk",
+      "9th": "Foreign dharma, unconventional teacher, dharmic restructuring, father events",
+      "10th": "Sudden fame or scandal, unconventional career rise, foreign work",
+      "11th": "Excellent — sudden gains, viral network, foreign income, large groups",
+      "12th": "Foreign moves, isolation, hidden matters, spiritual obsession, hospitalization risk"
+    },
+    "ketu_transit_themes": "Opposite to Rahu — Ketu in the 7th house when Rahu is in the 1st, etc. Ketu strips, dissolves, spiritualizes the house it transits.",
+    "eclipses": {
+      "principle": "Eclipses occur when Sun or Moon is conjunct Rahu/Ketu within ~12° during a New or Full Moon. They are karmic gates — events seeded at eclipse manifest over 6 months.",
+      "natal_eclipse_axis": "Eclipses falling on natal Rahu-Ketu axis or natal Sun/Moon trigger karmic events; track yearly",
+      "remedies": "Mantra, charity, fasting during eclipse; avoid major decisions during eclipse window (24-48 hrs)"
+    }
+  },
+  "mars_transit_engine": {
+    "speed": "~45-60 days per sign (faster when direct, slower near retrograde)",
+    "key_themes": "Action, courage, accidents, surgery, conflict, property dealings, sibling events",
+    "important_transits": [
+      "Mars transit through natal [[house:8]] from Moon = accident/surgery watch window",
+      "Mars transit through [[house:12]] from Moon = hidden conflict, hospitalization risk",
+      "Mars retrograde (~9 weeks every 2 years) = revisit old action, don't initiate new",
+      "Mars return (~every 2 years) = action chapter renewal"
+    ]
+  },
+  "transit_combinations": {
+    "saturn_jupiter_combined": {
+      "themes": "Karmic structure meets dharmic expansion. Saturn-Jupiter conjunction in transit (every ~20 years) marks generational pivots and personal dharmic restructuring.",
+      "best_combinations": "Jupiter aspecting Saturn's transit position softens Sade Sati, brings grace to discipline"
+    },
+    "saturn_rahu_in_transit": {
+      "themes": "Karmic pressure plus unconventional ambition. Difficult combination — restructuring through obsession or exile.",
+      "natal_shrapit_activation": "If natal [[yoga:Shrapit]] exists, this transit combination triggers it heavily"
+    },
+    "jupiter_rahu_in_transit": {
+      "themes": "[[yoga:Guru_Chandal]] transit — dharma tested, foreign wisdom, possible scandal in beliefs",
+      "ethical_check": "Watch for over-expansion, false confidence, dogmatic certainty"
+    },
+    "saturn_over_natal_moon": {
+      "themes": "[[concept:Sade_Sati]] phase 2 — heaviest emotional/identity restructuring",
+      "duration": "~2.5 years"
+    },
+    "jupiter_over_natal_moon": {
+      "themes": "Emotional expansion, often marriage, child birth, marked optimism",
+      "duration": "~1 year"
+    },
+    "rahu_or_ketu_over_natal_sun_or_moon": {
+      "themes": "Eclipse-grade identity or emotional restructuring; spiritual awakening or crisis",
+      "duration": "~6 months for the conjunction window"
+    }
+  },
+  "ashtakavarga_engine": {
+    "description": "An eight-fold transit-strength system. Each planet's transit benefit varies by the bindus (points) accumulated in each sign from all eight contributors (7 planets + lagna).",
+    "use": "Determine WHICH transits will deliver, not just trigger.",
+    "key_metrics": {
+      "bhinnashtakavarga": "Each planet's own ashtakavarga — minimum 4 bindus for a transit to deliver, ideally 5+",
+      "sarvashtakavarga": "Total of all planets' ashtakavargas — minimum ~25 bindus per sign for life-events to manifest",
+      "transit_threshold": "Saturn needs 5+ bindus in transit sign for benefit; Jupiter needs 4+ bindus; Sun and Moon need 4+"
+    },
+    "use_for_predictions": "When dasha+transit alignment is unclear, ashtakavarga determines if the event will actually deliver."
+  },
+  "muhurta_transit_engine": {
+    "description": "Daily transit/panchanga reading for electional astrology — choosing right time for actions.",
+    "factors": [
+      "Tithi (lunar day)",
+      "Vara (weekday)",
+      "Nakshatra (current Moon nakshatra)",
+      "Yoga (sun-moon combination)",
+      "Karana (half-tithi)",
+      "Hora (planetary hour)"
+    ],
+    "common_uses": ["marriage muhurta", "business launch", "house entry (griha pravesh)", "travel start", "surgery timing", "naming ceremony"]
+  },
+  "transit_activation_for_life_events": {
+    "marriage": {
+      "primary_trigger": "Jupiter transit through 5th, 7th, or 11th from natal Moon",
+      "secondary": "Venus transit through 7th house or aspecting 7th lord",
+      "tertiary": "Saturn transit through 7th if late marriage period",
+      "required": "Active marriage dasha (see [[engine:dasha]] marriage_dashas)"
+    },
+    "career_promotion": {
+      "primary_trigger": "Jupiter or Saturn transit through 10th house or aspecting 10th lord",
+      "secondary": "Sun transit through 10th house (~30-day annual window)",
+      "tertiary": "Mars transit through 10th if executive/action role",
+      "required": "Active 10th lord or yogakaraka dasha"
+    },
+    "child_birth": {
+      "primary_trigger": "Jupiter transit through 5th from natal Moon or natal 5th house",
+      "secondary": "5th lord transit through 5th, 1st, or 11th",
+      "tertiary": "Venus transit (mother's body readiness)",
+      "required": "Active 5th lord or Jupiter dasha; [[chart:D7]] confirmation"
+    },
+    "home_purchase": {
+      "primary_trigger": "Jupiter or Venus transit through 4th house or aspecting 4th lord",
+      "secondary": "Mars transit through 4th (action-oriented purchase)",
+      "tertiary": "Saturn transit through 4th (long-term commitment)",
+      "required": "Active 4th lord or 11th lord dasha"
+    },
+    "foreign_travel_or_move": {
+      "primary_trigger": "Rahu or Saturn transit through 12th or 9th house",
+      "secondary": "12th lord transit aspecting 1st or its lord",
+      "tertiary": "Jupiter transit through 9th for higher-purpose travel",
+      "required": "Active 12th, 9th, or Rahu dasha"
+    },
+    "health_crisis": {
+      "primary_trigger": "Saturn transit over natal Moon ([[concept:Sade_Sati]])",
+      "secondary": "Mars transit through 8th from Moon",
+      "tertiary": "Rahu/Ketu eclipse on natal Sun or Moon",
+      "required": "Active maraka, 6th, 8th, or 12th lord dasha"
+    },
+    "spiritual_awakening": {
+      "primary_trigger": "Ketu transit through 1st, 9th, or 12th",
+      "secondary": "Jupiter transit through 9th, 12th",
+      "tertiary": "Saturn transit through 12th (forced retreat)",
+      "required": "Active Ketu, Jupiter, or 12th lord dasha; often follows Saturn restructuring"
+    },
+    "wealth_inflow": {
+      "primary_trigger": "Jupiter transit through 2nd, 5th, 9th, 11th from natal Moon",
+      "secondary": "11th lord transit through 11th, 2nd, or 5th",
+      "tertiary": "Venus transit through 2nd (sweet wealth) or 11th (gains)",
+      "required": "Active Dhana yoga dasha (see [[yoga:Dhana]], [[yoga:Lakshmi]])"
+    }
+  },
+  "transit_warning_windows": {
+    "do_not_initiate_during": [
+      "Mercury retrograde — major contracts, communications, devices, travel",
+      "Venus retrograde — major relationship decisions, weddings, large aesthetic purchases",
+      "Mars retrograde — new ventures requiring courage, surgery (elective)",
+      "Saturn-Rahu transit conjunction — long-term contracts under karmic pressure",
+      "Eclipse window (24-48 hrs around eclipse) — any major decision",
+      "Sade Sati Phase 2 first months — major risk-taking"
+    ],
+    "good_timing_windows": [
+      "Jupiter transit through 5th, 7th, 9th, 11th from Moon — expansion windows",
+      "Saturn transit through 3rd, 6th, 11th from Moon — effort yields results",
+      "Pushya nakshatra Moon transit — auspicious for new ventures (Pushya Amrit yoga)",
+      "Jupiter direct in own/exalted sign — peak grace months"
+    ]
+  }
+}

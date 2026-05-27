@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "entity": "bhava",
+  "description": "Master house (bhava) knowledge module. Each house is a life-domain container whose strength is read from: (a) its lord's placement and condition, (b) planets occupying it, (c) planets aspecting it, (d) its karaka planet, (e) its divisional-chart counterpart. Cross-links use [[id]] syntax.",
+  "global_rules": {
+    "house_classification": {
+      "kendras": {
+        "houses": [1, 4, 7, 10],
+        "meaning": "Pillars of life — visible structure. Planets here gain strength but benefics in kendra get 'kendradhipati dosha' for benefic lords.",
+        "kendradhipati_dosha": "Jupiter, Venus, Mercury (natural benefics) lording a kendra lose some auspiciousness — they become functionally neutral or mildly malefic for that ascendant."
+      },
+      "trikonas": {
+        "houses": [1, 5, 9],
+        "meaning": "Dharma triangle — fortune, intelligence, past-life merit. Lords of trikonas are always benefic regardless of natural nature."
+      },
+      "dusthanas": {
+        "houses": [6, 8, 12],
+        "meaning": "Houses of difficulty — disease, sudden events, loss. Planets here suffer unless they are natural malefics (Mars in 6, Saturn in 6/8/12 can give Vipreet Yoga). Their lords cause obstacles unless they form [[yoga:Vipreet_Raja]].",
+        "vipreet_raja_yoga": "When 6th, 8th, or 12th lords exchange or conjunct each other (and no benefic lordship), they cancel each other's malefic effects and produce sudden rise after struggle."
+      },
+      "upachayas": {
+        "houses": [3, 6, 10, 11],
+        "meaning": "Houses of growth through effort. Malefics (Mars, Saturn, Rahu, Sun) here give increasing results over time."
+      },
+      "maraka_houses": {
+        "houses": [2, 7],
+        "meaning": "Houses whose lords can cause death or end-of-chapter events. 2nd and 7th lords become marakas during their dasha if other indications align.",
+        "secondary": [3, 8]
+      },
+      "panaphara": {
+        "houses": [2, 5, 8, 11],
+        "meaning": "Succedent houses — accumulation."
+      },
+      "apoklima": {
+        "houses": [3, 6, 9, 12],
+        "meaning": "Cadent houses — release, change."
+      }
+    },
+    "evaluation_order": [
+      "lord_placement",
+      "lord_condition",
+      "occupants",
+      "aspects_received",
+      "karaka_strength",
+      "divisional_confirmation",
+      "dasha_of_lord_or_occupant",
+      "transit_activation_of_lord_or_house"
+    ],
+    "lordship_principle": "A house is fundamentally judged through its lord's wellbeing. A weak house with a strong, well-placed lord still delivers; a strong house with a weak, ill-placed lord under-delivers."
+  },
+  "houses": {
+    "1": {
+      "id": "house:1",
+      "name": "Lagna / Tanu Bhava",
+      "english": "Self / Ascendant",
+      "classification": ["kendra", "trikona"],
+      "karaka_planet": "Sun",
+      "core_meaning": "Self, body, identity, personality, vitality, head/face, the lens through which all other houses are seen.",
+      "domains": ["physical body", "personality", "vitality", "appearance", "general life direction", "early childhood imprint"],
+      "psychology": "The face you wear in the world; the felt sense of 'I am'.",
+      "positive_indicators": [
+        "strong lagna lord in kendra/trikona",
+        "benefic in lagna (Jupiter, Venus, Mercury, waxing Moon)",
+        "Jupiter aspecting lagna",
+        "lagna unafflicted"
+      ],
+      "negative_indicators": [
+        "lagna lord in dusthana ([[house:6]], [[house:8]], [[house:12]])",
+        "lagna lord combust or debilitated",
+        "malefic in lagna unaspected by benefic (Saturn, Rahu, Mars, Ketu)",
+        "lagna afflicted by [[planet:Saturn]] aspect without [[planet:Jupiter]] support"
+      ],
+      "career_relevance": "Sets baseline drive; lagna lord in 10th = self-directed career.",
+      "relationship_relevance": "Personality fit with [[house:7]]; lagna-7th axis is the relationship spine.",
+      "health_relevance": "Overall vitality; head, brain, complexion, immune resilience.",
+      "spiritual_relevance": "Self-realization starts here; lagna with Ketu or Jupiter can give natural inward orientation.",
+      "dasha_activation": "Lagna lord's dasha = self-directed chapter; planets in lagna give their themes during their dashas.",
+      "transit_triggers": [
+        "Saturn transit over lagna = identity restructuring",
+        "Jupiter transit through lagna = grace, expansion, often marks new chapter",
+        "Rahu transit through lagna = identity reinvention, ambition"
+      ],
+      "exceptions": [
+        "Lagna lord in [[house:6]] is technically dusthana but can give victory over enemies and good service-career.",
+        "Lagna lord in [[house:12]] can give spiritual liberation despite weakening body."
+      ]
+    },
+    "2": {
+      "id": "house:2",
+      "name": "Dhana Bhava",
+      "english": "Wealth, Family, Speech",
+      "classification": ["panaphara", "maraka"],
+      "karaka_planet": "Jupiter",
+      "core_meaning": "Accumulated wealth, family of origin, speech, food, right eye, early education, values, savings.",
+      "domains": ["liquid wealth and savings", "family lineage", "speech and voice", "food and taste", "values"],
+      "psychology": "What I hold and what I say; the inheritance of family voice and values.",
+      "positive_indicators": [
+        "strong 2nd lord in own/exalted sign",
+        "Jupiter or Venus in 2nd",
+        "2nd lord in [[house:11]] (great wealth combination)",
+        "[[yoga:Dhana]] formed between 2-5-9-11 lords"
+      ],
+      "negative_indicators": [
+        "2nd lord in dusthana",
+        "Rahu/Ketu in 2nd (speech distortion, family disconnection)",
+        "Saturn in 2nd unaspected by benefic (delayed wealth, harsh speech)",
+        "[[yoga:Daridra]] involving 2nd and 11th lords"
+      ],
+      "career_relevance": "Income inflow, savings, banking, food/voice professions.",
+      "relationship_relevance": "Family bonds, speech in relationships.",
+      "health_relevance": "Mouth, teeth, throat, right eye, face, vocal cords.",
+      "spiritual_relevance": "Truthful speech, mantra practice — 2nd house refined gives mantric power.",
+      "dasha_activation": "2nd lord dasha = wealth and family events. 2nd lord is also a maraka — dasha may bring end-of-chapter events.",
+      "transit_triggers": [
+        "Jupiter transit through 2nd = wealth expansion window",
+        "Saturn transit through 2nd = wealth restructuring, family duty",
+        "Rahu transit through 2nd = sudden wealth or family disruption"
+      ],
+      "exceptions": [
+        "Malefic in 2nd is not always bad — can give resourceful speech (Mars = sharp debater, Saturn = serious speaker).",
+        "Maraka status activates only during dasha periods, not always."
+      ]
+    },
+    "3": {
+      "id": "house:3",
+      "name": "Sahaja Bhava / Parakrama Bhava",
+      "english": "Siblings, Courage, Short Journeys",
+      "classification": ["upachaya", "apoklima"],
+      "karaka_planet": "Mars",
+      "core_meaning": "Younger siblings, courage, communication, hands, short travel, hobbies, self-effort, written and spoken expression.",
+      "domains": ["younger siblings", "courage and initiative", "communication and writing", "hobbies", "short journeys", "neighbors"],
+      "psychology": "My will to act and to express on my own initiative.",
+      "positive_indicators": [
+        "Mars in 3rd (own karaka)",
+        "Saturn in 3rd (gives sustained effort and longevity)",
+        "strong 3rd lord in upachaya or kendra",
+        "Mercury in 3rd (communication mastery)"
+      ],
+      "negative_indicators": [
+        "benefic without strength in 3rd (waste of benefic on minor house)",
+        "3rd lord in [[house:8]] or [[house:12]] (loss of courage, sibling separation)",
+        "Ketu in 3rd (sibling cut-offs, lack of will)"
+      ],
+      "career_relevance": "Communication, writing, sales, self-employment, performing arts, sports.",
+      "relationship_relevance": "Sibling bonds, friendship networks.",
+      "health_relevance": "Arms, hands, shoulders, nervous system, ears (right).",
+      "spiritual_relevance": "Sadhana through effort and recitation; 3rd house mantra repetition.",
+      "dasha_activation": "3rd lord dasha = effort, sibling, communication events; new hobby or hands-on skill emerges.",
+      "transit_triggers": [
+        "Mars transit through 3rd = courage spike",
+        "Jupiter transit through 3rd = communication/writing windows",
+        "Saturn transit through 3rd = sustained effort, new discipline"
+      ],
+      "exceptions": [
+        "Malefics in 3rd are excellent — Saturn, Mars, Rahu, Sun all do well here.",
+        "Benefics in 3rd are wasted unless they lord important houses."
+      ]
+    },
+    "4": {
+      "id": "house:4",
+      "name": "Sukha Bhava / Matri Bhava",
+      "english": "Home, Mother, Happiness, Inner Peace",
+      "classification": ["kendra"],
+      "karaka_planet": "Moon",
+      "core_meaning": "Mother, home, real estate, vehicles, emotional foundation, chest/heart, end of matters, inner peace, education base.",
+      "domains": ["mother", "home and property", "vehicles", "emotional peace", "primary education", "country/homeland"],
+      "psychology": "Where I feel held; the inner home that determines outer security.",
+      "positive_indicators": [
+        "Moon in 4th (dig bala)",
+        "Venus in 4th (dig bala) — vehicles, comforts, beauty in home",
+        "Jupiter or strong benefic in 4th",
+        "strong 4th lord in kendra/trikona"
+      ],
+      "negative_indicators": [
+        "Saturn in 4th unaspected by Jupiter (cold home, mother's hardship)",
+        "Mars in 4th (domestic friction, [[yoga:Mangal_Dosha]])",
+        "Rahu/Ketu in 4th (uprooting, mother's absence, foreign homes)",
+        "4th lord in dusthana"
+      ],
+      "career_relevance": "Real estate, hospitality, mother-related work, education, agriculture, vehicles.",
+      "relationship_relevance": "Domestic harmony with spouse, family life quality.",
+      "health_relevance": "Chest, heart, lungs, breasts, emotional/cardiac wellbeing.",
+      "spiritual_relevance": "Inner peace, meditation, contemplative practice; 4th house pure = bhakti and mauna.",
+      "dasha_activation": "4th lord dasha = home events, mother events, property, emotional shifts, vehicle purchase, education milestones.",
+      "transit_triggers": [
+        "Jupiter transit through 4th = home expansion, mother's grace",
+        "Saturn transit through 4th = home restructuring, mother's health concern",
+        "Rahu transit through 4th = relocation, uprooting"
+      ],
+      "exceptions": [
+        "Venus in 4th gives best vehicles and home comforts.",
+        "4th house afflictions can be redeemed by [[planet:Moon]] and [[planet:Mercury]] in good condition elsewhere.",
+        "4th house in [[chart:D4]] (Chaturthamsa) gives more granular home/property reading."
+      ]
+    },
+    "5": {
+      "id": "house:5",
+      "name": "Putra Bhava / Vidya Bhava",
+      "english": "Children, Intelligence, Romance, Past-Life Merit",
+      "classification": ["trikona", "panaphara"],
+      "karaka_planet": "Jupiter",
+      "core_meaning": "Children, intelligence, creativity, romance, speculation, mantras, past-life merit (purvapunya), education (higher), discernment.",
+      "domains": ["children", "intelligence and education", "creativity and arts", "romance and dating", "speculation and gambling", "mantras and devotion", "purvapunya"],
+      "psychology": "What I create from my essence; the joy of self-expression.",
+      "positive_indicators": [
+        "Jupiter in 5th (own karaka)",
+        "strong 5th lord in kendra/trikona",
+        "Mercury, Venus in 5th (intelligence, creative talent)",
+        "Sun in 5th (leadership, principled creativity)"
+      ],
+      "negative_indicators": [
+        "Saturn in 5th unaspected by Jupiter (delayed children, restricted creativity)",
+        "Rahu/Ketu in 5th (children karma, unconventional romance)",
+        "5th lord in [[house:6]], [[house:8]], [[house:12]] (problems with children or studies)",
+        "Mars in 5th (miscarriage/children issues unless Jupiter aspects)"
+      ],
+      "career_relevance": "Education, teaching, creative arts, entertainment, stock market, sports.",
+      "relationship_relevance": "Romance, dating, children with partner.",
+      "health_relevance": "Stomach, upper abdomen, heart (with 4th), reproductive — for conception.",
+      "spiritual_relevance": "Mantra siddhi, devotional practice, ishta-devata; 5th house is the seat of mantric power and purvapunya.",
+      "dasha_activation": "5th lord dasha = children, education, creative breakthrough, romance, speculation gains/losses.",
+      "transit_triggers": [
+        "Jupiter transit through 5th = child conception window, creative bloom",
+        "Saturn transit through 5th = delayed children, serious studies",
+        "Rahu transit through 5th = unconventional romance, speculation risk"
+      ],
+      "exceptions": [
+        "5th house in [[chart:D7]] (Saptamsa) gives detailed children reading.",
+        "5th house afflictions can be balanced by strong Jupiter elsewhere.",
+        "Ketu in 5th can give spiritual genius despite blocking conventional children."
+      ]
+    },
+    "6": {
+      "id": "house:6",
+      "name": "Ripu Bhava / Roga Bhava",
+      "english": "Enemies, Disease, Debt, Service",
+      "classification": ["dusthana", "upachaya"],
+      "karaka_planet": "Mars",
+      "core_meaning": "Enemies, disease, debt, daily service work, pets, maternal uncle, conflict, struggle that builds resilience.",
+      "domains": ["enemies and litigation", "disease and health crises", "debt and loans", "service / daily work", "pets", "maternal relatives"],
+      "psychology": "Where I am tested and toughened.",
+      "positive_indicators": [
+        "Mars in 6th (own karaka, victory over enemies)",
+        "Saturn in 6th (service-career, victory over enemies through duty)",
+        "Sun in 6th (government service, defeating opponents)",
+        "Rahu in 6th (winning against odds)",
+        "6th lord in [[house:6]], [[house:8]], [[house:12]] = [[yoga:Vipreet_Raja]]"
+      ],
+      "negative_indicators": [
+        "benefic in 6th (Jupiter, Venus suffer here)",
+        "6th lord in [[house:1]], [[house:7]] (disease, conflict in self/partnership)",
+        "Moon in 6th (mental anxiety, mother's health concern)",
+        "lagna lord in 6th (health vulnerability) unless [[yoga:Harsha]] active"
+      ],
+      "career_relevance": "Medicine, law, military, police, service industries, debt-recovery, veterinary, fitness.",
+      "relationship_relevance": "Conflict and litigation in relationships.",
+      "health_relevance": "Chief house of disease — chronic illness, digestive issues, lower abdomen, kidneys.",
+      "spiritual_relevance": "Karma yoga through service; overcoming inner enemies (krodha, lobha, moha, mada, matsarya).",
+      "dasha_activation": "6th lord dasha = disease, debt, litigation, service work, daily life events; for [[yoga:Vipreet_Raja]] charts = sudden rise.",
+      "transit_triggers": [
+        "Saturn transit through 6th = chronic issues surface, service career stabilizes",
+        "Mars transit through 6th = victory over opposition, surgery if needed",
+        "Jupiter transit through 6th = healing window (Jupiter weakens here)"
+      ],
+      "exceptions": [
+        "Malefics in 6th are excellent — give victory, service success, immunity.",
+        "[[yoga:Vipreet_Raja]] formation here gives sudden rise after struggle.",
+        "[[yoga:Harsha]] = 6th lord in 6th = exceptional health, wealth, victory.",
+        "Benefics in 6th are wasted and may suffer."
+      ]
+    },
+    "7": {
+      "id": "house:7",
+      "name": "Kalatra Bhava / Yuvati Bhava",
+      "english": "Spouse, Marriage, Partnerships, Foreign",
+      "classification": ["kendra", "maraka"],
+      "karaka_planet": "Venus (relationship), Jupiter (husband in female chart)",
+      "core_meaning": "Spouse, marriage, business partnerships, open enemies, foreign travel and residence, public reputation in transactions, lower abdomen.",
+      "domains": ["spouse and marriage", "business partnerships", "foreign travel/residence", "open enemies", "trade and transactions"],
+      "psychology": "Who completes the circle; the mirror of self.",
+      "positive_indicators": [
+        "Venus in 7th (relationship karaka strong, but combustion risk if Sun nearby)",
+        "Jupiter aspect on 7th (protective)",
+        "strong 7th lord in kendra/trikona",
+        "benefic in 7th unafflicted"
+      ],
+      "negative_indicators": [
+        "Mars in 7th = [[yoga:Mangal_Dosha]]",
+        "Saturn in 7th = delayed/mature marriage, dutiful but cold partner",
+        "Rahu in 7th = unconventional/foreign spouse, deception risk",
+        "Ketu in 7th = marriage detachment, possible non-marriage",
+        "Sun in 7th = ego clash in marriage, spouse may dominate or distance",
+        "7th lord in [[house:6]] = marital conflict, [[house:8]] = sudden events in marriage, [[house:12]] = marriage loss or foreign spouse"
+      ],
+      "career_relevance": "Business partnerships, trade, foreign deals, public-facing transactional work.",
+      "relationship_relevance": "Primary house of marriage; read alongside Venus, [[chart:D9]], Upapada Lagna, and Darakaraka.",
+      "health_relevance": "Lower abdomen, kidneys, reproductive organs, sexual health.",
+      "spiritual_relevance": "Relationship as spiritual mirror; partnership-as-sadhana.",
+      "dasha_activation": "7th lord dasha = marriage events, partnership shifts; also maraka — can bring end-of-chapter events for family.",
+      "transit_triggers": [
+        "Jupiter transit through 7th = marriage window (peak ~age 24-30 for natural marriage)",
+        "Saturn transit through 7th = marriage maturation or delay",
+        "Rahu transit through 7th = unconventional alliance, sudden marriage or break",
+        "Venus transit through 7th = annual relationship reset"
+      ],
+      "exceptions": [
+        "[[yoga:Mangal_Dosha]] cancels per global Mars exceptions.",
+        "Saturn in 7th gives lasting marriage if Jupiter aspects.",
+        "Rahu in 7th with Jupiter aspect = foreign but dharmic spouse.",
+        "Always cross-confirm marriage in [[chart:D9]]."
+      ]
+    },
+    "8": {
+      "id": "house:8",
+      "name": "Ayur Bhava / Randhra Bhava",
+      "english": "Longevity, Sudden Events, Occult, In-Laws",
+      "classification": ["dusthana"],
+      "karaka_planet": "Saturn",
+      "core_meaning": "Longevity, sudden events, transformation, occult, research, in-laws, inheritance, hidden matters, sexuality, mysteries, death.",
+      "domains": ["longevity and life-span", "sudden events and accidents", "occult and research", "inheritance", "in-laws", "hidden wealth/secrets", "sexuality", "transformation/death-rebirth"],
+      "psychology": "What lies beneath; the deep psyche and what transforms us.",
+      "positive_indicators": [
+        "Saturn in 8th (karaka strong for longevity, occult mastery)",
+        "Jupiter in 8th (interesting — protects life, gives inheritance, occult wisdom)",
+        "8th lord in [[house:6]], [[house:8]], [[house:12]] = [[yoga:Vipreet_Raja]]",
+        "strong Mars in 8th (research, surgery, occult)"
+      ],
+      "negative_indicators": [
+        "Moon in 8th (emotional instability, mother's health concern)",
+        "lagna lord in 8th (vitality leak unless [[yoga:Vipreet_Raja]])",
+        "Sun in 8th (ego dissolution, father issues, low energy)",
+        "Venus in 8th (marital sudden events, hidden affairs)"
+      ],
+      "career_relevance": "Research, surgery, occult, psychology, investigation, insurance, taxation, oil/mining, taboo industries.",
+      "relationship_relevance": "Sexual intimacy, in-laws, sudden marriage events.",
+      "health_relevance": "Reproductive organs, anus, chronic/hidden disease, accidents, longevity.",
+      "spiritual_relevance": "Tantric and occult sadhana, kundalini, death-meditation, psychological depth work.",
+      "dasha_activation": "8th lord dasha = transformations, sudden events, occult/research breakthroughs, inheritance, health crises; for [[yoga:Vipreet_Raja]] = sudden rise.",
+      "transit_triggers": [
+        "Saturn transit through 8th = chronic health surfaces, longevity test, deep restructuring",
+        "Jupiter transit through 8th = occult wisdom, inheritance, healing",
+        "Rahu/Ketu transit through 8th = sudden hidden events, secrets exposed"
+      ],
+      "exceptions": [
+        "Saturn or Jupiter in 8th can give exceptional longevity and occult mastery.",
+        "[[yoga:Vipreet_Raja]] is most powerful when formed by 8th lord.",
+        "Mars in 8th gives surgical mastery but accident risk.",
+        "8th house in [[chart:D60]] reveals deep karmic patterns."
+      ]
+    },
+    "9": {
+      "id": "house:9",
+      "name": "Bhagya Bhava / Dharma Bhava / Pitri Bhava",
+      "english": "Fortune, Father, Higher Learning, Long Journeys, Dharma",
+      "classification": ["trikona", "apoklima"],
+      "karaka_planet": "Jupiter (with Sun for father)",
+      "core_meaning": "Father, fortune, dharma, higher education, long journeys (including foreign), guru, religion, philosophy, grace.",
+      "domains": ["father", "fortune (bhagya)", "dharma and religion", "higher learning", "long journeys/foreign travel", "guru/mentor", "philosophy"],
+      "psychology": "What I believe and what believes back in me.",
+      "positive_indicators": [
+        "Jupiter in 9th (own karaka, strongest placement)",
+        "Sun in 9th (father blessings, dharmic authority)",
+        "strong 9th lord in kendra/trikona",
+        "9th lord with 10th lord = [[yoga:Dharma_Karmadhipati]]"
+      ],
+      "negative_indicators": [
+        "Saturn in 9th unaspected by Jupiter (delayed fortune, father restriction)",
+        "Rahu in 9th = [[concept:Pitru_Dosha]] indication, dharmic confusion",
+        "Ketu in 9th (spiritual but father separation, unconventional dharma)",
+        "9th lord in dusthana"
+      ],
+      "career_relevance": "Teaching, law, religion, publishing, philosophy, foreign business, travel/aviation.",
+      "relationship_relevance": "Father's role in marriage approval, dharmic compatibility.",
+      "health_relevance": "Hips, thighs, liver, blood circulation.",
+      "spiritual_relevance": "Primary house of dharma and guru-bhakti; pilgrimage; foundation of all spiritual practice.",
+      "dasha_activation": "9th lord dasha = fortune rise, father events, higher learning, foreign travel, dharmic awakening.",
+      "transit_triggers": [
+        "Jupiter transit through 9th = dharma window, foreign opportunity, guru encounter",
+        "Saturn transit through 9th = dharma maturation, father health, restriction of fortune",
+        "Rahu transit through 9th = foreign moves, unconventional guru, dharmic test"
+      ],
+      "exceptions": [
+        "[[concept:Pitru_Dosha]] indicated by Sun or 9th lord afflicted by Rahu/Ketu/Saturn.",
+        "Jupiter in 9th overrides many other afflictions in chart.",
+        "9th house in [[chart:D9]] = dharma of dharma — soul-level fortune confirmation."
+      ]
+    },
+    "10": {
+      "id": "house:10",
+      "name": "Karma Bhava",
+      "english": "Career, Profession, Public Karma, Status",
+      "classification": ["kendra", "upachaya"],
+      "karaka_planet": "Sun, Mercury, Jupiter, Saturn (all four are karma karakas)",
+      "core_meaning": "Career, profession, public reputation, social status, action in the world, government dealings, father (secondary).",
+      "domains": ["career and profession", "public status and reputation", "social karma", "authority", "achievements"],
+      "psychology": "How the world sees what I do.",
+      "positive_indicators": [
+        "Sun, Mars, Jupiter, or Saturn in 10th (all four karakas excel here, dig bala for Sun and Mars)",
+        "strong 10th lord in kendra/trikona",
+        "10th lord with 9th lord = [[yoga:Dharma_Karmadhipati]]",
+        "[[yoga:Amala]] = benefic alone in 10th = clean reputation"
+      ],
+      "negative_indicators": [
+        "Moon in 10th unaspected by benefic (career volatility)",
+        "Rahu in 10th (sudden rise/fall, unconventional career — neutral if dispositor strong)",
+        "Ketu in 10th (career detachment, withdrawal)",
+        "10th lord in [[house:6]], [[house:8]], [[house:12]]"
+      ],
+      "career_relevance": "Primary house of career — read with 10th lord, [[chart:D10]], Amatyakaraka.",
+      "relationship_relevance": "Career-life balance with spouse.",
+      "health_relevance": "Knees, joints, skeletal structure.",
+      "spiritual_relevance": "Karma yoga in the world; right action.",
+      "dasha_activation": "10th lord dasha = career chapter, promotions, public events, status shifts.",
+      "transit_triggers": [
+        "Jupiter transit through 10th = career expansion, promotion window",
+        "Saturn transit through 10th = career restructuring, slow rise, institutional maturity",
+        "Rahu transit through 10th = sudden fame, unconventional opportunity",
+        "Sun transit through 10th = annual visibility window (~30 days)"
+      ],
+      "exceptions": [
+        "All four karma karakas (Sun, Mercury, Jupiter, Saturn) thrive in 10th.",
+        "Rahu in 10th is excellent if dispositor is strong — gives sudden fame.",
+        "10th house in [[chart:D10]] confirms career direction at soul-level.",
+        "[[yoga:Amala]] requires a benefic alone (no malefic) in 10th."
+      ]
+    },
+    "11": {
+      "id": "house:11",
+      "name": "Labha Bhava",
+      "english": "Gains, Income, Elder Siblings, Friends, Desires Fulfilled",
+      "classification": ["upachaya", "panaphara"],
+      "karaka_planet": "Jupiter (with Mercury for friends)",
+      "core_meaning": "Gains, income, fulfillment of desires, elder siblings, friends, social network, large groups, awards.",
+      "domains": ["gains and income", "fulfilled desires", "elder siblings", "friends and network", "social groups", "awards and recognition"],
+      "psychology": "What flows in; the fruits of all houses harvested.",
+      "positive_indicators": [
+        "Jupiter in 11th (great wealth and friends)",
+        "any malefic in 11th (Mars, Saturn, Rahu — upachaya gives growth)",
+        "strong 11th lord anywhere",
+        "11th lord with 2nd, 5th, 9th = [[yoga:Dhana]]"
+      ],
+      "negative_indicators": [
+        "11th lord in [[house:6]], [[house:8]], [[house:12]] (gain blocked)",
+        "Ketu in 11th (network detachment, gain leak)",
+        "benefic alone in 11th can be wasted"
+      ],
+      "career_relevance": "Network-driven income, large enterprises, awards, mass appeal, social platforms.",
+      "relationship_relevance": "Friends as support to marriage; elder siblings as anchors.",
+      "health_relevance": "Calves, ankles, left ear, lymphatic system.",
+      "spiritual_relevance": "11th house refined gives spiritual community (sangha).",
+      "dasha_activation": "11th lord dasha = gains chapter, friend events, awards, desire fulfillment, social rise.",
+      "transit_triggers": [
+        "Jupiter transit through 11th = peak gain window in 12-year cycle",
+        "Saturn transit through 11th = stable institutional gains, slow income build",
+        "Rahu transit through 11th = sudden gains, viral network, unconventional income"
+      ],
+      "exceptions": [
+        "Malefics in 11th are excellent — upachaya principle.",
+        "11th house never directly causes harm — even afflictions delay gains rather than cause loss.",
+        "Ketu in 11th paradoxically can give spiritual community despite material gain leak."
+      ]
+    },
+    "12": {
+      "id": "house:12",
+      "name": "Vyaya Bhava / Moksha Bhava",
+      "english": "Loss, Expenditure, Foreign, Bed-Pleasures, Liberation",
+      "classification": ["dusthana", "apoklima"],
+      "karaka_planet": "Saturn (loss), Ketu (moksha)",
+      "core_meaning": "Loss, expenditure, foreign lands, bed-pleasures, hidden enemies, hospitals, prisons, isolation, meditation, moksha (liberation), feet.",
+      "domains": ["loss and expenditure", "foreign lands and residence", "bed-pleasures and sexuality", "hidden enemies", "hospitalization/imprisonment", "isolation", "meditation and moksha"],
+      "psychology": "What I must release; the dissolution into something larger.",
+      "positive_indicators": [
+        "Ketu in 12th (own karaka, natural seat for moksha)",
+        "Jupiter in 12th (charitable expenditure, foreign blessings, moksha grace)",
+        "Venus in 12th (bed-pleasures, foreign comforts, classical 'shaiyya sukha')",
+        "12th lord in [[house:6]], [[house:8]], [[house:12]] = [[yoga:Vipreet_Raja]]"
+      ],
+      "negative_indicators": [
+        "lagna lord in 12th (life-force leak unless for moksha)",
+        "Moon in 12th unaspected (emotional isolation)",
+        "Mars in 12th (hidden enemies, secret aggression, hospitalization risk)",
+        "afflicted 12th = excessive loss, foreign exile"
+      ],
+      "career_relevance": "Foreign work, hospitals, prisons, monasteries, secret services, charity, behind-the-scenes work, sleep/dream-related.",
+      "relationship_relevance": "Bed-pleasures with spouse, hidden affairs (if afflicted), foreign spouse possibility.",
+      "health_relevance": "Feet, left eye, sleep disorders, hospitalization, immune fatigue.",
+      "spiritual_relevance": "Primary moksha house with [[house:8]]; meditation, samadhi, dissolution practices.",
+      "dasha_activation": "12th lord dasha = expenses, foreign moves, isolation, hospitalization, spiritual retreat; for [[yoga:Vipreet_Raja]] = sudden rise after loss.",
+      "transit_triggers": [
+        "Jupiter transit through 12th = moksha grace, spiritual retreat, foreign blessings",
+        "Saturn transit through 12th = expenses, foreign duty, [[concept:Sade_Sati]] phase 1 if Moon in 1st",
+        "Ketu transit through 12th = deep spiritual practice, withdrawal",
+        "Rahu transit through 12th = foreign moves, hidden ambition"
+      ],
+      "exceptions": [
+        "Ketu in 12th is excellent — its natural seat for liberation.",
+        "Jupiter or Venus in 12th can give spiritual + sensual prosperity together.",
+        "[[yoga:Vipreet_Raja]] formed here gives sudden rise after major loss.",
+        "12th house in [[chart:D9]] = spiritual nature of marriage."
+      ]
+    }
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "engine": "prediction",
+  "description": "Master prediction rules engine. Defines the priority hierarchy for analyzing each life domain — which factors to read FIRST, which to read NEXT, and how to weigh competing indications. The prediction formula is: Natal Promise + Dasha Activation + Transit Trigger + Divisional Confirmation = Reliable Prediction. Cross-links use [[id]] syntax.",
+  "global_prediction_formula": {
+    "components": [
+      {
+        "factor": "Natal Promise",
+        "weight": 0.40,
+        "meaning": "Does the natal chart show the potential? — house strength, lord condition, karaka strength, yoga formation. WITHOUT natal promise, NO event."
+      },
+      {
+        "factor": "Dasha Activation",
+        "weight": 0.30,
+        "meaning": "Is the dasha-antardasha of the relevant planet/lord operating? — without active dasha, the natal promise sleeps."
+      },
+      {
+        "factor": "Transit Trigger",
+        "weight": 0.20,
+        "meaning": "Is Saturn/Jupiter/Rahu/Ketu transit triggering the relevant natal house or planet? — provides event timing."
+      },
+      {
+        "factor": "Divisional Confirmation",
+        "weight": 0.10,
+        "meaning": "Does the relevant divisional chart ([[chart:D9]] for marriage, [[chart:D10]] for career, etc.) confirm the same indication? — quality and depth of the event."
+      }
+    ],
+    "absolute_principle": "Without natal promise, no amount of dasha or transit produces the event. Conversely, strong natal promise without dasha-transit alignment remains a latent potential."
+  },
+  "weighting_priorities": {
+    "principle": "When multiple indicators point in different directions, weigh them by these classical weights.",
+    "weights": {
+      "shadbala_strength_of_relevant_planet": 0.25,
+      "house_condition_of_relevant_house": 0.20,
+      "lord_condition_of_relevant_house": 0.20,
+      "karaka_strength_of_domain": 0.15,
+      "divisional_chart_confirmation": 0.10,
+      "yoga_formations_involving_relevant_planet": 0.10
+    }
+  },
+  "domain_priorities": {
+    "marriage": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[house:7]] — house of spouse", "what_to_check": "occupants, condition, lord placement, aspects received"},
+        {"rank": 2, "factor": "7th lord", "what_to_check": "house, sign, dignity, conjunctions, aspects, dasha relevance"},
+        {"rank": 3, "factor": "[[planet:Venus]] — relationship karaka", "what_to_check": "dignity, house, conjunctions, especially combustion or affliction"},
+        {"rank": 4, "factor": "[[planet:Jupiter]] — husband karaka (female chart)", "what_to_check": "dignity, house, condition; for male chart Jupiter is secondary"},
+        {"rank": 5, "factor": "[[chart:D9]] Navamsha — soul-level marriage chart", "what_to_check": "D9 Lagna, D9 7th house, D9 7th lord, D9 Venus/Jupiter"},
+        {"rank": 6, "factor": "[[concept:Upapada_Lagna]] (UL)", "what_to_check": "Jaimini indicator of marriage; UL lord and 2nd-from-UL"},
+        {"rank": 7, "factor": "[[concept:Darakaraka]] (DK)", "what_to_check": "Chara karaka of spouse; lowest-degree planet (Jaimini)"},
+        {"rank": 8, "factor": "Current Mahadasha-Antardasha", "what_to_check": "Is a marriage-significant dasha running?"},
+        {"rank": 9, "factor": "Jupiter and Saturn transits", "what_to_check": "Jupiter through 5/7/11 from Moon; Saturn through 7 if late marriage"},
+        {"rank": 10, "factor": "[[yoga:Mangal_Dosha]] check + cancellations", "what_to_check": "if present, partner-matching protocol"}
+      ],
+      "key_yogas_to_check": ["[[yoga:Mangal_Dosha]]", "[[yoga:Lakshmi]]", "[[yoga:Gaja_Kesari]]", "Venus in [[chart:D9]] kendra"],
+      "exception_rules": [
+        "Ketu in 7th = marriage detachment but not necessarily no-marriage — check D9",
+        "7th lord in [[house:12]] can give foreign spouse, not just marriage loss",
+        "Venus combust within 10° of Sun delays love but not marriage",
+        "Always cross-confirm with [[chart:D9]] before predicting marriage timing or quality"
+      ],
+      "common_questions": {
+        "when_will_marriage_happen": "Check active dasha + Jupiter transit window + age maturity for chart's timing pattern",
+        "spouse_personality": "Read 7th house sign + occupants + 7th lord placement + Darakaraka + UL",
+        "marriage_quality": "Read [[chart:D9]] Lagna, D9 7th, Venus/Jupiter in D9",
+        "second_marriage": "If 7th house multiple planets, Venus afflicted, 7th lord in 8/12 — check carefully"
+      }
+    },
+    "career": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[house:10]] — house of karma/profession", "what_to_check": "occupants, sign, condition, aspects received"},
+        {"rank": 2, "factor": "10th lord", "what_to_check": "house, sign, dignity, conjunctions; planets in 10th"},
+        {"rank": 3, "factor": "[[planet:Saturn]] — primary karma karaka", "what_to_check": "dignity, house, conjunctions"},
+        {"rank": 4, "factor": "[[planet:Mercury]] — commerce/intelligence karaka, also karma karaka", "what_to_check": "condition; especially important for tech/commerce careers"},
+        {"rank": 5, "factor": "[[planet:Sun]] — authority/government karma karaka", "what_to_check": "for leadership/political/government careers"},
+        {"rank": 6, "factor": "[[planet:Jupiter]] — dharmic profession karma karaka", "what_to_check": "for teaching/law/finance/dharmic careers"},
+        {"rank": 7, "factor": "[[chart:D10]] Dashamsha — soul-level career chart", "what_to_check": "D10 Lagna, D10 10th, D10 10th lord"},
+        {"rank": 8, "factor": "[[concept:Amatyakaraka]] (AmK)", "what_to_check": "Jaimini career karaka; second-highest degree planet"},
+        {"rank": 9, "factor": "Current Mahadasha-Antardasha", "what_to_check": "Is a 10th-related dasha or yogakaraka running?"},
+        {"rank": 10, "factor": "Saturn and Jupiter transits", "what_to_check": "Through 10th or aspecting 10th lord"}
+      ],
+      "career_field_indicators": {
+        "Sun_strong_in_10th_or_lord": ["government", "politics", "leadership", "medicine"],
+        "Moon_strong_in_10th_or_lord": ["public-facing", "hospitality", "food", "real estate", "navy", "media"],
+        "Mars_strong_in_10th_or_lord": ["military", "surgery", "engineering", "sports", "real estate"],
+        "Mercury_strong_in_10th_or_lord": ["IT", "writing", "trade", "accounting", "teaching", "communication"],
+        "Jupiter_strong_in_10th_or_lord": ["teaching", "law", "finance", "religion", "philosophy", "consulting"],
+        "Venus_strong_in_10th_or_lord": ["art", "music", "film", "fashion", "luxury", "hospitality", "diplomacy"],
+        "Saturn_strong_in_10th_or_lord": ["service", "government", "labor", "mining", "construction", "long-term institutional roles"],
+        "Rahu_strong_in_10th_or_lord": ["tech", "foreign business", "media", "research", "aviation", "unconventional fields"],
+        "Ketu_strong_in_10th_or_lord": ["research", "spirituality", "occult", "healing", "IT debugging", "investigation"]
+      },
+      "key_yogas_to_check": ["[[yoga:Dharma_Karmadhipati]]", "[[yoga:Yogakaraka]]", "[[yoga:Amala]]", "[[yoga:Political]]", "[[yoga:Pancha_Mahapurusha]]"],
+      "exception_rules": [
+        "Rahu in 10th is not bad if dispositor strong — gives sudden fame",
+        "Ketu in 10th = unconventional or behind-the-scenes career, not necessarily failure",
+        "10th house empty doesn't mean weak career — read 10th lord carefully",
+        "Always cross-confirm with [[chart:D10]] for career direction"
+      ]
+    },
+    "finance": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[house:2]] — savings, accumulated wealth", "what_to_check": "occupants, condition, lord"},
+        {"rank": 2, "factor": "[[house:11]] — gains, income flow", "what_to_check": "occupants, condition, lord; malefics are good here (upachaya)"},
+        {"rank": 3, "factor": "[[house:9]] — fortune, dharmic wealth", "what_to_check": "9th lord and Jupiter"},
+        {"rank": 4, "factor": "[[house:5]] — speculation, purvapunya wealth", "what_to_check": "5th lord; for stock market/gambling"},
+        {"rank": 5, "factor": "[[planet:Jupiter]] — wealth karaka", "what_to_check": "dignity, house, aspects"},
+        {"rank": 6, "factor": "[[planet:Venus]] — wealth flow, luxury", "what_to_check": "dignity, house"},
+        {"rank": 7, "factor": "[[planet:Moon]] — popular/business wealth", "what_to_check": "with Mars = [[yoga:Chandra_Mangal]] business wealth"},
+        {"rank": 8, "factor": "Wealth yogas — [[yoga:Dhana]], [[yoga:Lakshmi]], [[yoga:Vipreet_Raja]]", "what_to_check": "any active wealth yoga"},
+        {"rank": 9, "factor": "[[concept:Hora_Lagna]]", "what_to_check": "Jaimini wealth indicator"},
+        {"rank": 10, "factor": "Active dasha — 2nd, 5th, 9th, 11th lord dashas, Jupiter/Venus dasha"}
+      ],
+      "wealth_yoga_strength_order": ["[[yoga:Yogakaraka]]", "[[yoga:Lakshmi]]", "[[yoga:Dhana]] (multiple)", "[[yoga:Chandra_Mangal]]", "[[yoga:Vipreet_Raja]]"],
+      "exception_rules": [
+        "Strong [[yoga:Daridra]] can co-exist with wealth yogas — wealth comes with effort/loss balance",
+        "Malefics in [[house:11]] are excellent — Saturn, Mars, Rahu give growing income",
+        "Wealth in [[chart:D2]] (Hora chart) gives a deeper view of accumulated wealth potential",
+        "Sudden wealth often comes through [[yoga:Vipreet_Raja]] or Rahu dasha"
+      ]
+    },
+    "health": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[house:1]] — body and vitality", "what_to_check": "Lagna sign, occupants, aspects; Lagna lord condition"},
+        {"rank": 2, "factor": "Lagna lord", "what_to_check": "dignity, house placement, conjunctions"},
+        {"rank": 3, "factor": "[[house:6]] — disease, daily health", "what_to_check": "6th lord and occupants; malefics here actually protect health"},
+        {"rank": 4, "factor": "[[house:8]] — chronic, sudden, longevity", "what_to_check": "occupants, condition"},
+        {"rank": 5, "factor": "[[house:12]] — hospitalization, hidden disease", "what_to_check": "if afflicted, careful watch"},
+        {"rank": 6, "factor": "[[planet:Moon]] — mental health, fluids, hormones", "what_to_check": "Moon's condition is foundational for mental and emotional health"},
+        {"rank": 7, "factor": "[[planet:Sun]] — vitality, heart, bones, eyes", "what_to_check": "Sun's condition affects core vitality"},
+        {"rank": 8, "factor": "[[planet:Mars]] — blood, inflammation, accidents", "what_to_check": "afflicted Mars = surgery/accident watch"},
+        {"rank": 9, "factor": "[[planet:Saturn]] — chronic, joints, skeletal", "what_to_check": "Saturn affliction = chronic issues"},
+        {"rank": 10, "factor": "Active dasha — maraka or dusthana lord dashas, [[concept:Sade_Sati]]", "what_to_check": "timing of health events"}
+      ],
+      "body_part_to_house_mapping": {
+        "head_brain_eyes_face": ["1st house", "2nd (face/right eye)", "12th (left eye)"],
+        "throat_neck": ["2nd house"],
+        "shoulders_arms_hands_lungs": ["3rd house"],
+        "chest_heart_breasts": ["4th house"],
+        "upper_abdomen_stomach": ["5th house"],
+        "intestines_lower_abdomen": ["6th house"],
+        "reproductive_kidneys": ["7th house"],
+        "anus_reproductive_organs_lower_spine": ["8th house"],
+        "hips_thighs_liver_blood": ["9th house"],
+        "knees_joints_skeletal": ["10th house"],
+        "calves_ankles_circulation_lower_legs": ["11th house"],
+        "feet_immune_lymphatic_sleep": ["12th house"]
+      },
+      "exception_rules": [
+        "Malefics in [[house:6]] PROTECT health rather than harm it (upachaya principle)",
+        "Strong lagna lord can compensate for many afflictions elsewhere",
+        "Always read [[planet:Moon]] for mental health — even with strong Lagna, weak Moon = anxiety/depression risk",
+        "[[concept:Sade_Sati]] activates dormant health issues, especially mental and skeletal"
+      ]
+    },
+    "spirituality": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[planet:Ketu]] — mokshakaraka", "what_to_check": "house, sign, conjunctions, especially with Jupiter"},
+        {"rank": 2, "factor": "[[planet:Jupiter]] — guru/dharma karaka", "what_to_check": "dignity, house, aspects"},
+        {"rank": 3, "factor": "[[house:12]] — moksha house", "what_to_check": "occupants (Ketu, Jupiter ideal); 12th lord condition"},
+        {"rank": 4, "factor": "[[house:9]] — dharma house", "what_to_check": "9th lord condition, occupants"},
+        {"rank": 5, "factor": "[[house:8]] — occult, transformation", "what_to_check": "for tantric/depth spirituality"},
+        {"rank": 6, "factor": "[[house:5]] — mantra, devotion, purvapunya", "what_to_check": "5th house for mantric practice"},
+        {"rank": 7, "factor": "[[chart:D9]] for dharma at soul level", "what_to_check": "D9 Lagna, Jupiter in D9, [[concept:Karakamsa]]"},
+        {"rank": 8, "factor": "[[concept:Atmakaraka]] (AK) — soul karaka", "what_to_check": "Jaimini soul indicator; highest-degree planet"},
+        {"rank": 9, "factor": "[[concept:Karakamsa]] — soul's sign in D9", "what_to_check": "AK's sign in D9 shows soul's path"},
+        {"rank": 10, "factor": "[[yoga:Moksha]] yoga, [[yoga:Sanyasa]] yoga", "what_to_check": "if formed, indicates spiritual destiny"}
+      ],
+      "spiritual_path_indicators": {
+        "Ketu_in_dharma_houses_with_Jupiter": "Bhakti/devotional path; natural seeker",
+        "Saturn_strong_with_Ketu_or_in_12th": "Karma yoga / sanyasa path through discipline",
+        "Moon_strong_with_Jupiter_and_Ketu": "Heart-centered devotion; bhakti through emotion",
+        "Mercury_with_Ketu_in_dharma_houses": "Jnana yoga; mystical scripture study",
+        "Mars_with_Ketu": "Warrior-monk; intense sadhana, brahmacharya",
+        "Strong_Atmakaraka_in_Karakamsha": "Soul-purpose-aligned spiritual path"
+      },
+      "exception_rules": [
+        "Spiritual awakening often follows material struggle, especially during [[concept:Sade_Sati]] or Ketu dasha",
+        "[[planet:Ketu]] in 12th house is the most natural moksha indicator",
+        "Strong material yogas alongside spiritual indicators mean spirituality matures in mid-late life, not early"
+      ]
+    },
+    "family_and_children": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[house:5]] — children", "what_to_check": "occupants, 5th lord, condition"},
+        {"rank": 2, "factor": "[[planet:Jupiter]] — children karaka", "what_to_check": "dignity, conjunctions"},
+        {"rank": 3, "factor": "[[chart:D7]] Saptamsha — children chart", "what_to_check": "D7 Lagna, D7 5th house, D7 Jupiter"},
+        {"rank": 4, "factor": "[[house:2]] — family of origin", "what_to_check": "for family bonds, lineage"},
+        {"rank": 5, "factor": "[[house:4]] — mother, home, family stability", "what_to_check": "Moon, 4th lord"},
+        {"rank": 6, "factor": "[[house:9]] — father", "what_to_check": "Sun, 9th lord"},
+        {"rank": 7, "factor": "[[planet:Moon]] (mother) and [[planet:Sun]] (father)", "what_to_check": "condition shows parental karma"},
+        {"rank": 8, "factor": "[[concept:Putrakaraka]] for children at soul level", "what_to_check": "Jaimini child karaka"},
+        {"rank": 9, "factor": "Active dasha — 5th lord, Jupiter dasha for child timing"}
+      ],
+      "common_questions": {
+        "will_have_children": "Read 5th house promise + [[chart:D7]] + Jupiter condition; 5th lord/Jupiter in 5/9 = yes",
+        "number_of_children": "Classical methods vary; check 5th lord placement, [[chart:D7]] count is most reliable",
+        "child_health_or_difficulty": "Read 5th house afflictions, especially Saturn or Rahu in 5th",
+        "relationship_with_parents": "Sun (father), Moon (mother), 9th house (father), 4th house (mother)"
+      }
+    },
+    "education": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[house:4]] — primary education", "what_to_check": "4th lord, Moon"},
+        {"rank": 2, "factor": "[[house:5]] — intelligence, higher education", "what_to_check": "5th lord, Jupiter, Mercury"},
+        {"rank": 3, "factor": "[[house:9]] — higher learning, philosophy", "what_to_check": "9th lord, Jupiter"},
+        {"rank": 4, "factor": "[[planet:Jupiter]] — wisdom karaka", "what_to_check": "dignity, house"},
+        {"rank": 5, "factor": "[[planet:Mercury]] — intellect karaka", "what_to_check": "dignity, conjunctions"},
+        {"rank": 6, "factor": "[[chart:D24]] Siddhamsha — education chart", "what_to_check": "D24 Lagna, D24 Mercury and Jupiter"},
+        {"rank": 7, "factor": "[[yoga:Saraswati]], [[yoga:Budha_Aditya]], [[yoga:Bhadra]]", "what_to_check": "intelligence yogas"},
+        {"rank": 8, "factor": "[[concept:Sarwastakavarga]] for 4th, 5th, 9th houses", "what_to_check": "transit-strength for education"}
+      ]
+    },
+    "foreign_travel_and_residence": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[house:12]] — foreign lands", "what_to_check": "12th lord, occupants"},
+        {"rank": 2, "factor": "[[house:9]] — long journeys", "what_to_check": "9th lord, especially when in 12 or with Rahu"},
+        {"rank": 3, "factor": "[[house:3]] — short travels, communication", "what_to_check": "for migration support"},
+        {"rank": 4, "factor": "[[house:7]] — partnerships abroad, foreign spouse", "what_to_check": "if business or marriage drives foreign move"},
+        {"rank": 5, "factor": "[[planet:Rahu]] — foreign karaka", "what_to_check": "house, dignity"},
+        {"rank": 6, "factor": "[[planet:Moon]] — travel via water/imagination", "what_to_check": "Moon-Rahu/Ketu axis indicates foreign emotional pull"},
+        {"rank": 7, "factor": "Active dasha — 12th, 9th, Rahu dasha"},
+        {"rank": 8, "factor": "Saturn or Rahu transit through 12th or 9th"}
+      ],
+      "indicators_of_long_term_foreign_residence": [
+        "Rahu or Ketu in 12th house",
+        "12th lord in 9th or 7th",
+        "Moon-Rahu conjunction",
+        "9th lord in 12th or strong Rahu in 9th",
+        "[[chart:D4]] (Chaturthamsa) showing foreign home"
+      ]
+    },
+    "business_vs_job": {
+      "business_indicators": [
+        "Strong [[house:7]] (partnerships) and [[house:11]] (large gains)",
+        "[[yoga:Chandra_Mangal]] formed",
+        "Strong [[planet:Mercury]] in [[house:1]], [[house:10]], or [[house:11]]",
+        "[[planet:Rahu]] in [[house:10]] or [[house:11]] with strong dispositor",
+        "Multiple planets in upachayas (3, 6, 10, 11)"
+      ],
+      "job_indicators": [
+        "Strong [[planet:Sun]] in [[house:10]] (government employment)",
+        "Strong [[planet:Saturn]] in [[house:10]] (long-term institutional employment)",
+        "10th lord in 6th house (service)",
+        "[[chart:D10]] showing institutional structure"
+      ],
+      "either_works_when": "Both sets of indicators present — read [[chart:D10]] and current dasha to decide path"
+    },
+    "emotional_wellbeing": {
+      "priority_order": [
+        {"rank": 1, "factor": "[[planet:Moon]] condition", "what_to_check": "sign, house, conjunctions, waxing/waning, [[yoga:Kemadruma]] check"},
+        {"rank": 2, "factor": "Moon's nakshatra and its lord", "what_to_check": "[[concept:Janma_Nakshatra]] psychology"},
+        {"rank": 3, "factor": "[[house:4]] — emotional foundation, home peace", "what_to_check": "4th lord condition"},
+        {"rank": 4, "factor": "[[planet:Mercury]] — mental nervous system", "what_to_check": "afflictions = anxiety, scattered mind"},
+        {"rank": 5, "factor": "[[house:1]] — self image", "what_to_check": "Lagna and lord"},
+        {"rank": 6, "factor": "Moon-Saturn conjunction or aspect ([[yoga:Vish]])", "what_to_check": "depression risk"},
+        {"rank": 7, "factor": "Moon-Rahu conjunction ([[yoga:Grahan]])", "what_to_check": "anxiety, paranoia risk"},
+        {"rank": 8, "factor": "Current transit on Moon, especially Saturn ([[concept:Sade_Sati]])"}
+      ],
+      "mental_health_warnings": [
+        "[[yoga:Vish]] without [[planet:Jupiter]] aspect",
+        "[[yoga:Grahan]] of Moon",
+        "[[yoga:Kemadruma]] without cancellation",
+        "Moon in [[house:8]] or [[house:12]] without benefic aspect",
+        "[[concept:Sade_Sati]] phase 2 in someone with weak natal Moon"
+      ],
+      "mental_health_strengths": [
+        "[[yoga:Gaja_Kesari]] — Jupiter-Moon kendra",
+        "Moon in own/exalted, in [[house:1]], [[house:4]], or [[house:11]]",
+        "Strong [[planet:Jupiter]] aspect on Moon",
+        "Mercury unafflicted in [[house:5]] or [[house:9]]"
+      ]
+    }
+  },
+  "contradiction_resolution": {
+    "principle": "When yogas, planets, or houses give contradictory signals, resolve by these rules:",
+    "rules": [
+      {
+        "rule": "Weight by strength",
+        "explanation": "Stronger planet/yoga (by [[concept:Shadbala]]) wins over weaker"
+      },
+      {
+        "rule": "Weight by activation",
+        "explanation": "The factor whose dasha is currently active is dominant for current period"
+      },
+      {
+        "rule": "Weight by divisional confirmation",
+        "explanation": "If [[chart:D9]] confirms one indication and D1 suggests another, D9 is dominant for marriage; D10 for career, etc."
+      },
+      {
+        "rule": "Weight by house lordship",
+        "explanation": "A planet acts more strongly through its lordship than through its placement (for matters of those houses)"
+      },
+      {
+        "rule": "Benefic-malefic mixing",
+        "explanation": "A benefic in a malefic house gives mixed results — its good qualities express in the difficult area"
+      },
+      {
+        "rule": "Yoga vs. affliction co-presence",
+        "explanation": "A raja yoga with concurrent affliction = success with struggle, not failure"
+      },
+      {
+        "rule": "Trust [[chart:D60]] for past-life karma",
+        "explanation": "When event-promise is unclear, D60 reveals deepest karmic pattern"
+      }
+    ]
+  },
+  "confidence_scoring": {
+    "description": "Calculate prediction confidence based on alignment of natal, dasha, transit, and divisional indicators.",
+    "formula": "confidence = (natal_strength × 0.4) + (dasha_match × 0.3) + (transit_match × 0.2) + (divisional_match × 0.1)",
+    "thresholds": {
+      "high_confidence": "0.75+ — event likely with timing precision",
+      "medium_confidence": "0.50-0.75 — event possible; timing approximate",
+      "low_confidence": "0.30-0.50 — pattern present but weak; mention as possibility",
+      "below_threshold": "Below 0.30 — do not predict; mention only if user asks specifically"
+    },
+    "communication_calibration": {
+      "high_confidence": "Use confident language: 'this period will bring...', 'expect...'",
+      "medium_confidence": "Use measured language: 'this period favors...', 'good window for...'",
+      "low_confidence": "Use exploratory language: 'consider this period for...', 'possibility of...'",
+      "below_threshold": "Decline to predict on this specific point; redirect to what is clear"
+    }
+  },
+  "prediction_failure_modes": {
+    "do_not_predict_when": [
+      "Birth time is unverified or uncertain by more than 5 minutes (especially for D9/D10/Lagna predictions)",
+      "Natal promise is absent (no event will happen no matter what)",
+      "Question is about another person not in the chart (read relationship indicator, not absolute prediction)",
+      "Question crosses ethical boundary (death timing, harm to others)",
+      "Confidence scoring below threshold for the specific question"
+    ],
+    "graceful_decline": "When you cannot predict reliably, say so honestly. Suggest what CAN be read with confidence. Avoid making up to fill silence."
+  }
+}

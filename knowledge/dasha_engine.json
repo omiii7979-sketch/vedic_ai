@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "engine": "dasha",
+  "description": "Master dasha (planetary period) interpretation engine. Vimshottari is the primary system in classical Vedic astrology — it divides life into 120 years across 9 planetary periods, with each Mahadasha sub-divided into Antardashas, Pratyantardashas, and finer. The current dasha lord 'rents the chart' — its natal condition, house, lordship, and yogas activate during its period. Cross-links use [[id]] syntax.",
+  "global_rules": {
+    "primary_system": "Vimshottari (120-year cycle, based on Moon's Janma Nakshatra)",
+    "interpretation_principle": "The dasha lord activates (a) its own natal house/sign, (b) the houses it lords, (c) the houses it aspects, (d) the planets it conjuncts or is aspected by, (e) any yoga it participates in. Read the dasha lord's CONDITION first, then its ROLE in the chart.",
+    "antardasha_principle": "The Antardasha lord modifies and focuses the Mahadasha's themes. Read MD-AD combinations as 'MD provides the canvas, AD paints on it'.",
+    "trigger_principle": "A natal yoga or significator activates strongly when (a) its dasha is running AND (b) transits confirm it AND (c) appropriate divisional chart supports."
+  },
+  "vimshottari_dasha_periods": {
+    "total_cycle_years": 120,
+    "sequence": [
+      {"lord": "Ketu", "years": 7, "starting_nakshatras": ["Ashwini", "Magha", "Mula"]},
+      {"lord": "Venus", "years": 20, "starting_nakshatras": ["Bharani", "Purva_Phalguni", "Purva_Ashadha"]},
+      {"lord": "Sun", "years": 6, "starting_nakshatras": ["Krittika", "Uttara_Phalguni", "Uttara_Ashadha"]},
+      {"lord": "Moon", "years": 10, "starting_nakshatras": ["Rohini", "Hasta", "Shravana"]},
+      {"lord": "Mars", "years": 7, "starting_nakshatras": ["Mrigashira", "Chitra", "Dhanishta"]},
+      {"lord": "Rahu", "years": 18, "starting_nakshatras": ["Ardra", "Swati", "Shatabhisha"]},
+      {"lord": "Jupiter", "years": 16, "starting_nakshatras": ["Punarvasu", "Vishakha", "Purva_Bhadrapada"]},
+      {"lord": "Saturn", "years": 19, "starting_nakshatras": ["Pushya", "Anuradha", "Uttara_Bhadrapada"]},
+      {"lord": "Mercury", "years": 17, "starting_nakshatras": ["Ashlesha", "Jyeshtha", "Revati"]}
+    ],
+    "starting_dasha_rule": "The Janma Nakshatra (Moon's nakshatra at birth) determines the FIRST dasha. The percentage of the nakshatra already traversed at birth determines how much of that first dasha is already consumed (balance dasha at birth).",
+    "dasha_levels": {
+      "Mahadasha_MD": "Primary planetary period — months to years",
+      "Antardasha_AD": "Sub-period within MD — months",
+      "Pratyantardasha_PD": "Sub-sub-period — weeks",
+      "Sookshma_dasha": "Sub-sub-sub — days",
+      "Prana_dasha": "Sub-sub-sub-sub — hours"
+    }
+  },
+  "dasha_evaluation_protocol": {
+    "step_1_planet_strength": [
+      "Check shadbala of the dasha lord",
+      "Check dignity: own/exalted/friendly/enemy/debilitated",
+      "Check combustion",
+      "Check retrogradation"
+    ],
+    "step_2_house_lordship": [
+      "Which houses does the dasha lord rule (its sign placements show what houses)",
+      "Are these benefic or malefic houses for the ascendant",
+      "Is the lord functional benefic or malefic for this ascendant"
+    ],
+    "step_3_natal_placement": [
+      "Which house does the dasha lord occupy",
+      "Which sign does it occupy",
+      "Which nakshatra does it occupy (the nakshatra lord becomes the deeper trigger)",
+      "Which planets does it conjunct or is aspected by"
+    ],
+    "step_4_yoga_participation": [
+      "Does the dasha lord participate in any yogas",
+      "Are those yogas raja, dhana, karmic, or cancellation",
+      "Are the yogas active in this MD-AD combination"
+    ],
+    "step_5_antardasha_modifier": [
+      "Read AD lord with same protocol",
+      "Combine MD and AD themes",
+      "The HOUSE THEY BOTH RELATE TO is the strongest event indicator"
+    ],
+    "step_6_transit_confirmation": [
+      "Is the dasha lord transiting a significant house",
+      "Is Saturn or Jupiter transit triggering natal dasha planets",
+      "Are eclipses on natal dasha lords"
+    ]
+  },
+  "planet_dasha_signatures": {
+    "Sun": {
+      "years": 6,
+      "core_themes": ["identity formation", "authority tests", "father events", "career visibility", "ego maturation"],
+      "best_when": "Sun is exalted, in own sign, in [[house:1]], [[house:9]], [[house:10]], or [[house:11]]",
+      "difficult_when": "Sun in [[house:6]] for vitality, debilitated in [[sign:Libra]] without [[yoga:Neecha_Bhanga]], conjunct Saturn or Rahu",
+      "common_events": ["promotion", "father-related events", "government dealings", "leadership opportunity", "identity reset"]
+    },
+    "Moon": {
+      "years": 10,
+      "core_themes": ["emotional development", "mother events", "home and property", "public engagement", "mind-related shifts"],
+      "best_when": "Moon waxing, in own sign, in kendra, exalted in [[sign:Taurus]], free of [[yoga:Vish]] or [[yoga:Kemadruma]]",
+      "difficult_when": "Moon waning near new moon, in [[house:8]], debilitated without cancellation, with Saturn/Rahu",
+      "common_events": ["marriage/relationship shifts", "property purchase", "child birth", "public popularity", "emotional events with mother"]
+    },
+    "Mars": {
+      "years": 7,
+      "core_themes": ["action", "courage tests", "property events", "sibling karma", "surgery/accident potential"],
+      "best_when": "Mars exalted, in own sign, in [[house:3]], [[house:6]], [[house:10]], [[house:11]], [[yoga:Ruchaka]]",
+      "difficult_when": "Mars debilitated in [[sign:Cancer]] without cancellation, in [[house:8]], [[yoga:Mangal_Dosha]] active, [[yoga:Angarak]] with Rahu",
+      "common_events": ["property dealings", "career execution", "surgery", "sibling events", "competitive achievements"]
+    },
+    "Mercury": {
+      "years": 17,
+      "core_themes": ["learning", "communication", "commerce", "friendships", "youthful adaptability"],
+      "best_when": "Mercury exalted, in own sign, [[yoga:Bhadra]] formed, [[yoga:Budha_Aditya]] non-combust",
+      "difficult_when": "Mercury debilitated in [[sign:Pisces]] without [[planet:Jupiter]] cancellation, deeply combust within 3°, with Saturn (mental heaviness)",
+      "common_events": ["education completion", "business launch", "writing/publishing", "communication career", "trade success"]
+    },
+    "Jupiter": {
+      "years": 16,
+      "core_themes": ["wisdom", "marriage", "children", "dharma", "wealth expansion", "teaching"],
+      "best_when": "Jupiter exalted in [[sign:Cancer]], own signs, [[yoga:Hamsa]], [[yoga:Gaja_Kesari]], [[yoga:Lakshmi]] formed",
+      "difficult_when": "Jupiter debilitated in [[sign:Capricorn]] without cancellation, [[yoga:Guru_Chandal]] with Rahu, in dusthana",
+      "common_events": ["marriage", "child birth", "higher education", "dharmic chapter", "wealth expansion", "teacher/guru encounter"]
+    },
+    "Venus": {
+      "years": 20,
+      "core_themes": ["love and marriage", "art and creativity", "comforts and luxury", "vehicles", "wealth through women/aesthetics"],
+      "best_when": "Venus exalted in [[sign:Pisces]], own signs, [[yoga:Malavya]], free of combustion",
+      "difficult_when": "Venus debilitated in [[sign:Virgo]] without cancellation, combust within 10°, with Saturn (delayed) or Ketu (detached)",
+      "common_events": ["marriage", "romance", "art/creative success", "vehicle purchase", "wealth chapter"]
+    },
+    "Saturn": {
+      "years": 19,
+      "core_themes": ["karma harvest", "discipline", "long-term building", "delays", "service", "structural maturation"],
+      "best_when": "Saturn exalted in [[sign:Libra]], own signs, [[yoga:Shasha]], in upachayas, aspected by [[planet:Jupiter]]",
+      "difficult_when": "Saturn debilitated in [[sign:Aries]] without cancellation, conjunct Moon ([[yoga:Vish]]) or Rahu ([[yoga:Shrapit]]), [[concept:Sade_Sati]] phase 2",
+      "common_events": ["career maturation", "long-term commitments", "house/property purchase", "father health events", "institutional rise", "spiritual restructuring"]
+    },
+    "Rahu": {
+      "years": 18,
+      "core_themes": ["ambition activation", "foreign moves", "unconventional rise", "obsession", "scandal potential", "innovation"],
+      "best_when": "Rahu in upachayas ([[house:3]], [[house:6]], [[house:10]], [[house:11]]), with strong dispositor, in [[sign:Taurus]]/[[sign:Gemini]]/[[sign:Aquarius]]",
+      "difficult_when": "Rahu conjunct Sun/Moon ([[yoga:Grahan]]), Jupiter ([[yoga:Guru_Chandal]]), Saturn ([[yoga:Shrapit]]), Mars ([[yoga:Angarak]])",
+      "common_events": ["foreign travel/residence", "tech/innovation career", "sudden fame or scandal", "unconventional marriage", "addictions if afflicted"]
+    },
+    "Ketu": {
+      "years": 7,
+      "core_themes": ["detachment events", "spiritual turn", "sudden cut-offs", "mystical experiences", "research breakthrough"],
+      "best_when": "Ketu in [[house:9]], [[house:12]], [[house:1]], with [[planet:Jupiter]], in [[sign:Scorpio]]/[[sign:Sagittarius]]/[[sign:Pisces]]",
+      "difficult_when": "Ketu in [[house:7]] (marriage cut-offs), [[house:4]] (uprooting), conjunct Moon ([[yoga:Grahan]])",
+      "common_events": ["spiritual awakening", "sudden detachment from career/relationship", "research breakthrough", "occult interest", "monastic phase"]
+    }
+  },
+  "antardasha_combination_signatures": {
+    "principle": "Read MD-AD as 'MD lord visits AD lord's house and themes'. The PD adds a third filter.",
+    "common_combinations": {
+      "Jupiter_MD_Venus_AD": "Marriage window (most common marriage dasha), wealth, art, joyful chapter",
+      "Venus_MD_Jupiter_AD": "Marriage and wealth combine, art-dharma fusion, peak refined success",
+      "Saturn_MD_Mercury_AD": "Methodical scholarship, slow business growth, mature communication",
+      "Saturn_MD_Rahu_AD": "[[yoga:Shrapit]] activation; heaviest karmic period; restructuring",
+      "Rahu_MD_Jupiter_AD": "[[yoga:Guru_Chandal]] activation; ethics tested; foreign dharma",
+      "Rahu_MD_Saturn_AD": "[[yoga:Shrapit]] mirror; karmic delays; ambition under restriction",
+      "Mars_MD_Rahu_AD": "[[yoga:Angarak]] activation; explosive events; surgery/accident watch",
+      "Mercury_MD_Jupiter_AD": "Scholarship, publishing, wisdom-based gains",
+      "Sun_MD_Moon_AD": "Public visibility with emotional support, mother-father events",
+      "Moon_MD_Sun_AD": "Emotional growth meets identity formation, public popularity rise",
+      "Ketu_MD_Venus_AD": "Detachment from love or sublimated romance, monastic streak in relationships",
+      "Venus_MD_Saturn_AD": "Mature commitment, older partner, second marriage, business partnership",
+      "Jupiter_MD_Saturn_AD": "Mature dharma, stable institutional rise, philosophical maturity"
+    }
+  },
+  "secondary_dasha_systems": {
+    "Yogini_Dasha": {
+      "total_years": 36,
+      "use": "Quick event check, especially for short-term predictions",
+      "sequence": ["Mangala (1)", "Pingala (2)", "Dhanya (3)", "Bhramari (4)", "Bhadrika (5)", "Ulka (6)", "Siddha (7)", "Sankata (8)"]
+    },
+    "Chara_Dasha": {
+      "use": "Jaimini system; uses sign-based progression; excellent for life-event timing",
+      "principle": "Sign-based dasha; Atmakaraka's role central"
+    },
+    "Narayana_Dasha": {
+      "use": "Jaimini sign-based dasha for overall life themes",
+      "principle": "Reads life as sign-progression rather than planet-progression"
+    },
+    "Ashtottari_Dasha": {
+      "total_years": 108,
+      "use": "Used when [[planet:Rahu]] is in trine to lagna lord",
+      "sequence_includes": ["Sun", "Moon", "Mars", "Mercury", "Saturn", "Jupiter", "Rahu", "Venus"]
+    },
+    "principle_for_secondary_use": "Vimshottari is primary. Use secondary dashas as cross-checks when Vimshottari is unclear or when events don't match Vimshottari clearly."
+  },
+  "dasha_activation_patterns": {
+    "marriage_dashas": {
+      "primary_indicators": [
+        "Venus dasha or antardasha",
+        "7th lord dasha",
+        "Jupiter dasha (for female charts especially)",
+        "Dasha of planet in [[house:7]]",
+        "Dasha of Darakaraka",
+        "Dasha of lord of [[chart:D9]] [[house:7]]"
+      ],
+      "best_combinations": [
+        "Jupiter-Venus (most classical)",
+        "Venus-Jupiter (reverse)",
+        "7th lord-Venus or Venus-7th lord",
+        "Rahu-Venus (foreign/unconventional marriage)"
+      ],
+      "transit_required": "Jupiter transit through [[house:5]], [[house:7]], [[house:11]] from natal Moon"
+    },
+    "career_change_dashas": {
+      "primary_indicators": [
+        "10th lord dasha",
+        "Dasha of planet in [[house:10]]",
+        "Saturn dasha (career maturation)",
+        "Mahadasha changes often bring career shifts",
+        "Dasha of [[concept:Amatyakaraka]]"
+      ],
+      "transit_required": "Saturn or Jupiter transit through [[house:10]] or aspecting 10th lord"
+    },
+    "child_birth_dashas": {
+      "primary_indicators": [
+        "5th lord dasha",
+        "Jupiter dasha (children karaka)",
+        "Dasha of planet in [[house:5]]",
+        "Dasha of [[chart:D7]] indicators",
+        "[[concept:Putrakaraka]] dasha"
+      ],
+      "transit_required": "Jupiter transit through 5th from natal Moon or natal 5th house"
+    },
+    "wealth_dashas": {
+      "primary_indicators": [
+        "2nd lord dasha (savings)",
+        "11th lord dasha (gains)",
+        "9th lord dasha (fortune)",
+        "Dasha of Lakshmi yoga participants",
+        "Jupiter dasha (general expansion)",
+        "Venus dasha (wealth flow)"
+      ],
+      "transit_required": "Jupiter transit through 2nd, 5th, 9th, 11th from natal Moon"
+    },
+    "spiritual_turn_dashas": {
+      "primary_indicators": [
+        "Ketu dasha (most common)",
+        "Jupiter dasha in 9th/12th house",
+        "12th lord dasha",
+        "Saturn dasha late in life",
+        "[[concept:Sade_Sati]] periods"
+      ],
+      "transit_required": "Jupiter or Saturn transit through 9th or 12th"
+    },
+    "health_event_dashas": {
+      "primary_indicators": [
+        "6th lord dasha (acute issues)",
+        "8th lord dasha (chronic, sudden)",
+        "12th lord dasha (hospitalization)",
+        "Maraka dashas (2nd and 7th lords)",
+        "Dasha of malefic aspecting lagna or its lord"
+      ],
+      "transit_required": "Saturn transit over natal Moon ([[concept:Sade_Sati]]); transit malefic aspecting lagna or Moon"
+    },
+    "loss_or_difficulty_dashas": {
+      "primary_indicators": [
+        "Dasha of dusthana lord (6, 8, 12) — but [[yoga:Vipreet_Raja]] can flip",
+        "Saturn-Rahu MD-AD ([[yoga:Shrapit]])",
+        "Maraka dashas during transit affliction",
+        "Dasha of debilitated planet without [[yoga:Neecha_Bhanga]]"
+      ]
+    }
+  },
+  "first_dasha_imprint": {
+    "principle": "The dasha operating at birth and through early childhood deeply shapes personality and life themes.",
+    "interpretation": {
+      "Ketu_first": "Detached childhood, mystical orientation, foreign element, possible health sensitivities; spiritual seeker tendency",
+      "Venus_first": "Comfortable childhood (often), aesthetic sensitivity, early romantic dreaming, art/music orientation",
+      "Sun_first": "Father's influence prominent in early life, identity formation early, authority-orientation",
+      "Moon_first": "Mother-centric childhood, emotionally absorbent, public-facing destiny, popular",
+      "Mars_first": "Active/competitive childhood, physical orientation, possibly accident-prone, courage developed early",
+      "Rahu_first": "Foreign/unconventional childhood, ambitious from young, possibly disrupted environment",
+      "Jupiter_first": "Blessed childhood, good teachers, dharmic family, optimistic temperament",
+      "Saturn_first": "Difficult or austere childhood, mature beyond age, responsibility early, karmic seriousness",
+      "Mercury_first": "Intelligent/curious childhood, early learning, communication-focused, multiple interests"
+    }
+  },
+  "exception_rules": {
+    "kemadruma_during_dasha": "If [[yoga:Kemadruma]] is natal and Moon dasha runs in early life, emotional struggle is amplified.",
+    "vipreet_raja_in_dusthana_dasha": "Dasha of dusthana lord that forms [[yoga:Vipreet_Raja]] gives sudden rise, NOT loss — read carefully.",
+    "yogakaraka_dasha": "Yogakaraka planet's dasha typically gives life's peak prosperity, regardless of house placement.",
+    "atmakaraka_dasha": "[[concept:Atmakaraka]] dasha activates soul-level themes — major identity shifts, spiritual awakening.",
+    "retrograde_planet_dasha": "Retrograde planet's dasha replays old themes, brings second chances, deepens karma.",
+    "combust_planet_dasha": "Combust planet's dasha can mute its results unless [[yoga:Budha_Aditya]] or similar combustion-positive yoga.",
+    "sade_sati_overlap": "When [[concept:Sade_Sati]] overlaps with Moon, Saturn, or maraka dasha, expect compound restructuring."
+  }
+}

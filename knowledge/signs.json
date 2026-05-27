@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0",
+  "entity": "rashi",
+  "description": "Master sign (rashi) knowledge module. Each rashi colors any planet that occupies it and shapes the house it falls on as a cusp. Sign psychology is read in three layers: (1) tattva/element, (2) modality/quality, (3) lord's nature. Cross-links use [[id]] syntax.",
+  "global_rules": {
+    "elements": {
+      "fire": {
+        "signs": ["Aries", "Leo", "Sagittarius"],
+        "psychology": "action, vision, identity, courage, dharma",
+        "imbalance": "burnout, ego, impulse",
+        "spiritual_path": "karma yoga / bhakti through inspired action"
+      },
+      "earth": {
+        "signs": ["Taurus", "Virgo", "Capricorn"],
+        "psychology": "stability, body, work, results, practical mastery",
+        "imbalance": "rigidity, materialism, anxiety about loss",
+        "spiritual_path": "karma yoga through diligent service"
+      },
+      "air": {
+        "signs": ["Gemini", "Libra", "Aquarius"],
+        "psychology": "thought, communication, social systems, networks",
+        "imbalance": "indecision, detachment, scattered focus",
+        "spiritual_path": "jnana yoga / sangha"
+      },
+      "water": {
+        "signs": ["Cancer", "Scorpio", "Pisces"],
+        "psychology": "emotion, intuition, memory, depth, mystery",
+        "imbalance": "moodiness, secrecy, escapism",
+        "spiritual_path": "bhakti yoga / contemplative"
+      }
+    },
+    "modalities": {
+      "chara_movable": {
+        "signs": ["Aries", "Cancer", "Libra", "Capricorn"],
+        "houses_cardinal": [1, 4, 7, 10],
+        "psychology": "initiation, leadership, fast change, restless",
+        "transit_behavior": "events here trigger fast"
+      },
+      "sthira_fixed": {
+        "signs": ["Taurus", "Leo", "Scorpio", "Aquarius"],
+        "houses_succedent": [2, 5, 8, 11],
+        "psychology": "endurance, stability, loyalty, slow to change",
+        "transit_behavior": "events here build slowly, stick long"
+      },
+      "dvisvabhava_dual": {
+        "signs": ["Gemini", "Virgo", "Sagittarius", "Pisces"],
+        "houses_cadent": [3, 6, 9, 12],
+        "psychology": "adaptable, dual-natured, transitional",
+        "transit_behavior": "events here are mixed, two-phase"
+      }
+    },
+    "gender_polarity": {
+      "male_odd": ["Aries", "Gemini", "Leo", "Libra", "Sagittarius", "Aquarius"],
+      "female_even": ["Taurus", "Cancer", "Virgo", "Scorpio", "Capricorn", "Pisces"]
+    },
+    "evaluation_principle": "Sign tells you how a planet acts. Element = motivation, modality = pace, lord = the planet that ultimately delivers the sign's results."
+  },
+  "signs": {
+    "Aries": {
+      "id": "sign:Aries",
+      "sanskrit": "Mesha",
+      "number": 1,
+      "lord": "Mars",
+      "element": "fire",
+      "modality": "chara",
+      "gender": "male",
+      "symbol": "ram",
+      "body_part": "head",
+      "direction": "east",
+      "tattva_color": "blood red",
+      "core_meaning": "Pioneer. The starting impulse. Pure unconditioned 'I am'.",
+      "psychology": {
+        "drive": "to initiate, to be first, to act before thought",
+        "shadow": "impulsiveness, anger, lack of follow-through, head-injury risk",
+        "gift": "courage, leadership, ability to begin"
+      },
+      "exalted_here": "Sun (10°)",
+      "debilitated_here": "Saturn (20°)",
+      "planet_modifications": {
+        "Sun": "exalted — peak authority, principled leadership, warrior-king",
+        "Moon": "active mind, restless emotions, courage of heart",
+        "Mars": "own sign — pure martial force, direct, executive",
+        "Mercury": "sharp, debate-oriented mind, can be argumentative",
+        "Jupiter": "principled warrior wisdom, dharmic courage",
+        "Venus": "passionate but impulsive love, fiery romance",
+        "Saturn": "debilitated — frustrated discipline, fear of action, [[yoga:Neecha_Bhanga]] if Mars strong",
+        "Rahu": "explosive ambition, dangerous courage, accident risk",
+        "Ketu": "warrior-monk, surgical detachment"
+      },
+      "career_themes": ["military", "surgery", "sports", "entrepreneur", "engineering", "fire-services"],
+      "relationship_style": "direct, passionate, conquest-oriented",
+      "health_themes": ["head", "brain", "eyes", "blood pressure", "fever", "inflammation"],
+      "spiritual_path": "warrior-yogi; action-as-prayer"
+    },
+    "Taurus": {
+      "id": "sign:Taurus",
+      "sanskrit": "Vrishabha",
+      "number": 2,
+      "lord": "Venus",
+      "element": "earth",
+      "modality": "sthira",
+      "gender": "female",
+      "symbol": "bull",
+      "body_part": "face, throat, neck",
+      "direction": "south",
+      "tattva_color": "white/silver",
+      "core_meaning": "Stable accumulation. Sensual presence. Patient builder of beauty and resource.",
+      "psychology": {
+        "drive": "to hold, to enjoy, to make beauty permanent",
+        "shadow": "stubbornness, greed, sensual indulgence, comfort-trap",
+        "gift": "endurance, refinement, embodied wisdom"
+      },
+      "exalted_here": "Moon (3°)",
+      "debilitated_here": "(none classical; some say Rahu 20° debilitated, others exalted)",
+      "planet_modifications": {
+        "Sun": "steady authority, art-loving leader, voice/face-prominent",
+        "Moon": "exalted — peak emotional stability, nurturing, sensual comfort",
+        "Mars": "slow but unbreakable force, sensual passion, possessive",
+        "Mercury": "practical intelligence, business sense, slow careful speech",
+        "Jupiter": "wealth wisdom, art-philosophy, slow expansion",
+        "Venus": "own sign — peak refinement, art, luxury, sensual love",
+        "Saturn": "patient builder, mature wealth, slow career rise",
+        "Rahu": "(some say exalted) — material ambition, luxury obsession, throat-related fame",
+        "Ketu": "(some say debilitated) — detachment from comfort, sensual renunciation"
+      },
+      "career_themes": ["banking", "luxury", "art", "music", "agriculture", "food", "voice/singing", "real estate"],
+      "relationship_style": "loyal, sensual, slow-warming, possessive",
+      "health_themes": ["throat", "thyroid", "neck", "weight gain", "diabetes (with Venus affliction)"],
+      "spiritual_path": "bhakti through sacred art and embodied devotion"
+    },
+    "Gemini": {
+      "id": "sign:Gemini",
+      "sanskrit": "Mithuna",
+      "number": 3,
+      "lord": "Mercury",
+      "element": "air",
+      "modality": "dvisvabhava",
+      "gender": "male",
+      "symbol": "couple with lute/mace",
+      "body_part": "arms, hands, shoulders, lungs",
+      "direction": "west",
+      "tattva_color": "green",
+      "core_meaning": "Communication, curiosity, duality, the mind that connects ideas.",
+      "psychology": {
+        "drive": "to learn, to converse, to bridge",
+        "shadow": "duplicity, scattered focus, nervousness, gossip",
+        "gift": "wit, adaptability, networking, multilingual mind"
+      },
+      "exalted_here": "(some say Rahu exalted here)",
+      "debilitated_here": "(some say Ketu debilitated here)",
+      "planet_modifications": {
+        "Sun": "intelligent authority, communicative leader",
+        "Moon": "quick mind, restless emotions, gossip-prone",
+        "Mars": "sharp tongue, debate, technical aggression",
+        "Mercury": "own sign — peak intellect, language, commerce",
+        "Jupiter": "scholar, teacher, philosophical communicator",
+        "Venus": "charming speech, artistic intellect, design",
+        "Saturn": "serious mind, methodical scholar, slow speech",
+        "Rahu": "(some say exalted) — tech/foreign communication, strategic mind",
+        "Ketu": "(some say debilitated) — mystical intellect, cryptic speech"
+      },
+      "career_themes": ["writing", "IT", "media", "trade", "education", "language", "consultancy"],
+      "relationship_style": "intellectual, conversational, needs mental stimulation",
+      "health_themes": ["lungs", "hands", "arms", "nervous system", "asthma"],
+      "spiritual_path": "jnana yoga, study, mantra, dialogue with teacher"
+    },
+    "Cancer": {
+      "id": "sign:Cancer",
+      "sanskrit": "Karka",
+      "number": 4,
+      "lord": "Moon",
+      "element": "water",
+      "modality": "chara",
+      "gender": "female",
+      "symbol": "crab",
+      "body_part": "chest, breasts, stomach",
+      "direction": "north",
+      "tattva_color": "pearl white",
+      "core_meaning": "Nurture, home, emotional memory, the protective shell.",
+      "psychology": {
+        "drive": "to nurture and feel safe",
+        "shadow": "moodiness, clinging, emotional manipulation, withdrawal",
+        "gift": "empathy, intuition, capacity to hold"
+      },
+      "exalted_here": "Jupiter (5°)",
+      "debilitated_here": "Mars (28°)",
+      "planet_modifications": {
+        "Sun": "soft authority, family-oriented leader, mother-influenced",
+        "Moon": "own sign — peak emotional power, nurturing, popular",
+        "Mars": "debilitated — frustrated action, emotional anger, [[yoga:Neecha_Bhanga]] if Moon strong",
+        "Mercury": "intuitive intellect, emotional communication",
+        "Jupiter": "exalted — peak wisdom, devotional teacher, prosperity through nurture",
+        "Venus": "tender love, family-oriented romance",
+        "Saturn": "(considered weak — Saturn is enemy to Moon) — heavy domestic duty, mother's struggle, emotional restriction",
+        "Rahu": "anxiety, foreign mother, emotional illusion",
+        "Ketu": "emotional detachment, spiritual mother, withdrawal from family"
+      },
+      "career_themes": ["hospitality", "food", "real estate", "nursing", "psychology", "navy", "dairy"],
+      "relationship_style": "nurturing, sensitive, family-focused, protective",
+      "health_themes": ["chest", "lungs", "breasts", "stomach", "emotional health", "thyroid"],
+      "spiritual_path": "bhakti, devotion to divine mother, family-as-sangha"
+    },
+    "Leo": {
+      "id": "sign:Leo",
+      "sanskrit": "Simha",
+      "number": 5,
+      "lord": "Sun",
+      "element": "fire",
+      "modality": "sthira",
+      "gender": "male",
+      "symbol": "lion",
+      "body_part": "heart, upper back, spine",
+      "direction": "east",
+      "tattva_color": "golden/saffron",
+      "core_meaning": "Royal authority, creative self-expression, dignified leadership.",
+      "psychology": {
+        "drive": "to be seen and to lead from the heart",
+        "shadow": "pride, arrogance, need for spotlight",
+        "gift": "dignity, generosity, creative vision"
+      },
+      "exalted_here": "(none classical)",
+      "debilitated_here": "(none classical)",
+      "planet_modifications": {
+        "Sun": "own sign — peak royal authority, dignified leadership",
+        "Moon": "proud emotions, dignified public presence",
+        "Mars": "warrior-king, executive command, martial nobility",
+        "Mercury": "intelligent leader, dramatic communication",
+        "Jupiter": "noble teacher, dharmic king, philosophical leader",
+        "Venus": "regal love, dramatic romance, theatrical art",
+        "Saturn": "(considered weak — Saturn is enemy to Sun) — authority restriction, father-conflict",
+        "Rahu": "obsessive ambition for fame, image-driven, sudden royal rise/fall",
+        "Ketu": "renounced king, dignified detachment, spiritual leader"
+      },
+      "career_themes": ["politics", "entertainment", "creative arts", "government", "gold/jewellery", "leadership roles"],
+      "relationship_style": "dramatic, generous, demands respect, loyal",
+      "health_themes": ["heart", "spine", "upper back", "circulation", "ego-related stress"],
+      "spiritual_path": "bhakti to the inner sun, surya-namaskar, leadership-as-service"
+    },
+    "Virgo": {
+      "id": "sign:Virgo",
+      "sanskrit": "Kanya",
+      "number": 6,
+      "lord": "Mercury",
+      "element": "earth",
+      "modality": "dvisvabhava",
+      "gender": "female",
+      "symbol": "virgin holding grain",
+      "body_part": "intestines, abdomen",
+      "direction": "south",
+      "tattva_color": "off-white/grey-green",
+      "core_meaning": "Discrimination, service, precision, the analytical builder.",
+      "psychology": {
+        "drive": "to refine, to serve, to perfect",
+        "shadow": "criticism, perfectionism, anxiety, hypochondria",
+        "gift": "analytical mastery, healing, attention to detail"
+      },
+      "exalted_here": "Mercury (15°)",
+      "debilitated_here": "Venus (27°)",
+      "planet_modifications": {
+        "Sun": "service-leader, government health/audit work, principled administrator",
+        "Moon": "analytical mind, anxious emotions, dietary sensitivity",
+        "Mars": "surgical precision, technical aggression, debate",
+        "Mercury": "exalted — peak intelligence, analytical brilliance, business mastery",
+        "Jupiter": "(considered weak — Jupiter is enemy to Mercury) — over-analysis of wisdom, dharma through service",
+        "Venus": "debilitated — refined but emotionally dry love, service-romance, [[yoga:Neecha_Bhanga]] if Mercury strong",
+        "Saturn": "methodical service, mature analytical labor",
+        "Rahu": "obsessive precision, tech-analytical mastery, foreign service",
+        "Ketu": "mystical analysis, healing intuition, hidden expertise"
+      },
+      "career_themes": ["medicine", "accounting", "auditing", "IT", "research", "editing", "nutrition", "service industries"],
+      "relationship_style": "loyal, helpful, critical, needs cleanliness and routine",
+      "health_themes": ["intestines", "digestion", "IBS", "anxiety-stomach connection", "skin"],
+      "spiritual_path": "karma yoga through service; precise sadhana; healing work"
+    },
+    "Libra": {
+      "id": "sign:Libra",
+      "sanskrit": "Tula",
+      "number": 7,
+      "lord": "Venus",
+      "element": "air",
+      "modality": "chara",
+      "gender": "male",
+      "symbol": "scales held by merchant",
+      "body_part": "lower abdomen, kidneys",
+      "direction": "west",
+      "tattva_color": "rainbow / multi-color",
+      "core_meaning": "Balance, partnership, harmony, the just merchant.",
+      "psychology": {
+        "drive": "to harmonize, to partner, to weigh fairly",
+        "shadow": "indecision, people-pleasing, transactional love",
+        "gift": "diplomacy, aesthetic sense, partnership wisdom"
+      },
+      "exalted_here": "Saturn (20°)",
+      "debilitated_here": "Sun (10°)",
+      "planet_modifications": {
+        "Sun": "debilitated — authority compromised by need for approval, ego-image friction, [[yoga:Neecha_Bhanga]] if Saturn or Mars strong",
+        "Moon": "harmonious emotions, diplomatic mother, social mind",
+        "Mars": "passionate partnership, conflict in negotiation, sharp diplomacy",
+        "Mercury": "diplomatic intellect, fair speech, business",
+        "Jupiter": "wise counsel, philosophical partnership, ethical merchant",
+        "Venus": "own sign — peak partnership, art, refined love",
+        "Saturn": "exalted — peak mature justice, institutional diplomacy, social karma yoga",
+        "Rahu": "foreign partnership, unconventional alliance, scandal in relationships",
+        "Ketu": "detached partnership, spiritual marriage, withdrawal from social contracts"
+      },
+      "career_themes": ["law", "diplomacy", "art", "fashion", "design", "negotiation", "consulting", "marriage counseling"],
+      "relationship_style": "diplomatic, romantic, partnership-essential, mirror-seeking",
+      "health_themes": ["kidneys", "lower abdomen", "reproductive (with Scorpio)", "sugar/water imbalance"],
+      "spiritual_path": "bhakti through beauty and partnership; sacred relationship as sadhana"
+    },
+    "Scorpio": {
+      "id": "sign:Scorpio",
+      "sanskrit": "Vrishchika",
+      "number": 8,
+      "lord": "Mars (with Ketu as co-lord)",
+      "element": "water",
+      "modality": "sthira",
+      "gender": "female",
+      "symbol": "scorpion",
+      "body_part": "reproductive organs, anus, lower spine",
+      "direction": "north",
+      "tattva_color": "dark red/maroon",
+      "core_meaning": "Depth, transformation, hidden power, the secret keeper.",
+      "psychology": {
+        "drive": "to transform, to penetrate, to know what is hidden",
+        "shadow": "jealousy, vengeance, manipulation, paranoia",
+        "gift": "psychological depth, occult mastery, transformative power"
+      },
+      "exalted_here": "(some say Ketu 20° exalted)",
+      "debilitated_here": "Moon (3°)",
+      "planet_modifications": {
+        "Sun": "intense authority, secret power, surgical leadership",
+        "Moon": "debilitated — emotional intensity, psychological depth, [[yoga:Neecha_Bhanga]] if Mars/Jupiter strong",
+        "Mars": "own sign — peak intensity, occult warrior, surgical precision",
+        "Mercury": "research mind, investigative intellect, hidden communication",
+        "Jupiter": "occult wisdom, transformative teacher, hidden dharma",
+        "Venus": "intense love, sexual depth, possessive romance, hidden affairs risk",
+        "Saturn": "deep karmic discipline, mature transformation, occult service",
+        "Rahu": "obsessive desire, taboo ambition, dangerous transformation",
+        "Ketu": "(some say exalted) — peak occult detachment, kundalini mastery, mystical depth"
+      },
+      "career_themes": ["research", "occult", "surgery", "psychology", "investigation", "insurance", "mining", "tantra"],
+      "relationship_style": "intense, possessive, sexual, all-or-nothing, secret-keeping",
+      "health_themes": ["reproductive", "anus", "lower spine", "hormones", "hidden chronic conditions"],
+      "spiritual_path": "tantra, kundalini, depth psychology, death-meditation"
+    },
+    "Sagittarius": {
+      "id": "sign:Sagittarius",
+      "sanskrit": "Dhanu",
+      "number": 9,
+      "lord": "Jupiter",
+      "element": "fire",
+      "modality": "dvisvabhava",
+      "gender": "male",
+      "symbol": "archer (centaur)",
+      "body_part": "hips, thighs",
+      "direction": "east",
+      "tattva_color": "saffron/yellow",
+      "core_meaning": "Dharma, wisdom, aspiration, the seeker pointing to a higher truth.",
+      "psychology": {
+        "drive": "to seek meaning, to expand, to teach",
+        "shadow": "dogma, restlessness, over-promise, hypocrisy",
+        "gift": "wisdom, optimism, inspirational teaching"
+      },
+      "exalted_here": "(some say Ketu 20° exalted; some say South Node here)",
+      "debilitated_here": "(some say Rahu 20° debilitated)",
+      "planet_modifications": {
+        "Sun": "dharmic authority, principled teacher, noble leadership",
+        "Moon": "philosophical emotions, dharmic mind, optimistic temperament",
+        "Mars": "warrior-teacher, dharmic courage, martial wisdom",
+        "Mercury": "scholarly mind, philosophical speech, but enemy to Jupiter — risk of over-analysis",
+        "Jupiter": "own sign — peak wisdom, guru, dharma, prosperity through teaching",
+        "Venus": "philosophical love, dharmic romance, art with meaning",
+        "Saturn": "mature dharma, institutional teaching, slow philosophical mastery",
+        "Rahu": "(some say debilitated) — distorted dharma, foreign guru, [[yoga:Guru_Chandal]] amplification",
+        "Ketu": "(some say exalted) — peak spiritual wisdom, monastic devotion, mystic seer"
+      },
+      "career_themes": ["teaching", "law", "religion", "philosophy", "publishing", "travel", "horses", "long-distance trade"],
+      "relationship_style": "philosophical, freedom-loving, dharma-aligned, optimistic",
+      "health_themes": ["hips", "thighs", "liver", "sciatica", "blood sugar"],
+      "spiritual_path": "dharma, scripture, pilgrimage, guru-bhakti"
+    },
+    "Capricorn": {
+      "id": "sign:Capricorn",
+      "sanskrit": "Makara",
+      "number": 10,
+      "lord": "Saturn",
+      "element": "earth",
+      "modality": "chara",
+      "gender": "female",
+      "symbol": "crocodile / sea-goat",
+      "body_part": "knees, joints",
+      "direction": "south",
+      "tattva_color": "earthy brown/dark",
+      "core_meaning": "Discipline, ambition, slow mastery, the institutional climber.",
+      "psychology": {
+        "drive": "to achieve through patience and structure",
+        "shadow": "coldness, pessimism, workaholism, status-obsession",
+        "gift": "endurance, institutional mastery, mature responsibility"
+      },
+      "exalted_here": "Mars (28°)",
+      "debilitated_here": "Jupiter (5°)",
+      "planet_modifications": {
+        "Sun": "disciplined authority, institutional leader, mature ego",
+        "Moon": "serious emotions, ambitious mind, mature temperament from young age",
+        "Mars": "exalted — peak executive force, disciplined warrior, career commander",
+        "Mercury": "practical intellect, business mastery, methodical speech",
+        "Jupiter": "debilitated — restricted wisdom, dharma-through-duty, [[yoga:Neecha_Bhanga]] if Mars or Saturn strong",
+        "Venus": "practical love, mature romance, status-conscious relationships",
+        "Saturn": "own sign — peak karmic mastery, slow institutional power",
+        "Rahu": "ambitious climb, foreign career, status obsession",
+        "Ketu": "renounced ambition, monastic discipline, withdrawal from career"
+      },
+      "career_themes": ["government", "corporate leadership", "engineering", "mining", "real estate", "law", "long-term institutional roles"],
+      "relationship_style": "dutiful, mature, slow-warming, status-aware",
+      "health_themes": ["knees", "joints", "skeletal", "skin (with Saturn)", "premature aging if Saturn afflicted"],
+      "spiritual_path": "karma yoga through duty; renunciation through fulfillment of responsibility"
+    },
+    "Aquarius": {
+      "id": "sign:Aquarius",
+      "sanskrit": "Kumbha",
+      "number": 11,
+      "lord": "Saturn (with Rahu as co-lord)",
+      "element": "air",
+      "modality": "sthira",
+      "gender": "male",
+      "symbol": "water-bearer",
+      "body_part": "calves, ankles, lower legs",
+      "direction": "west",
+      "tattva_color": "deep blue/grey",
+      "core_meaning": "Vision for the collective, humanitarian innovation, the eccentric reformer.",
+      "psychology": {
+        "drive": "to serve humanity, to innovate, to belong to a larger cause",
+        "shadow": "detachment, eccentricity, ideological rigidity, social withdrawal",
+        "gift": "vision, network-building, humanitarian wisdom"
+      },
+      "exalted_here": "(none classical)",
+      "debilitated_here": "(none classical)",
+      "planet_modifications": {
+        "Sun": "(weak — Saturn enemy) — unconventional authority, ego-friction with system",
+        "Moon": "humanitarian emotions, network-mind, eccentric temperament",
+        "Mars": "rebellious warrior, technical innovation, reform-fighter",
+        "Mercury": "innovative intellect, scientific mind, network communication",
+        "Jupiter": "humanitarian wisdom, reform-teacher, vision for collective dharma",
+        "Venus": "unconventional love, friendship-based romance, humanitarian art",
+        "Saturn": "own sign — peak institutional vision, collective karma, long-term reform",
+        "Rahu": "co-lord — strongest placement for tech, foreign innovation, mass-impact ambition",
+        "Ketu": "spiritual humanitarianism, detached service, mystical network"
+      },
+      "career_themes": ["technology", "innovation", "research", "humanitarian work", "astronomy", "social reform", "networks"],
+      "relationship_style": "friendship-based, intellectual, unconventional, freedom-needing",
+      "health_themes": ["calves", "ankles", "circulation in legs", "nervous-electrical", "varicose veins"],
+      "spiritual_path": "service to humanity, sangha-as-sadhana, innovation-as-dharma"
+    },
+    "Pisces": {
+      "id": "sign:Pisces",
+      "sanskrit": "Meena",
+      "number": 12,
+      "lord": "Jupiter (with Ketu sometimes as co-lord)",
+      "element": "water",
+      "modality": "dvisvabhava",
+      "gender": "female",
+      "symbol": "two fish",
+      "body_part": "feet",
+      "direction": "north",
+      "tattva_color": "sea-green / cream",
+      "core_meaning": "Dissolution, compassion, mystical knowing, the soul returning to source.",
+      "psychology": {
+        "drive": "to dissolve into the larger, to feel everything, to merge",
+        "shadow": "escapism, addiction, victimhood, boundary-loss",
+        "gift": "compassion, mysticism, artistic vision, liberation"
+      },
+      "exalted_here": "Venus (27°)",
+      "debilitated_here": "Mercury (15°)",
+      "planet_modifications": {
+        "Sun": "compassionate authority, spiritual leader, ego-dissolution-oriented",
+        "Moon": "mystical emotions, deeply intuitive, dream-rich mind",
+        "Mars": "compassionate warrior, spiritual action, but action can be diffuse",
+        "Mercury": "debilitated — mystical intellect that bypasses logic, [[yoga:Neecha_Bhanga]] if Jupiter strong gives mystical genius",
+        "Jupiter": "own sign — peak compassion, spiritual wisdom, moksha-orientation",
+        "Venus": "exalted — peak refined love, divine romance, artistic mysticism, devotional bhakti",
+        "Saturn": "compassionate discipline, monastic service, mystical karma yoga",
+        "Rahu": "spiritual obsession, foreign mysticism, psychic illusion",
+        "Ketu": "(some say co-lord) — peak moksha, mystical liberation, oceanic dissolution"
+      },
+      "career_themes": ["spirituality", "healing", "art", "music", "film", "photography", "alcohol/pharmaceuticals", "hospitals", "monasteries"],
+      "relationship_style": "compassionate, merging, sometimes boundary-less, spiritually-romantic",
+      "health_themes": ["feet", "lymphatic", "immune system", "addictions", "psychic sensitivities"],
+      "spiritual_path": "bhakti and dissolution; oceanic surrender; mystical union"
+    }
+  }
+}

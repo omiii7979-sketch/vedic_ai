@@ -128,8 +128,10 @@ exports.aiChat = async (req, res) => {
             }
         }
 
-        // C) Build system prompt using profile data
-        const systemPrompt = buildAstroContext(profile, level, charts);
+        // C) Build system prompt using profile data + category-specific knowledge
+        // The category drives WHICH domain priority hierarchy (marriage/career/...)
+        // and which karaka roles get pulled from /knowledge/.
+        const systemPrompt = buildAstroContext(profile, level, charts, category);
 
         // D) Fetch last 5 messages from chat history.
         // Defensive: some callers send `history` as a string or object — coerce to []
